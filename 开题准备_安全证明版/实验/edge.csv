@@ -1,0 +1,15 @@
+﻿test,passed
+nonpower all bad accepted,True
+empty false report rejected,True
+failure also consumes state,True
+unsorted list rejected,True
+singleton exact,True
+singleton receipt,True
+exact ordered targets accepted,True
+wrong targets [1],True
+wrong targets [2],True
+"wrong targets [0, 1, 2]",True
+"wrong targets [2, 1]",True
+"wrong targets [1, 1, 2]",True
+"wrong targets [1, 2, 3]",True
+same-root no change,True

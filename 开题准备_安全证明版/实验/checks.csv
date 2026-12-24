@@ -1,0 +1,16 @@
+﻿test,passed
+empty correct list accepted,True
+reuse rejected,True
+omission rejected,True
+false alarm rejected,True
+duplicate rejected,True
+other context rejected,True
+changed path rejected,True
+budget 2 keeps both groups pending,True
+exact changes and scope,True
+older signed epoch rejected,True
+substituted root rejected,True
+suppressed change rejected,True
+omitted prior failure rejected,True
+new scope reviewed,True
+old version fails current challenge,True

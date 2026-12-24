@@ -1,0 +1,19 @@
+# 本地构建、论文缓存、预览及重复导出包
+/.build/
+/*.zip
+__pycache__/
+*.py[cod]
+.venv/
+~$*
+.DS_Store
+Thumbs.db
+
+# 本机设置与私密凭据
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+.aws/
+.codex/

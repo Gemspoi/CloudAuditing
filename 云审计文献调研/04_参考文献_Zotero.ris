@@ -1,0 +1,1583 @@
+TY  - JOUR
+ID  - K05
+TI  - 支持密钥更新与审计者更换的云安全审计方案
+AU  - 周磊
+AU  - 陈珍珠
+AU  - 付安民
+AU  - 苏铓
+AU  - 俞研
+PY  - 2022
+T2  - 计算机研究与发展
+VL  - 59
+IS  - 10
+SP  - 2247
+EP  - 2260
+DO  - 10.7544/issn1000-1239.20220529
+UR  - https://crad.ict.ac.cn/cn/article/pdf/preview/10.7544/issn1000-1239.20220529.pdf
+KW  - 密钥安全与审计者更换
+N1  - K05　A 正文核读　定义1–4，定理1–4，表3/6，图4–8
+ER  - 
+
+TY  - JOUR
+ID  - C01
+TI  - 支持审计者更换和数据动态的云数据完整性审计方案
+AU  - 杨帆
+AU  - 袁艺林
+AU  - 张邓凡
+AU  - 李子臣
+PY  - 2025
+T2  - 信息安全学报
+VL  - 10
+IS  - 3
+SP  - 197
+EP  - 208
+DO  - 10.19363/J.cnki.cn10-1380/tn.2025.05.12
+UR  - https://files.sciengine.com/pdfs/2096-1146/FE9E75FC08A14801A95D1F8461EF63C7.pdf
+KW  - 密钥安全与审计者更换
+N1  - C01　A 正文核读　§2–5，定理1–3，表2–8，图2–4
+ER  - 
+
+TY  - JOUR
+ID  - K03
+TI  - Leakage-resilient Cloud Data Auditing with Efficient Permission Transfer and Error Localization for Secure Cloud Storage Services
+AU  - Li, Jing
+AU  - Zhou, Yanwei
+AU  - He, Siyu
+AU  - Qiao, Zirui
+AU  - Zhu, Tianqing
+AU  - Zhang, Mingwu
+PY  - 2026
+T2  - IEEE Transactions on Cloud Computing
+DO  - 10.1109/TCC.2026.3759303
+UR  - https://eurekamag.com/research/113/419/113419071.php
+KW  - 密钥安全与审计者更换
+N1  - K03　B 摘要或节选　公开摘要、Crossref 题录，卷期未定
+ER  - 
+
+TY  - JOUR
+ID  - A02
+TI  - Smart contract-based public integrity auditing for cloud storage against malicious auditors
+AU  - Tian, Hui
+AU  - Gan, Nan
+AU  - Peng, Fang
+AU  - Quan, Hanyu
+AU  - Chang, Chin-Chen
+AU  - Vasilakos, Athanasios V.
+PY  - 2025
+T2  - Future Generation Computer Systems
+VL  - 166
+SP  - 107709
+DO  - 10.1016/j.future.2025.107709
+UR  - https://www.sciencedirect.com/science/article/pii/S0167739X25000044
+KW  - 第三方审计、定位与仲裁
+N1  - A02　B 摘要或节选　出版社摘要及 ACP、APR 节选
+ER  - 
+
+TY  - JOUR
+ID  - A03
+TI  - TMAS: A threshold multi-auditor auditing scheme for weakly trusted cloud–fog collaboration
+AU  - Tian, Hui
+AU  - Wang, Haiju
+AU  - Fei, Shufan
+AU  - Quan, Hanyu
+PY  - 2026
+T2  - Computers & Security
+VL  - 170
+SP  - 105006
+DO  - 10.1016/j.cose.2026.105006
+UR  - https://www.sciencedirect.com/science/article/pii/S0167404826001823
+KW  - 第三方审计、定位与仲裁
+N1  - A03　B 摘要或节选　出版社摘要及贡献节选
+ER  - 
+
+TY  - JOUR
+ID  - A01
+TI  - Outsourced dynamic provable data possession with batch update for secure cloud storage
+AU  - Guo, Wei
+AU  - Zhang, Hua
+AU  - Qin, Sujuan
+AU  - Gao, Fei
+AU  - Jin, Zhengping
+AU  - Li, Wenmin
+AU  - Wen, Qiaoyan
+PY  - 2019
+T2  - Future Generation Computer Systems
+VL  - 95
+SP  - 309
+EP  - 322
+DO  - 10.1016/j.future.2019.01.009
+UR  - https://www.sciencedirect.com/science/article/pii/S0167739X18319861
+KW  - 第三方审计、定位与仲裁
+N1  - A01　B 摘要或节选　出版社摘要及贡献节选
+ER  - 
+
+TY  - JOUR
+ID  - A06
+TI  - 支持错误定位与数据恢复的多云关键词审计
+AU  - 薛婧婷
+AU  - 罗抒琴
+AU  - 张文政
+AU  - 李发根
+AU  - 周宇
+AU  - 张晓均
+PY  - 2025
+T2  - 软件学报
+VL  - 36
+IS  - 3
+SP  - 1268
+EP  - 1288
+DO  - 10.13328/j.cnki.jos.007166
+UR  - https://www.jos.org.cn/html/2025/3/7166.htm
+KW  - 第三方审计、定位与仲裁
+N1  - A06　A 正文核读　定义1–4，定理1–4，表3–4，图4–8
+ER  - 
+
+TY  - JOUR
+ID  - D05
+TI  - FiDD: Secure Fine-Grained Deduplication and Dynamic Auditing Scheme for Cloud Storage
+AU  - Huang, Longxia
+AU  - Mao, Xue
+AU  - Zhou, Lei
+AU  - Wu, Di
+AU  - Gao, Longxiang
+AU  - Luan, Tom H.
+PY  - 2026
+T2  - IEEE Transactions on Networking
+VL  - 34
+SP  - 1020
+EP  - 1032
+DO  - 10.1109/TON.2025.3614191
+UR  - https://ieeexplore.ieee.org/abstract/document/11197056
+KW  - 密文去重与所有权隐私
+N1  - D05　B 摘要或节选　IEEE 摘要
+ER  - 
+
+TY  - JOUR
+ID  - D07
+TI  - Secure Deduplication and Cloud Storage Auditing With Efficient Dynamic Ownership Management and Data Dynamics
+AU  - Peng, Xueqi
+AU  - Shen, Wenting
+AU  - Yang, Yang
+AU  - Zhang, Xi
+PY  - 2025
+T2  - IEEE Transactions on Network and Service Management
+VL  - 22
+IS  - 4
+SP  - 3463
+EP  - 3479
+DO  - 10.1109/TNSM.2025.3569833
+UR  - https://www.researchgate.net/publication/391752126_Secure_Deduplication_and_Cloud_Storage_Auditing_with_Efficient_Dynamic_Ownership_Management_and_Data_Dynamics
+KW  - 密文去重与所有权隐私
+N1  - D07　B 摘要或节选　公开摘要及题录
+ER  - 
+
+TY  - JOUR
+ID  - D09
+TI  - Efficient and Secure Dynamic Auditing and Deduplication in Multi-Cloud Storage
+AU  - Zhang, Xiaoxu
+AU  - Wang, Rongxi
+AU  - Chen, Keyan
+AU  - Ha, Guanxiong
+AU  - Jia, Chunfu
+PY  - 2026
+T2  - IEEE Transactions on Cloud Computing
+VL  - 14
+IS  - 2
+SP  - 889
+EP  - 903
+DO  - 10.1109/TCC.2026.3675378
+UR  - https://ieeexplore.ieee.org/abstract/document/11441461/
+KW  - 密文去重与所有权隐私
+N1  - D09　B 摘要或节选　IEEE 摘要
+ER  - 
+
+TY  - JOUR
+ID  - D14
+TI  - Blockchain-Based Privacy-Preserving Deduplication and Integrity Auditing in Cloud Storage
+AU  - Zhang, Qingyang
+AU  - Qian, Shuai
+AU  - Cui, Jie
+AU  - Zhong, Hong
+AU  - Wang, Fengqun
+AU  - He, Debiao
+PY  - 2025
+T2  - IEEE Transactions on Computers
+VL  - 74
+IS  - 5
+SP  - 1717
+EP  - 1729
+DO  - 10.1109/TC.2025.3540670
+UR  - https://qyzhang.com/papers/zhang2025auditing.pdf
+KW  - 密文去重与所有权隐私
+N1  - D14　A 正文核读　§IV，图1–3，定理1–3，表II–VII
+ER  - 
+
+TY  - JOUR
+ID  - S06
+TI  - 支持高效数据所有权共享的动态云存储审计方案
+AU  - 殷新春
+AU  - 王经纬
+AU  - 宁建廷
+PY  - 2025
+T2  - 软件学报
+VL  - 36
+IS  - 7
+SP  - 3306
+EP  - 3320
+DO  - 10.13328/j.cnki.jos.007216
+UR  - https://www.jos.org.cn/html/2025/7/7216.htm
+KW  - 共享数据、撤销与所有权转移
+N1  - S06　A 正文核读　§3.1–3.2，定理1，表1–2，图2–3
+ER  - 
+
+TY  - JOUR
+ID  - S05
+TI  - A Verifiable Secure Sharing and Dynamic Auditing Method for Ownership Transfer of Cloud Data
+AU  - Zhou, Yousheng
+AU  - Liang, Shuang
+AU  - Zuo, Xiangjian
+AU  - Gao, Junbo
+AU  - Liu, Yuanni
+PY  - 2026
+T2  - IEEE Transactions on Cloud Computing
+VL  - 14
+IS  - 1
+SP  - 18
+EP  - 31
+DO  - 10.1109/TCC.2026.3656359
+UR  - https://www.scilit.com/publications/277d729418eeee787eba1ae769e95f37
+KW  - 共享数据、撤销与所有权转移
+N1  - S05　B 摘要或节选　公开摘要
+ER  - 
+
+TY  - CONF
+ID  - P15
+TI  - Efficient Dynamic Proof of Retrievability for Cold Storage
+AU  - Le, Tung
+AU  - Huang, Pengzhi
+AU  - Yavuz, Attila A.
+AU  - Shi, Elaine
+AU  - Hoang, Thang
+PY  - 2023
+T2  - NDSS Symposium 2023
+DO  - 10.14722/ndss.2023.23307
+UR  - https://www.ndss-symposium.org/wp-content/uploads/2023/02/ndss2023_s307_paper.pdf
+KW  - 持有性、动态审计与可恢复性
+N1  - P15　A 正文核读　表I–II，定义3–4，定理2–3，图6–8
+ER  - 
+
+TY  - CONF
+ID  - P16
+TI  - Dynamic Proofs of Retrievability with Low Server Storage
+AU  - Anthoine, Gaspard
+AU  - Dumas, Jean-Guillaume
+AU  - de Jonghe, Mélanie
+AU  - Maignan, Aude
+AU  - Pernet, Clément
+AU  - Hanling, Michael
+AU  - Roche, Daniel S.
+PY  - 2021
+T2  - USENIX Security 2021
+UR  - https://www.usenix.org/system/files/sec21-anthoine.pdf
+KW  - 持有性、动态审计与可恢复性
+N1  - P16　A 正文核读　定理5，表2–7
+ER  - 
+
+TY  - JOUR
+ID  - P07
+TI  - Public cloud object storage auditing: Design, implementation, and analysis
+AU  - Chen, Fei
+AU  - Meng, Fengming
+AU  - Li, Zhipeng
+AU  - Li, Li
+AU  - Xiang, Tao
+PY  - 2024
+T2  - Journal of Parallel and Distributed Computing
+VL  - 189
+SP  - 104870
+DO  - 10.1016/j.jpdc.2024.104870
+UR  - https://doi.org/10.1016/j.jpdc.2024.104870
+KW  - 持有性、动态审计与可恢复性
+N1  - P07　B 摘要或节选　出版社摘要
+ER  - 
+
+TY  - JOUR
+ID  - M05
+TI  - FM-DPDP: Fine-grained Multicopy Dynamic Provable Data Possession with flexible storage
+AU  - Tang, Caiyuan
+AU  - Wang, Feng
+AU  - Zhao, Chenbin
+AU  - Cui, Hui
+AU  - Ying, Zuobin
+AU  - Chang, Ching-Chun
+AU  - Chang, Chin-Chen
+PY  - 2025
+T2  - Journal of Information Security and Applications
+VL  - 95
+SP  - 104262
+DO  - 10.1016/j.jisa.2025.104262
+UR  - https://doi.org/10.1016/j.jisa.2025.104262
+KW  - 多云、多副本与恢复
+N1  - M05　B 摘要或节选　摘要及结论节选
+ER  - 
+
+TY  - JOUR
+ID  - M08
+TI  - Efficient and Verifiable Proof of Replicated Storage
+AU  - Jiang, Tao
+AU  - He, Fang
+AU  - Miao, Yinbin
+AU  - Li, Xinghua
+AU  - Ma, Jianfeng
+AU  - Deng, Robert H.
+PY  - 2025
+T2  - IEEE Transactions on Information Forensics and Security
+VL  - 20
+SP  - 12723
+EP  - 12738
+DO  - 10.1109/TIFS.2025.3630070
+UR  - https://www.researchgate.net/publication/397362654_Efficient_and_Verifiable_Proof_of_Replicated_Storage
+KW  - 多云、多副本与恢复
+N1  - M08　B 摘要或节选　公开摘要及题录
+ER  - 
+
+TY  - JOUR
+ID  - A07
+TI  - DKCIA-B: A dynamic keyword-based cloud data integrity auditing framework with backtracking support
+AU  - Zhang, Min
+AU  - Wang, Feng
+AU  - Zhao, Chenbin
+AU  - Li, Jiguo
+AU  - Cui, Hui
+PY  - 2026
+T2  - Journal of Network and Computer Applications
+VL  - 252
+SP  - 104524
+DO  - 10.1016/j.jnca.2026.104524
+UR  - https://doi.org/10.1016/j.jnca.2026.104524
+KW  - 第三方审计、定位与仲裁
+N1  - A07　B 摘要或节选　摘要与 Highlights
+ER  - 
+
+TY  - JOUR
+ID  - D08
+TI  - Blockchain-Enabled Efficient Deduplication and Mixed Auditing for Dynamic Cloud Data
+AU  - Pan, Chunfei
+AU  - Zhou, Lei
+AU  - Fu, Anmin
+AU  - Chen, Zhenzhu
+AU  - Wang, Huaqun
+AU  - Zheng, Yifeng
+AU  - Gao, Yansong
+PY  - 2026
+T2  - IEEE Transactions on Dependable and Secure Computing
+VL  - 23
+IS  - 2
+SP  - 3554
+EP  - 3570
+DO  - 10.1109/TDSC.2025.3638157
+UR  - https://ieeexplore.ieee.org/abstract/document/11270205
+KW  - 密文去重与所有权隐私
+N1  - D08　B 摘要或节选　摘要
+ER  - 
+
+TY  - JOUR
+ID  - D10
+TI  - Data integrity auditing with similarity-based deduplication and ownership privacy protection
+AU  - Bai, Xuemeng
+AU  - Shen, Wenting
+AU  - Su, Ye
+AU  - Zhang, Xi
+AU  - Liu, Jinlu
+PY  - 2026
+T2  - Journal of Information Security and Applications
+VL  - 103
+SP  - 104640
+DO  - 10.1016/j.jisa.2026.104640
+UR  - https://www.sciencedirect.com/science/article/pii/S221421262600270X
+KW  - 密文去重与所有权隐私
+N1  - D10　B 摘要或节选　摘要及结论节选
+ER  - 
+
+TY  - JOUR
+ID  - D11
+TI  - PATD: Privacy-preserving auditing and transparent deduplication in UAV cloud storage
+AU  - Xu, Chengyuan
+AU  - Feng, Libo
+AU  - Jing, Zhiyu
+AU  - Huang, Feng
+AU  - Yu, Yimin
+PY  - 2026
+T2  - Computers & Security
+VL  - 166
+SP  - 104905
+DO  - 10.1016/j.cose.2026.104905
+UR  - https://www.sciencedirect.com/science/article/pii/S0167404826000817
+KW  - 密文去重与所有权隐私
+N1  - D11　B 摘要或节选　出版社贡献节选
+ER  - 
+
+TY  - JOUR
+ID  - D12
+TI  - Enabling Transparent Integrity Auditing and Secure Deduplication Over Encrypted Cloud Storage Based on Blockchain
+AU  - Yang, Yang
+AU  - Zhu, Tianqing
+AU  - Shen, Wenting
+AU  - Chen, Yanjiao
+AU  - Li, Shanshan
+AU  - Chen, Fei
+AU  - Chen, Jing
+PY  - 2026
+T2  - IEEE Transactions on Dependable and Secure Computing
+VL  - 23
+IS  - 5
+SP  - 11506
+EP  - 11522
+DO  - 10.1109/TDSC.2026.3714758
+UR  - https://doi.org/10.1109/TDSC.2026.3714758
+KW  - 密文去重与所有权隐私
+N1  - D12　B 摘要或节选　IEEE 摘要
+ER  - 
+
+TY  - JOUR
+ID  - K02
+TI  - Blockchain-Assisted Integrity Auditing Scheme With Key-Exposure Resistance in Cloud Storage Setting
+AU  - Dong, Yifan
+AU  - Chang, Jinyong
+AU  - Ling, Kaijing
+AU  - Wu, Siqi
+PY  - 2026
+T2  - IEEE Transactions on Network and Service Management
+VL  - 23
+SP  - 5138
+EP  - 5154
+DO  - 10.1109/TNSM.2026.3700880
+UR  - https://doi.org/10.1109/TNSM.2026.3700880
+KW  - 密钥安全与审计者更换
+N1  - K02　B 摘要或节选　摘要
+ER  - 
+
+TY  - JOUR
+ID  - M07
+TI  - MPA: Lightweight and Updatable Integrity Auditing for Decentralized Storage Using Merkle Trees and Polynomial Commitments
+AU  - Xu, Yongliang
+AU  - Cheng, Hang
+AU  - Zheng, Jingyu
+AU  - Zhang, Xinpeng
+AU  - Wang, Huaxiong
+PY  - 2026
+T2  - IEEE Transactions on Information Forensics and Security
+VL  - 21
+SP  - 2162
+EP  - 2176
+DO  - 10.1109/TIFS.2026.3664004
+UR  - https://ieeexplore.ieee.org/abstract/document/11396044
+KW  - 多云、多副本与恢复
+N1  - M07　B 摘要或节选　IEEE 摘要
+ER  - 
+
+TY  - JOUR
+ID  - P14
+TI  - Public auditing with semantic secure data privacy for low-entropy files in cloud storage
+AU  - Tan, Xiao
+AU  - Xie, Qi
+AU  - Han, Lidong
+AU  - Wang, Shengbao
+PY  - 2026
+T2  - Computers & Security
+VL  - 163
+SP  - 104826
+DO  - 10.1016/j.cose.2026.104826
+UR  - https://doi.org/10.1016/j.cose.2026.104826
+KW  - 持有性、动态审计与可恢复性
+N1  - P14　B 摘要或节选　期刊摘要
+ER  - 
+
+TY  - JOUR
+ID  - S04
+TI  - Multiuser data integrity auditing atop blockchain with secure user revocation for cognitive IoT networks
+AU  - Xie, Min
+AU  - Yu, Yong
+AU  - Chen, Ruonan
+AU  - Zhao, Yanqi
+AU  - Ning, Jianting
+AU  - Yang, Xiaoyi
+AU  - Jiang, Zoe L.
+PY  - 2026
+T2  - Computer Standards & Interfaces
+VL  - 95
+SP  - 104042
+DO  - 10.1016/j.csi.2025.104042
+UR  - https://www.sciencedirect.com/science/article/pii/S0920548925000716
+KW  - 共享数据、撤销与所有权转移
+N1  - S04　B 摘要或节选　出版社摘要与实验节选
+ER  - 
+
+TY  - JOUR
+ID  - A04
+TI  - Blockchain-based multiple auditing scheme against cheating owner in clouds
+AU  - Wang, Jifang
+AU  - Wang, Shangping
+AU  - Zhang, Duo
+AU  - Zhang, Qian
+AU  - Deng, Yinjuan
+PY  - 2025
+T2  - Computer Networks
+VL  - 263
+SP  - 111214
+DO  - 10.1016/j.comnet.2025.111214
+UR  - https://doi.org/10.1016/j.comnet.2025.111214
+KW  - 第三方审计、定位与仲裁
+N1  - A04　B 摘要或节选　摘要
+ER  - 
+
+TY  - JOUR
+ID  - D04
+TI  - DIADD: Secure Deduplication and Efficient Data Integrity Auditing With Data Dynamics for Cloud Storage
+AU  - Zheng, Xiangshuo
+AU  - Shen, Wenting
+AU  - Su, Ye
+AU  - Gao, Yuan
+PY  - 2025
+T2  - IEEE Transactions on Network and Service Management
+VL  - 22
+IS  - 1
+SP  - 299
+EP  - 316
+DO  - 10.1109/TNSM.2025.3535708
+UR  - https://ieeexplore.ieee.org/document/10856262/
+KW  - 密文去重与所有权隐私
+N1  - D04　B 摘要或节选　IEEE 摘要
+ER  - 
+
+TY  - JOUR
+ID  - D06
+TI  - Data integrity audit scheme with ciphertext deduplication and ownership privacy protection
+AU  - Feng, Shuai
+AU  - Deng, Lunzhi
+AU  - Wu, Yaying
+AU  - Gao, Yan
+AU  - Wen, Jian
+AU  - Wang, Na
+PY  - 2025
+T2  - Computers and Electrical Engineering
+VL  - 127
+SP  - 110544
+DO  - 10.1016/j.compeleceng.2025.110544
+UR  - https://www.sciencedirect.com/science/article/pii/S0045790625004872
+KW  - 密文去重与所有权隐私
+N1  - D06　B 摘要或节选　摘要、方案与证明节选
+ER  - 
+
+TY  - JOUR
+ID  - M03
+TI  - Certificate-based multi-copy cloud storage auditing supporting data dynamics
+AU  - Zhou, Hao
+AU  - Shen, Wenting
+AU  - Liu, Jinlu
+PY  - 2025
+T2  - Computers & Security
+VL  - 148
+SP  - 104096
+DO  - 10.1016/j.cose.2024.104096
+UR  - https://doi.org/10.1016/j.cose.2024.104096
+KW  - 多云、多副本与恢复
+N1  - M03　B 摘要或节选　出版社摘要及贡献节选
+ER  - 
+
+TY  - JOUR
+ID  - M06
+TI  - TEEMRDA: Leveraging trusted execution environments for multi-replica data auditing in cloud storage
+AU  - Tian, Hui
+AU  - Wang, Mengcheng
+AU  - Quan, Hanyu
+AU  - Chang, Chin-Chen
+AU  - Vasilakos, Athanasios V.
+PY  - 2025
+T2  - Computers & Security
+VL  - 150
+SP  - 104250
+DO  - 10.1016/j.cose.2024.104250
+UR  - https://doi.org/10.1016/j.cose.2024.104250
+KW  - 多云、多副本与恢复
+N1  - M06　B 摘要或节选　摘要
+ER  - 
+
+TY  - JOUR
+ID  - M09
+TI  - 多云多副本的远程动态数据完整性检验方案
+AU  - 谈诗懿
+AU  - 王化群
+PY  - 2025
+T2  - 计算机科学
+VL  - 52
+IS  - 5
+SP  - 345
+EP  - 356
+DO  - 10.11896/jsjkx.240300027
+UR  - https://www.jsjkx.com/CN/10.11896/jsjkx.240300027
+KW  - 多云、多副本与恢复
+N1  - M09　B 摘要或节选　中文期刊摘要
+ER  - 
+
+TY  - JOUR
+ID  - M10
+TI  - 基于身份的密钥隔离的多云多副本可证数据持有方案
+AU  - 周杰
+AU  - 王化群
+PY  - 2025
+T2  - 计算机科学
+VL  - 52
+IS  - 1
+SP  - 401
+EP  - 411
+DO  - 10.11896/jsjkx.231200081
+UR  - https://www.jsjkx.com/EN/10.11896/jsjkx.231200081
+KW  - 多云、多副本与恢复
+N1  - M10　B 摘要或节选　期刊英文摘要
+ER  - 
+
+TY  - JOUR
+ID  - M11
+TI  - Lightweight multi-copy public data auditing scheme with error localization for fog-assisted digital twins
+AU  - Yang, Pan
+PY  - 2025
+T2  - Big Data and Information Analytics
+VL  - 9
+IS  - 0
+SP  - 106
+EP  - 135
+DO  - 10.3934/bdia.2025006
+UR  - https://www.aimspress.com/article/doi/10.3934/bdia.2025006
+KW  - 多云、多副本与恢复
+N1  - M11　B 摘要或节选　期刊摘要
+ER  - 
+
+TY  - JOUR
+ID  - P10
+TI  - Certificateless data integrity auditing with sparse Merkle trees for the cloud-edge environment
+AU  - Du, Ruizhong
+AU  - Wang, Ziyuan
+AU  - Shen, Jiawei
+PY  - 2025
+T2  - Scientific Reports
+VL  - 15
+IS  - 1
+DO  - 10.1038/s41598-025-14041-9
+UR  - https://www.nature.com/articles/s41598-025-14041-9
+KW  - 持有性、动态审计与可恢复性
+N1  - P10　A 正文核读　图1/3，定理1–3，实验节
+ER  - 
+
+TY  - JOUR
+ID  - P11
+TI  - Improved efficient public/private cloud auditing scheme with dynamic updates
+AU  - Zhang, Yuanhang
+AU  - Wang, Xu An
+AU  - Xu, Xiaoxuan
+AU  - Jiang, Weiwei
+AU  - Wei, Wei
+AU  - Yang, Xiaoyuan
+AU  - Liu, Hao
+PY  - 2025
+T2  - Computer Networks
+VL  - 270
+SP  - 111498
+DO  - 10.1016/j.comnet.2025.111498
+UR  - https://doi.org/10.1016/j.comnet.2025.111498
+KW  - 持有性、动态审计与可恢复性
+N1  - P11　B 摘要或节选　出版社节选
+ER  - 
+
+TY  - JOUR
+ID  - S10
+TI  - Scalable Cloud Auditing With Efficient Ownership Transfer for Group Transactions
+AU  - Wu, Chenchen
+AU  - You, Weijing
+AU  - Huang, Xinyi
+PY  - 2025
+T2  - IEEE Transactions on Information Forensics and Security
+VL  - 20
+SP  - 12665
+EP  - 12679
+DO  - 10.1109/TIFS.2025.3636056
+UR  - https://www.researchgate.net/publication/397861414_Scalable_Cloud_Auditing_with_Efficient_Ownership_Transfer_for_Group_Transactions
+KW  - 共享数据、撤销与所有权转移
+N1  - S10　B 摘要或节选　IEEE 摘要
+ER  - 
+
+TY  - JOUR
+ID  - T02
+TI  - Secure data migration from fair contract signing and efficient data integrity auditing in cloud storage
+AU  - Yang, Changsong
+AU  - Liu, Yueling
+AU  - Ding, Yong
+AU  - Liang, Hai
+PY  - 2025
+T2  - Journal of Network and Computer Applications
+VL  - 239
+SP  - 104173
+DO  - 10.1016/j.jnca.2025.104173
+UR  - https://doi.org/10.1016/j.jnca.2025.104173
+KW  - 跨云迁移
+N1  - T02　B 摘要或节选　出版社摘要及贡献节选
+ER  - 
+
+TY  - RPRT
+ID  - X02
+TI  - Lossless Compression for LLM Tensor Incremental Snapshots
+AU  - Waddington, Daniel
+AU  - Constantinescu, Cornel
+PY  - 2025
+T2  - arXiv 2505.09810
+UR  - https://arxiv.org/abs/2505.09810
+KW  - 模型检查点与相邻任务
+N1  - X02　B 摘要或节选　arXiv 摘要
+ER  - 
+
+TY  - RPRT
+ID  - X05
+TI  - ZKLoRA: Efficient Zero-Knowledge Proofs for LoRA Verification
+AU  - Roy, Bidhan
+AU  - Potash, Peter
+AU  - Villagra, Marcos
+PY  - 2025
+T2  - arXiv 2501.13965
+UR  - https://arxiv.org/abs/2501.13965
+KW  - 模型检查点与相邻任务
+N1  - X05　B 摘要或节选　arXiv 摘要
+ER  - 
+
+TY  - JOUR
+ID  - D03
+TI  - Enabling Transparent Deduplication and Auditing for Encrypted Data in Cloud
+AU  - Song, Mingyang
+AU  - Hua, Zhongyun
+AU  - Zheng, Yifeng
+AU  - Xiang, Tao
+AU  - Jia, Xiaohua
+PY  - 2024
+T2  - IEEE Transactions on Dependable and Secure Computing
+VL  - 21
+IS  - 4
+SP  - 3545
+EP  - 3561
+DO  - 10.1109/TDSC.2023.3334475
+UR  - https://doi.org/10.1109/TDSC.2023.3334475
+KW  - 密文去重与所有权隐私
+N1  - D03　B 摘要或节选　摘要
+ER  - 
+
+TY  - JOUR
+ID  - K01
+TI  - Online/offline remote data auditing with strong key-exposure resilience for cloud storage
+AU  - Gan, Qingqing
+AU  - Wang, Xiaoming
+AU  - Huang, Daxin
+AU  - Li, Jianwei
+AU  - Wang, Changji
+AU  - Liu, Zhen
+PY  - 2024
+T2  - Computer Standards & Interfaces
+VL  - 88
+SP  - 103798
+DO  - 10.1016/j.csi.2023.103798
+UR  - https://doi.org/10.1016/j.csi.2023.103798
+KW  - 密钥安全与审计者更换
+N1  - K01　B 摘要或节选　摘要
+ER  - 
+
+TY  - JOUR
+ID  - P08
+TI  - SStore: An Efficient and Secure Provable Data Auditing Platform for Cloud
+AU  - Wang, Lipeng
+AU  - Hu, Mingsheng
+AU  - Jia, Zhijuan
+AU  - Guan, Zhi
+AU  - Chen, Zhong
+PY  - 2024
+T2  - IEEE Transactions on Information Forensics and Security
+VL  - 19
+SP  - 4572
+EP  - 4584
+DO  - 10.1109/TIFS.2024.3383772
+UR  - https://doi.org/10.1109/TIFS.2024.3383772
+KW  - 持有性、动态审计与可恢复性
+N1  - P08　B 摘要或节选　IEEE 摘要
+ER  - 
+
+TY  - JOUR
+ID  - P12
+TI  - Privacy-Preserving Time-Based Auditing for Secure Cloud Storage
+AU  - Wang, Min
+AU  - Yu, Jia
+AU  - Shen, Wenting
+AU  - Hao, Rong
+PY  - 2024
+T2  - IEEE Transactions on Information Forensics and Security
+VL  - 19
+SP  - 7866
+EP  - 7878
+DO  - 10.1109/TIFS.2024.3449095
+UR  - https://doi.org/10.1109/TIFS.2024.3449095
+KW  - 持有性、动态审计与可恢复性
+N1  - P12　B 摘要或节选　IEEE 摘要
+ER  - 
+
+TY  - JOUR
+ID  - A11
+TI  - An arbitrable outsourcing data audit scheme supporting credit reward and punishment and multi-user sharing
+AU  - Tian, Junfeng
+AU  - Yang, Qian
+PY  - 2023
+T2  - Journal of Parallel and Distributed Computing
+VL  - 178
+SP  - 100
+EP  - 111
+DO  - 10.1016/j.jpdc.2023.04.001
+UR  - https://doi.org/10.1016/j.jpdc.2023.04.001
+KW  - 第三方审计、定位与仲裁
+N1  - A11　B 摘要或节选　出版社摘要及节选
+ER  - 
+
+TY  - JOUR
+ID  - D01
+TI  - SecDedup: Secure data deduplication with dynamic auditing in the cloud
+AU  - Peng, Li
+AU  - Yan, Zheng
+AU  - Liang, Xueqin
+AU  - Yu, Xixun
+PY  - 2023
+T2  - Information Sciences
+VL  - 644
+SP  - 119279
+DO  - 10.1016/j.ins.2023.119279
+UR  - https://www.sciencedirect.com/science/article/pii/S0020025523008642
+KW  - 密文去重与所有权隐私
+N1  - D01　B 摘要或节选　摘要、Highlights
+ER  - 
+
+TY  - JOUR
+ID  - D02
+TI  - Blockchain-Based Deduplication and Integrity Auditing Over Encrypted Cloud Storage
+AU  - Song, Mingyang
+AU  - Hua, Zhongyun
+AU  - Zheng, Yifeng
+AU  - Huang, Hejiao
+AU  - Jia, Xiaohua
+PY  - 2023
+T2  - IEEE Transactions on Dependable and Secure Computing
+VL  - 20
+IS  - 6
+SP  - 4928
+EP  - 4945
+DO  - 10.1109/TDSC.2023.3237221
+UR  - https://doi.org/10.1109/TDSC.2023.3237221
+KW  - 密文去重与所有权隐私
+N1  - D02　B 摘要或节选　摘要
+ER  - 
+
+TY  - JOUR
+ID  - K04
+TI  - Efficient Identity-Based Data Integrity Auditing With Key-Exposure Resistance for Cloud Storage
+AU  - Shen, Wenting
+AU  - Yu, Jia
+AU  - Yang, Ming
+AU  - Hu, Jiankun
+PY  - 2023
+T2  - IEEE Transactions on Dependable and Secure Computing
+VL  - 20
+IS  - 6
+SP  - 4593
+EP  - 4606
+DO  - 10.1109/TDSC.2022.3228699
+UR  - https://ieeexplore.ieee.org/document/9992132/
+KW  - 密钥安全与审计者更换
+N1  - K04　B 摘要或节选　IEEE 摘要
+ER  - 
+
+TY  - JOUR
+ID  - M04
+TI  - RDIMM: Revocable and dynamic identity-based multi-copy data auditing for multi-cloud storage
+AU  - Guo, Zirui
+AU  - Zhang, Kai
+AU  - Wei, Lifei
+AU  - Chen, Siyuan
+AU  - Wang, Liangliang
+PY  - 2023
+T2  - Journal of Systems Architecture
+VL  - 141
+SP  - 102913
+DO  - 10.1016/j.sysarc.2023.102913
+UR  - https://doi.org/10.1016/j.sysarc.2023.102913
+KW  - 多云、多副本与恢复
+N1  - M04　B 摘要或节选　摘要
+ER  - 
+
+TY  - JOUR
+ID  - M13
+TI  - 基于可审计多副本的云存储差错副本恢复机制
+AU  - 谢振杰
+AU  - 付伟
+PY  - 2023
+T2  - 计算机应用
+VL  - 43
+IS  - 4
+SP  - 1102
+EP  - 1108
+DO  - 10.11772/j.issn.1001-9081.2022030477
+UR  - https://www.joca.cn/CN/Y2023/V43/I4/1102
+KW  - 多云、多副本与恢复
+N1  - M13　B 摘要或节选　中文期刊摘要
+ER  - 
+
+TY  - JOUR
+ID  - P09
+TI  - Dynamic Data Integrity Auditing Based on Hierarchical Merkle Hash Tree in Cloud Storage
+AU  - Liu, Zhenpeng
+AU  - Wang, Shuo
+AU  - Duan, Sichen
+AU  - Ren, Lele
+AU  - Wei, Jianhang
+PY  - 2023
+T2  - Electronics
+VL  - 12
+IS  - 3
+SP  - 717
+DO  - 10.3390/electronics12030717
+UR  - https://www.mdpi.com/2079-9292/12/3/717
+KW  - 持有性、动态审计与可恢复性
+N1  - P09　A 正文核读　图1，表3–4，实验段
+ER  - 
+
+TY  - JOUR
+ID  - A08
+TI  - Blockchain-Based Decentralized Public Auditing for Cloud Storage
+AU  - Shu, Jiangang
+AU  - Zou, Xing
+AU  - Jia, Xiaohua
+AU  - Zhang, Weizhe
+AU  - Xie, Ruitao
+PY  - 2022
+T2  - IEEE Transactions on Cloud Computing
+VL  - 10
+IS  - 4
+SP  - 2366
+EP  - 2380
+DO  - 10.1109/TCC.2021.3051622
+UR  - https://rtxie.github.io/zh/publication/21-tcc-auditing/21-TCC-Auditing.pdf
+KW  - 第三方审计、定位与仲裁
+N1  - A08　A 正文核读　图4–7，定理1–2，§6.1
+ER  - 
+
+TY  - JOUR
+ID  - A13
+TI  - Certificateless public auditing scheme with designated verifier and privacy-preserving property in cloud storage
+AU  - Zhao, Yubo
+AU  - Chang, Jinyong
+PY  - 2022
+T2  - Computer Networks
+VL  - 216
+SP  - 109270
+DO  - 10.1016/j.comnet.2022.109270
+UR  - https://doi.org/10.1016/j.comnet.2022.109270
+KW  - 第三方审计、定位与仲裁
+N1  - A13　B 摘要或节选　出版社摘要及介绍
+ER  - 
+
+TY  - JOUR
+ID  - M01
+TI  - Blockchain Assisted Multi-Copy Provable Data Possession With Faults Localization in Multi-Cloud Storage
+AU  - Miao, Ying
+AU  - Huang, Qiong
+AU  - Xiao, Meiyan
+AU  - Susilo, Willy
+PY  - 2022
+T2  - IEEE Transactions on Information Forensics and Security
+VL  - 17
+SP  - 3663
+EP  - 3676
+DO  - 10.1109/TIFS.2022.3211642
+UR  - https://doi.org/10.1109/TIFS.2022.3211642
+KW  - 多云、多副本与恢复
+N1  - M01　B 摘要或节选　摘要及 DBLP 题录
+ER  - 
+
+TY  - JOUR
+ID  - M02
+TI  - Efficient Certificateless Multi-Copy Integrity Auditing Scheme Supporting Data Dynamics
+AU  - Zhou, Lei
+AU  - Fu, Anmin
+AU  - Yang, Guomin
+AU  - Wang, Huaqun
+AU  - Zhang, Yuqing
+PY  - 2022
+T2  - IEEE Transactions on Dependable and Secure Computing
+VL  - 19
+IS  - 2
+SP  - 1118
+EP  - 1132
+DO  - 10.1109/TDSC.2020.3013927
+UR  - https://doi.org/10.1109/TDSC.2020.3013927
+KW  - 多云、多副本与恢复
+N1  - M02　B 摘要或节选　摘要
+ER  - 
+
+TY  - JOUR
+ID  - P13
+TI  - Efficient Data Integrity Auditing Supporting Provable Data Update for Secure Cloud Storage
+AU  - Yang, Changsong
+AU  - Song, Bowen
+AU  - Ding, Yong
+AU  - Ou, Jiangtao
+AU  - Fan, Chengyuan
+PY  - 2022
+T2  - Wireless Communications and Mobile Computing
+VL  - 2022
+IS  - 1
+DO  - 10.1155/2022/5721917
+UR  - https://onlinelibrary.wiley.com/doi/10.1155/2022/5721917
+KW  - 持有性、动态审计与可恢复性
+N1  - P13　B 摘要或节选　期刊摘要与协议节选
+ER  - 
+
+TY  - JOUR
+ID  - S03
+TI  - A Lightweight Auditing Service for Shared Data with Secure User Revocation in Cloud Storage
+AU  - Rabaninejad, Reyhaneh
+AU  - Attari, Mahmoud Ahmadian
+AU  - Asaar, Maryam Rajabzadeh
+AU  - Aref, Mohammad Reza
+PY  - 2022
+T2  - IEEE Transactions on Services Computing
+VL  - 15
+IS  - 1
+SP  - 1
+EP  - 15
+DO  - 10.1109/TSC.2019.2919627
+UR  - https://doi.org/10.1109/TSC.2019.2919627
+KW  - 共享数据、撤销与所有权转移
+N1  - S03　B 摘要或节选　公开摘要及题录
+ER  - 
+
+TY  - CONF
+ID  - X01
+TI  - Check-N-Run: a Checkpointing System for Training Deep Learning Recommendation Models
+AU  - Eisenman, Assaf
+AU  - Matam, Kiran Kumar
+AU  - Ingram, Steven
+AU  - Mudigere, Dheevatsa
+AU  - Krishnamoorthi, Raghuraman
+AU  - Nair, Krishnakumar
+AU  - Smelyanskiy, Misha
+AU  - Annavaram, Murali
+PY  - 2022
+T2  - USENIX NSDI 2022
+UR  - https://www.usenix.org/conference/nsdi22/presentation/eisenman
+KW  - 模型检查点与相邻任务
+N1  - X01　B 摘要或节选　USENIX NSDI 会议摘要
+ER  - 
+
+TY  - JOUR
+ID  - S09
+TI  - Dynamic Group-Oriented Provable Data Possession in the Cloud
+AU  - He, Kun
+AU  - Chen, Jing
+AU  - Yuan, Quan
+AU  - Ji, Shouling
+AU  - He, Debiao
+AU  - Du, Ruiying
+PY  - 2021
+T2  - IEEE Transactions on Dependable and Secure Computing
+VL  - 18
+IS  - 3
+SP  - 1394
+EP  - 1408
+DO  - 10.1109/TDSC.2019.2925800
+UR  - https://datasec.whu.edu.cn/wp-content/uploads/2023/08/Dynamic_Group-Oriented_Provable_Data_Possession_in_the_Cloud.pdf
+KW  - 共享数据、撤销与所有权转移
+N1  - S09　A 正文核读　图1–4，定理1–4，性能图5起
+ER  - 
+
+TY  - JOUR
+ID  - T01
+TI  - Publicly verifiable outsourced data migration scheme supporting efficient integrity checking
+AU  - Yang, Changsong
+AU  - Zhao, Feng
+AU  - Tao, Xiaoling
+AU  - Wang, Yong
+PY  - 2021
+T2  - Journal of Network and Computer Applications
+VL  - 192
+SP  - 103184
+DO  - 10.1016/j.jnca.2021.103184
+UR  - https://doi.org/10.1016/j.jnca.2021.103184
+KW  - 跨云迁移
+N1  - T01　B 摘要或节选　出版社摘要
+ER  - 
+
+TY  - CONF
+ID  - X06
+TI  - CheckFreq: Frequent, Fine-Grained DNN Checkpointing
+AU  - Mohan, Jayashree
+AU  - Phanishayee, Amar
+AU  - Chidambaram, Vijay
+PY  - 2021
+T2  - USENIX FAST 2021
+UR  - https://www.usenix.org/conference/fast21/presentation/mohan
+KW  - 模型检查点与相邻任务
+N1  - X06　B 摘要或节选　USENIX FAST 会议摘要
+ER  - 
+
+TY  - JOUR
+ID  - A12
+TI  - Blockchain-based public auditing and secure deduplication with fair arbitration
+AU  - Yuan, Haoran
+AU  - Chen, Xiaofeng
+AU  - Wang, Jianfeng
+AU  - Yuan, Jiaming
+AU  - Yan, Hongyang
+AU  - Susilo, Willy
+PY  - 2020
+T2  - Information Sciences
+VL  - 541
+SP  - 409
+EP  - 425
+DO  - 10.1016/j.ins.2020.07.005
+UR  - https://doi.org/10.1016/j.ins.2020.07.005
+KW  - 第三方审计、定位与仲裁
+N1  - A12　B 摘要或节选　摘要
+ER  - 
+
+TY  - JOUR
+ID  - K07
+TI  - Enabling cloud storage auditing with key-exposure resilience under continual key-leakage
+AU  - Hu, Chengyu
+AU  - Xu, Yuqin
+AU  - Liu, Pengtao
+AU  - Yu, Jia
+AU  - Guo, Shanqing
+AU  - Zhao, Minghao
+PY  - 2020
+T2  - Information Sciences
+VL  - 520
+SP  - 15
+EP  - 30
+DO  - 10.1016/j.ins.2020.02.010
+UR  - https://doi.org/10.1016/j.ins.2020.02.010
+KW  - 密钥安全与审计者更换
+N1  - K07　B 摘要或节选　出版社摘要
+ER  - 
+
+TY  - JOUR
+ID  - S07
+TI  - 支持用户撤销的多用户多副本数据公开审计方案
+AU  - 杨小东
+AU  - 裴喜祯
+AU  - 陈桂兰
+AU  - 王美丁
+AU  - 王彩芬
+PY  - 2020
+T2  - 计算机工程
+VL  - 46
+IS  - 12
+SP  - 150
+EP  - 156,192
+DO  - 10.19678/j.issn.1000-3428.0056369
+UR  - https://www.ecice06.com/CN/10.19678/j.issn.1000-3428.0056369
+KW  - 共享数据、撤销与所有权转移
+N1  - S07　B 摘要或节选　中文期刊摘要
+ER  - 
+
+TY  - JOUR
+ID  - D13
+TI  - 抗密钥泄露的支持密态数据去重的完整性审计方案
+AU  - 张襄松
+AU  - 李晨
+AU  - 刘振华
+PY  - 2019
+T2  - 通信学报
+VL  - 40
+IS  - 4
+SP  - 95
+EP  - 106
+DO  - 10.11959/j.issn.1000-436x.2019076
+UR  - https://www.joconline.com.cn/zh/article/doi/10.11959/j.issn.1000-436x.2019076/
+KW  - 密文去重与所有权隐私
+N1  - D13　A 正文核读　摘要、定理1、表1
+ER  - 
+
+TY  - JOUR
+ID  - S01
+TI  - Shared Dynamic Data Audit Supporting Anonymous User Revocation in Cloud Storage
+AU  - Zhang, Yinghui
+AU  - Chen, Chen
+AU  - Zheng, Dong
+AU  - Guo, Rui
+AU  - Xu, Shengmin
+PY  - 2019
+T2  - IEEE Access
+VL  - 7
+SP  - 113832
+EP  - 113843
+DO  - 10.1109/ACCESS.2019.2935180
+UR  - https://doi.org/10.1109/ACCESS.2019.2935180
+KW  - 共享数据、撤销与所有权转移
+N1  - S01　B 摘要或节选　IEEE 摘要
+ER  - 
+
+TY  - JOUR
+ID  - S02
+TI  - Public auditing for shared cloud data with efficient and secure group management
+AU  - Tian, Hui
+AU  - Nan, Fulin
+AU  - Jiang, Hong
+AU  - Chang, Chin-Chen
+AU  - Ning, Jianting
+AU  - Huang, Yongfeng
+PY  - 2019
+T2  - Information Sciences
+VL  - 472
+SP  - 107
+EP  - 125
+DO  - 10.1016/j.ins.2018.09.009
+UR  - https://doi.org/10.1016/j.ins.2018.09.009
+KW  - 共享数据、撤销与所有权转移
+N1  - S02　B 摘要或节选　出版社§4.1–4.3节选
+ER  - 
+
+TY  - JOUR
+ID  - A10
+TI  - Dynamic and Public Auditing with Fair Arbitration for Cloud Data
+AU  - Jin, Hao
+AU  - Jiang, Hong
+AU  - Zhou, Ke
+PY  - 2018
+T2  - IEEE Transactions on Cloud Computing
+VL  - 6
+IS  - 3
+SP  - 680
+EP  - 693
+DO  - 10.1109/TCC.2016.2525998
+UR  - https://doi.org/10.1109/TCC.2016.2525998
+KW  - 第三方审计、定位与仲裁
+N1  - A10　B 摘要或节选　公开摘要及作者稿节选
+ER  - 
+
+TY  - JOUR
+ID  - P06
+TI  - Full integrity and freshness for cloud data
+AU  - Jin, Hao
+AU  - Zhou, Ke
+AU  - Jiang, Hong
+AU  - Lei, Dongliang
+AU  - Wei, Ronglei
+AU  - Li, Chunhua
+PY  - 2018
+T2  - Future Generation Computer Systems
+VL  - 80
+SP  - 640
+EP  - 652
+DO  - 10.1016/j.future.2016.06.013
+UR  - https://ranger.uta.edu/~jiang/publication/Journals/2018/2018-Future%20Gen%20Comp-Full%20Integrity%20and%20Freshness%20for%20Cloud%20Data.pdf
+KW  - 持有性、动态审计与可恢复性
+N1  - P06　A 正文核读　作者稿，Freshness 分析段
+ER  - 
+
+TY  - JOUR
+ID  - A05
+TI  - 云存储中支持失效文件快速查询的批量审计方法
+AU  - 王惠峰
+AU  - 李战怀
+AU  - 张晓
+AU  - Sun, J.
+AU  - Zhao, X.-N.
+PY  - 2017
+T2  - 计算机学报
+VL  - 40
+IS  - 10
+SP  - 2338
+EP  - 2351
+DO  - 10.11897/SP.J.1016.2017.02338
+UR  - https://eurekamag.com/research/106/069/106069203.php
+KW  - 第三方审计、定位与仲裁
+N1  - A05　B 摘要或节选　英文摘要，后两位作者按英文缩写著录
+ER  - 
+
+TY  - CONF
+ID  - P18
+TI  - Mirror: Enabling Proofs of Data Replication and Retrievability in the Cloud
+AU  - Armknecht, Frederik
+AU  - Barman, Ludovic
+AU  - Bohli, Jens-Matthias
+AU  - Karame, Ghassan O.
+PY  - 2016
+T2  - USENIX Security 2016
+UR  - https://www.usenix.org/system/files/conference/usenixsecurity16/sec16_paper_armknecht.pdf
+KW  - 多云、多副本与恢复
+N1  - P18　A 正文核读　§2–3，PoR² 模型与 Mirror 构造
+ER  - 
+
+TY  - JOUR
+ID  - K06
+TI  - Enabling Cloud Storage Auditing With Key-Exposure Resistance
+AU  - Yu, Jia
+AU  - Ren, Kui
+AU  - Wang, Cong
+AU  - Varadharajan, Vijay
+PY  - 2015
+T2  - IEEE Transactions on Information Forensics and Security
+VL  - 10
+IS  - 6
+SP  - 1167
+EP  - 1179
+DO  - 10.1109/TIFS.2015.2400425
+UR  - https://doi.org/10.1109/TIFS.2015.2400425
+KW  - 密钥安全与审计者更换
+N1  - K06　B 摘要或节选　摘要及题录
+ER  - 
+
+TY  - JOUR
+ID  - S08
+TI  - Panda: Public Auditing for Shared Data with Efficient User Revocation in the Cloud
+AU  - Wang, Boyang
+AU  - Li, Baochun
+AU  - Li, Hui
+PY  - 2015
+T2  - IEEE Transactions on Services Computing
+VL  - 8
+IS  - 1
+SP  - 92
+EP  - 106
+DO  - 10.1109/TSC.2013.2295611
+UR  - https://iqua.ece.toronto.edu/papers/boyang-tsc13.pdf
+KW  - 共享数据、撤销与所有权转移
+N1  - S08　A 正文核读　图2、4–8，定理1–3
+ER  - 
+
+TY  - JOUR
+ID  - A14
+TI  - Annotations in Data Streams
+AU  - Chakrabarti, Amit
+AU  - Cormode, Graham
+AU  - Mcgregor, Andrew
+AU  - Thaler, Justin
+PY  - 2014
+T2  - ACM Transactions on Algorithms
+VL  - 11
+IS  - 1
+SP  - 1
+EP  - 30
+DO  - 10.1145/2636924
+UR  - https://wrap.warwick.ac.uk/id/eprint/63457/
+KW  - 第三方审计、定位与仲裁
+N1  - A14　B 摘要或节选　机构库摘要及作者稿节选
+ER  - 
+
+TY  - CONF
+ID  - D16
+TI  - Message-Locked Encryption and Secure Deduplication
+AU  - Bellare, Mihir
+AU  - Keelveedhi, Sriram
+AU  - Ristenpart, Thomas
+PY  - 2013
+T2  - Advances in Cryptology – EUROCRYPT 2013
+SP  - 296
+EP  - 312
+DO  - 10.1007/978-3-642-38348-9_18
+UR  - https://opencryptology.org/2012/631/text
+KW  - 密文去重与所有权隐私
+N1  - D16　A 正文核读　作者长版 §1.2，图2相关说明
+ER  - 
+
+TY  - CONF
+ID  - D17
+TI  - DupLESS: Server-Aided Encryption for Deduplicated Storage
+AU  - Bellare, Mihir
+AU  - Keelveedhi, Sriram
+AU  - Ristenpart, Thomas
+PY  - 2013
+T2  - USENIX Security 2013
+SP  - 179
+EP  - 194
+UR  - https://www.usenix.org/system/files/conference/usenixsecurity13/sec13-paper_bellare.pdf
+KW  - 密文去重与所有权隐私
+N1  - D17　A 正文核读　会议论文图1、3、5–8
+ER  - 
+
+TY  - JOUR
+ID  - P05
+TI  - Privacy-Preserving Public Auditing for Secure Cloud Storage
+AU  - Wang, Cong
+AU  - Chow, Sherman S.M.
+AU  - Wang, Qian
+AU  - Ren, Kui
+AU  - Lou, Wenjing
+PY  - 2013
+T2  - IEEE Transactions on Computers
+VL  - 62
+IS  - 2
+SP  - 362
+EP  - 375
+DO  - 10.1109/TC.2011.245
+UR  - https://cnsr.ictas.vt.edu/publication/06109245.pdf
+KW  - 持有性、动态审计与可恢复性
+N1  - P05　A 正文核读　§3.5，第4节，批量实验
+ER  - 
+
+TY  - RPRT
+ID  - A09
+TI  - Auditing the Auditor: Secure Delegation of Auditing Operation over Cloud Storage
+AU  - Xu, Jia
+PY  - 2011
+T2  - Cryptology ePrint Archive 2011/304
+UR  - https://eprint.iacr.org/2011/304.pdf
+KW  - 第三方审计、定位与仲裁
+N1  - A09　B 摘要或节选　作者稿摘要及任务定义
+ER  - 
+
+TY  - CONF
+ID  - A16
+TI  - Optimal Verification of Operations on Dynamic Sets
+AU  - Papamanthou, Charalampos
+AU  - Tamassia, Roberto
+AU  - Triandopoulos, Nikos
+PY  - 2011
+T2  - Advances in Cryptology – CRYPTO 2011
+VL  - 6841
+SP  - 91
+EP  - 110
+DO  - 10.1007/978-3-642-22792-9_6
+UR  - https://researchwith.stevens.edu/en/publications/optimal-verification-of-operations-on-dynamic-sets/
+KW  - 第三方审计、定位与仲裁
+N1  - A16　B 摘要或节选　会议论文摘要及机构库题录
+ER  - 
+
+TY  - CONF
+ID  - D15
+TI  - Proofs of ownership in remote storage systems
+AU  - Halevi, Shai
+AU  - Harnik, Danny
+AU  - Pinkas, Benny
+AU  - Shulman-Peleg, Alexandra
+PY  - 2011
+T2  - ACM CCS 2011
+SP  - 491
+EP  - 500
+DO  - 10.1145/2046707.2046765
+UR  - https://cris.biu.ac.il/en/publications/proofs-of-ownership-in-remote-storage-systems-2/
+KW  - 密文去重与所有权隐私
+N1  - D15　B 摘要或节选　作者稿摘要及引言节选
+ER  - 
+
+TY  - JOUR
+ID  - P04
+TI  - Enabling Public Auditability and Data Dynamics for Storage Security in Cloud Computing
+AU  - Wang, Qian
+AU  - Wang, Cong
+AU  - Ren, Kui
+AU  - Lou, Wenjing
+AU  - Li, Jin
+PY  - 2011
+T2  - IEEE Transactions on Parallel and Distributed Systems
+VL  - 22
+IS  - 5
+SP  - 847
+EP  - 859
+DO  - 10.1109/TPDS.2010.183
+UR  - https://doi.org/10.1109/TPDS.2010.183
+KW  - 持有性、动态审计与可恢复性
+N1  - P04　B 摘要或节选　期刊摘要及方案介绍
+ER  - 
+
+TY  - CONF
+ID  - A15
+TI  - Identification of Multiple Invalid Pairing-Based Signatures in Constrained Batches
+AU  - Matt, Brian J.
+PY  - 2010
+T2  - Pairing-Based Cryptography – Pairing 2010
+SP  - 78
+EP  - 95
+DO  - 10.1007/978-3-642-17455-1_6
+UR  - https://eprint.iacr.org/2010/660.pdf
+KW  - 第三方审计、定位与仲裁
+N1  - A15　B 摘要或节选　作者长版摘要及正文节选
+ER  - 
+
+TY  - CONF
+ID  - P03
+TI  - Dynamic provable data possession
+AU  - Erway, Chris
+AU  - Küpçü, Alptekin
+AU  - Papamanthou, Charalampos
+AU  - Tamassia, Roberto
+PY  - 2009
+T2  - Proceedings of the 16th ACM conference on Computer and communications security
+SP  - 213
+EP  - 222
+DO  - 10.1145/1653662.1653688
+UR  - https://doi.org/10.1145/1653662.1653688
+KW  - 持有性、动态审计与可恢复性
+N1  - P03　B 摘要或节选　CCS 摘要
+ER  - 
+
+TY  - CONF
+ID  - P02
+TI  - Compact Proofs of Retrievability
+AU  - Shacham, Hovav
+AU  - Waters, Brent
+PY  - 2008
+T2  - Advances in Cryptology – ASIACRYPT 2008
+SP  - 90
+EP  - 107
+DO  - 10.1007/978-3-540-89255-7_7
+UR  - https://www.cs.utexas.edu/~hovav/dist/verstore.pdf
+KW  - 持有性、动态审计与可恢复性
+N1  - P02　A 正文核读　作者稿 §3.3
+ER  - 
+
+TY  - CONF
+ID  - P01
+TI  - Provable data possession at untrusted stores
+AU  - Ateniese, Giuseppe
+AU  - Burns, Randal
+AU  - Curtmola, Reza
+AU  - Herring, Joseph
+AU  - Kissner, Lea
+AU  - Peterson, Zachary
+AU  - Song, Dawn
+PY  - 2007
+T2  - Proceedings of the 14th ACM conference on Computer and communications security
+SP  - 598
+EP  - 609
+DO  - 10.1145/1315245.1315318
+UR  - https://doi.org/10.1145/1315245.1315318
+KW  - 持有性、动态审计与可恢复性
+N1  - P01　B 摘要或节选　CCS 题录及摘要
+ER  - 
+
+TY  - CONF
+ID  - P17
+TI  - PORs: Proofs of Retrievability for Large Files
+AU  - Juels, Ari
+AU  - Kaliski, Burton S., Jr.
+PY  - 2007
+T2  - ACM CCS 2007
+SP  - 584
+EP  - 597
+DO  - 10.1145/1315245.1315317
+UR  - https://www.arijuels.com/wp-content/uploads/2013/09/JK07.pdf
+KW  - 持有性、动态审计与可恢复性
+N1  - P17　A 正文核读　作者稿 §2.2–2.3
+ER  - 
+
+TY  - ELEC
+ID  - X04
+TI  - Xet Chunk-Level Deduplication Specification
+AU  - Hugging Face
+T2  - Hugging Face Documentation
+UR  - https://huggingface.co/docs/xet/deduplication
+KW  - 模型检查点与相邻任务
+N1  - X04　C 工程资料　工程文档，分块及重组
+ER  - 
+

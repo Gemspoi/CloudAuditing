@@ -1,0 +1,12 @@
+﻿case,target_epoch,expected,observed
+snapshot7_after_commit8,7,ACCEPT_7,ACCEPT_7
+new_round,8,ACCEPT_8,ACCEPT_8
+prior_signed_manifest,8,WRONG_SNAPSHOT,WRONG_SNAPSHOT
+old_object,8,WRONG_VERSION,WRONG_VERSION
+replace_version_only,8,CONTENT_MISMATCH,CONTENT_MISMATCH
+new_object_in_old_round,7,WRONG_VERSION,WRONG_VERSION
+missing,8,INCOMPLETE,INCOMPLETE
+duplicate,8,DUPLICATE,DUPLICATE
+wrong_round,8,REQUEST_MISMATCH,REQUEST_MISMATCH
+damaged_inventory,8,BAD_SIGNATURE,BAD_SIGNATURE
+no_reply,8,INCOMPLETE,INCOMPLETE
