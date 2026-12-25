@@ -1,0 +1,47 @@
+﻿种子,年份,题名,DOI,OpenAlex,核读深度
+K07,2021,Data replication schemes in cloud computing: a survey,https://doi.org/10.1007/s10586-021-03283-7,https://openalex.org/W3152686810,仅筛题名
+K07,2023,Privacy-preserving certificateless public auditing supporting different auditing frequencies,https://doi.org/10.1016/j.cose.2023.103181,https://openalex.org/W4323922285,仅筛题名
+K07,2023,Blockchain-Based Dynamic Time-Encapsulated Data Auditing for Outsourcing Storage,https://doi.org/10.1109/tifs.2023.3338485,https://openalex.org/W4389169178,仅筛题名
+K07+K01,2026,Blockchain-Assisted Integrity Auditing Scheme With Key-Exposure Resistance in Cloud Storage Setting,https://doi.org/10.1109/tnsm.2026.3700880,https://openalex.org/W7163886178,摘要，周期签发
+K07,2024,Certificateless cloud storage auditing supporting data ownership transfer,https://doi.org/10.1016/j.cose.2024.103738,https://openalex.org/W4391188428,引言节选，转移
+K07,2024,Cloud storage auditing and data sharing with data deduplication and private information protection for cloud-based EMR,https://doi.org/10.1016/j.cose.2024.103932,https://openalex.org/W4399255992,仅筛题名
+K07,2023,Dynamic Data Integrity Auditing Based on Hierarchical Merkle Hash Tree in Cloud Storage,https://doi.org/10.3390/electronics12030717,https://openalex.org/W4319799431,仅筛题名
+K07,2023,A key-insulated secure multi-server authenticated key agreement protocol for edge computing-based VANETs,https://doi.org/10.1016/j.iot.2023.100679,https://openalex.org/W4313705349,仅筛题名
+K07,2023,Online/offline remote data auditing with strong key-exposure resilience for cloud storage,https://doi.org/10.1016/j.csi.2023.103798,https://openalex.org/W4387618795,摘要与引言，S-OORDA
+K07,2025,Intrusion-Resilient Undetachable Signature for Mobile-Agent-Based Collaborative Commerce Systems,https://doi.org/10.1109/tnse.2025.3532691,https://openalex.org/W4406728037,仅筛题名
+K07,2022,Privacy-Preserving Public Auditing for Shared Cloud Data With Secure Group Management,https://doi.org/10.1109/access.2022.3169793,https://openalex.org/W4226193752,仅筛题名
+K07+K01,2025,Block Tag Updatable Certificate-Based Integrity Auditing for Long-Term Cloud Storage,https://doi.org/10.1109/jiot.2025.3598462,https://openalex.org/W4413155025,出版版，算法5–8及结论
+K07,2024,DSDM-TCSE: Deterministic storage and deletion mechanism for trusted cloud service environments,https://doi.org/10.1016/j.future.2024.107611,https://openalex.org/W4404517069,仅筛题名
+K07,2021,A provably secure and public auditing protocol based on the bell triangle for cloud data,https://doi.org/10.1016/j.comnet.2021.108223,https://openalex.org/W3172861659,仅筛题名
+K07,2024,Improvisation of data security in mobile based data by using novel blowfish algorithm over DES algorithm,https://doi.org/10.1063/5.0189437,https://openalex.org/W4391621754,仅筛题名
+K07,2022,Dynamic proof of retrievability based on public auditing for coded secure cloud storage,https://doi.org/10.1007/s11042-022-13089-3,https://openalex.org/W4225006789,仅筛题名
+K07,2022,Support Efficient User Revocation and Identity Privacy in Integrity Auditing of Shared Data,https://doi.org/10.1109/icccbda55098.2022.9778916,https://openalex.org/W4281563994,仅筛题名
+K07,2021,Data Confidentiality in Cloud Storage. A Survey,https://doi.org/10.3233/apc210257,https://openalex.org/W4200060370,仅筛题名
+K07,2022,Blockchain‐based secure deduplication of encrypted data supporting client‐side semantically secure encryption without trusted third party,https://doi.org/10.1002/ett.4712,https://openalex.org/W4313453086,仅筛题名
+K07,2022,Vers une approche intelligente de placement de données dans un cloud distribué basé sur un système de stockage hybride,https://doi.org/10.70675/f26da595ze28cz43c1z8f85zf72d16308125,https://openalex.org/W7151517198,仅筛题名
+K07,2021,Identity-based Provable Data Possession for Multicloud Storage with Parallel Key-Insulation,https://doi.org/10.3837/tiis.2021.09.013,https://openalex.org/W3203869814,摘要，平行密钥隔离
+K07,2021,Enabling Conflict-free Collaborations with Cloud Storage Services,https://doi.org/10.1109/icpads53394.2021.00082,https://openalex.org/W4285328394,仅筛题名
+K07,2022,Secured cloud data storage with industrial IoT,https://doi.org/10.1063/5.0078382,https://openalex.org/W4225985435,仅筛题名
+K07,2022,Edge-based Dynamic Data Integrity Checking Scheme for IoT,https://doi.org/10.1109/isctech58360.2022.00074,https://openalex.org/W4381322410,仅筛题名
+K07,2023,Comparative analysis of attribute based encryption algorithm with RSA algorithm for reduced storage cost of public verification key,https://doi.org/10.1063/5.0162263,https://openalex.org/W4388878259,仅筛题名
+K07,2024,A Certificateless Cloud Auditing Scheme Supporting Efficient Data Ownership Transfer for Smart Healthcare,https://doi.org/10.2139/ssrn.4876512,https://openalex.org/W4399999100,仅筛题名
+K07+K01,2025,Adaptive Event‐Driven Key Management for Securing Cloud Data Against Key Exposure,https://doi.org/10.1002/cpe.70329,https://openalex.org/W4414769872,摘要，内部加密认证，仅对比
+K07,2023,PRIVACY-PRESERVING DATA SECURITY FRAMEWORK FOR CLOUD COMPUTING USING HYBRID CRYPTOGRAPHIC ALGORITHMS,https://doi.org/10.62643/ijerst.2023.v19.n1.5037,https://openalex.org/W7250345915,仅筛题名
+K07,2023,"A SECURE NETWORK COMMUNICATION MODEL FOR CLOUD ENVIRONMENTS USING AES, RSA AND HASHBASED AUTHENTICATION",https://doi.org/10.64751/ajaccm.2023.v3.n1.1029,https://openalex.org/W7250374303,仅筛题名
+K07,2023,AN ADVANCED ACCESS CONTROL AND DATA INTEGRITY VERIFICATION FRAMEWORK FOR DISTRIBUTED CLOUD NETWORKS,,https://openalex.org/W7250422500,仅筛题名
+K01,2026,"Data integrity auditing in outsourced storage: Security requirements, classification framework, and key technologies",https://doi.org/10.1016/j.jnca.2026.104599,https://openalex.org/W7222955625,仅筛题名
+K01,2025,Certificateless data integrity auditing with sparse Merkle trees for the cloud-edge environment,https://doi.org/10.1038/s41598-025-14041-9,https://openalex.org/W4416089168,仅筛题名
+K01,2024,Revocable certificateless Provable Data Possession with identity privacy in cloud storage,https://doi.org/10.1016/j.csi.2024.103848,https://openalex.org/W4392247241,仅筛题名
+K01,2024,An improved identity-based public audit protocol for cloud storage,https://doi.org/10.1016/j.heliyon.2024.e36273,https://openalex.org/W4401822483,仅筛题名
+K01,2024,Real-time privacy-preserved auditing for shared outsourced data,https://doi.org/10.1016/j.csi.2024.103927,https://openalex.org/W4402561916,仅筛题名
+K01,2025,Improved efficient public/private cloud auditing scheme with dynamic updates,https://doi.org/10.1016/j.comnet.2025.111498,https://openalex.org/W4412026824,仅筛题名
+K01,2024,Privacy-preserving keyword query quantum scheme for outsourced data in cloud environments,https://doi.org/10.1088/1402-4896/ad69e0,https://openalex.org/W4401160276,仅筛题名
+K01,2026,Long-Term Key-Exposure-Resilient Deduplication and Integrity Auditing for IoT Without Third Parties,https://doi.org/10.1109/jiot.2026.3674785,https://openalex.org/W7138864663,摘要，整期多客户端暴露
+K01,2025,Privacy-Preserving Public Auditing of Outsourced Cloud Data with Zero Knowledge Proofs,,https://openalex.org/W7148202590,仅筛题名
+K01,2026,Key-Insulated Slotted Aggregate Signature with a Designated Veriffer for IVN,https://doi.org/10.2139/ssrn.7004148,https://openalex.org/W7166061439,仅筛题名
+K01,2026,Intelligent graph-blockchain healthcare storage with AI-Driven anomaly detection and distributed threshold security,https://doi.org/10.1016/j.asej.2026.104326,https://openalex.org/W7168299356,仅筛题名
+K01+Cai,2026,One-Time Secure Tags and Dual Backup for Quantum Provable Data Possession Protocol,https://doi.org/10.1109/jiot.2026.3738901,https://openalex.org/W7215048476,仅筛题名
+K01,2026,Consistency-Preserving Incremental Transportable Tablespaces (iTTS) for Near-Zero Downtime Autonomous Database Cutovers,https://doi.org/10.56830/ijsie202607,https://openalex.org/W7224128877,仅筛题名
+K01,2026,"Tenant Isolated Envelope Encryption for Multi-Tenant Cloud Storage, and a Simulation Validated Framework for Security Driven Cloud Adoption Reluctance Analytics",https://doi.org/10.1922/comdem.v3i8s.19222,https://openalex.org/W7237345687,仅筛题名
+Cai,2026,LRC-DPoR: Efficient Data Integrity Auditing with Local Repair and Dynamic Updates,https://doi.org/10.1007/978-981-92-3018-1_18,https://openalex.org/W7169674142,仅筛题名
+Cai,2026,Key-Insulated Heterogeneous Signcryption With Public Verification for Multireceiver IoV,https://doi.org/10.1109/jiot.2026.3732432,https://openalex.org/W7212176256,仅筛题名

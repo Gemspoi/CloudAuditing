@@ -1,0 +1,17 @@
+﻿case,actual,expected
+II full recomputation and opening 8,True,True
+II full recomputation and opening 32,True,True
+II full recomputation and opening 128,True,True
+II valid,True,True
+II replay,False,False
+II mismatch field 0,False,False
+II mismatch field 1,False,False
+II mismatch field 2,False,False
+II mismatch field 3,False,False
+II mismatch field 4,False,False
+II mismatch field 5,False,False
+II mismatch field 6,False,False
+II mismatch field 7,False,False
+II fail once,False,False
+II burned,False,False
+II new slot,True,True

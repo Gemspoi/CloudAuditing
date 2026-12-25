@@ -1,0 +1,9 @@
+﻿case,actual,expected
+updated stage accepts,True,True
+prior directory rejected,False,False
+cutover approved,True,True
+changed state,False,False
+target absent,False,False
+new root mismatch,False,False
+consumed transaction,False,False
+new audit,True,True

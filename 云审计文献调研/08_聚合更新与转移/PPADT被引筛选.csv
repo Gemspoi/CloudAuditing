@@ -1,0 +1,53 @@
+﻿序号,年份,旧编号,本次核查,标题,DOI,OpenAlex
+1,2025,,题名筛选,Federated Learning With Small and Large Models With Privacy-Preserving Data Space for Holographic Internet of Things in Consumer Electronics,https://doi.org/10.1109/tce.2025.3573033,https://openalex.org/W4410639293
+2,2025,,摘要 多人移交,Dynamic Certificateless Outsourced Data Auditing Mechanism Supporting Multi-Ownership Transfer via Blockchain Systems,https://doi.org/10.1109/tnsm.2025.3525462,https://openalex.org/W4406046969
+3,2026,,题名筛选,Blockchain-assisted multi-keyword searchable provable data possession for cloud storage,https://doi.org/10.1007/s11432-024-4409-6,https://openalex.org/W7123346246
+4,2023,,题名筛选,Keyword-Based Remote Data Integrity Auditing Supporting Full Data Dynamics,https://doi.org/10.1109/tsc.2023.3339521,https://openalex.org/W4389352433
+5,2025,T02,摘要 迁移与合同,Secure data migration from fair contract signing and efficient data integrity auditing in cloud storage,https://doi.org/10.1016/j.jnca.2025.104173,https://openalex.org/W4408810827
+6,2026,P14,题名筛选,Public auditing with semantic secure data privacy for low-entropy files in cloud storage,https://doi.org/10.1016/j.cose.2026.104826,https://openalex.org/W7119499460
+7,2025,,题名筛选,Enabling flexible multiple-replica cloud storage integrity auditing for cloud-based IoT data,https://doi.org/10.1016/j.sysarc.2025.103404,https://openalex.org/W4409316425
+8,2025,D07,全文 稳定云存储号,Secure Deduplication and Cloud Storage Auditing With Efficient Dynamic Ownership Management and Data Dynamics,https://doi.org/10.1109/tnsm.2025.3569833,https://openalex.org/W4410359310
+9,2026,S05,全文 移交后更新,A Verifiable Secure Sharing and Dynamic Auditing Method for Ownership Transfer of Cloud Data,https://doi.org/10.1109/tcc.2026.3656359,https://openalex.org/W7125504370
+10,2026,,题名筛选,Storage-Efficient Certificateless Public Auditing Scheme With Data Dynamics in the Cloud,https://doi.org/10.1109/jiot.2026.3666927,https://openalex.org/W7131132492
+11,2023,,题名筛选,Privacy-preserving healthcare monitoring for IoT devices under edge computing,https://doi.org/10.1016/j.cose.2023.103464,https://openalex.org/W4386485368
+12,2023,,题名筛选,Block chain-based decentralized public auditing for cloud storage with improved EIGAMAL encryption model,https://doi.org/10.1007/s41870-023-01599-8,https://openalex.org/W4388821767
+13,2024,M03,题名筛选,Certificate-based multi-copy cloud storage auditing supporting data dynamics,https://doi.org/10.1016/j.cose.2024.104096,https://openalex.org/W4402191458
+14,2024,,摘要 无证书转换,Certificateless cloud storage auditing supporting data ownership transfer,https://doi.org/10.1016/j.cose.2024.103738,https://openalex.org/W4391188428
+15,2024,,题名筛选,Cloud storage auditing and data sharing with data deduplication and private information protection for cloud-based EMR,https://doi.org/10.1016/j.cose.2024.103932,https://openalex.org/W4399255992
+16,2025,,摘要 门限转移,"Anonymous and Efficient (t, n)-Threshold Ownership Transfer for Cloud EMRs Auditing",https://doi.org/10.1109/tifs.2025.3534563,https://openalex.org/W4406858712
+17,2023,,题名筛选,An efficient and secure identity-based integrity auditing scheme for sensitive data with anti-replacement attack on multi-cloud storage,https://doi.org/10.1016/j.jksuci.2023.101745,https://openalex.org/W4386485363
+18,2025,,题名筛选,Certificate-based remote auditing protocol with privacy protection and deduplication functions for cloud-assisted applications,https://doi.org/10.1016/j.comnet.2025.111083,https://openalex.org/W4406972922
+19,2026,,题名筛选,CL-DPAS: A certificateless dynamic privacy-assured auditing scheme for medical cloud storage,https://doi.org/10.1016/j.jisa.2026.104613,https://openalex.org/W7204945809
+20,2025,,题名筛选,A privacy preserving batch audit scheme for IoT based cloud data storage,https://doi.org/10.1007/s12083-024-01890-w,https://openalex.org/W4406312376
+21,2025,D08,题名筛选,Blockchain-Enabled Efficient Deduplication and Mixed Auditing for Dynamic Cloud Data,https://doi.org/10.1109/tdsc.2025.3638157,https://openalex.org/W4416748465
+22,2024,,题名筛选,Biometric identification on the cloud: A more secure and faster construction,https://doi.org/10.1016/j.ins.2024.120553,https://openalex.org/W4394579970
+23,2025,S10,摘要 组间及部分所有权,Scalable Cloud Auditing With Efficient Ownership Transfer for Group Transactions,https://doi.org/10.1109/tifs.2025.3636056,https://openalex.org/W7106212872
+24,2025,,摘要 联动更新标签,Block Tag Updatable Certificate-Based Integrity Auditing for Long-Term Cloud Storage,https://doi.org/10.1109/jiot.2025.3598462,https://openalex.org/W4413155025
+25,2024,,题名筛选,Cloud-Assisted Privacy-Preserving Spectral Clustering Algorithm Within a Multi-User Setting,https://doi.org/10.1109/access.2024.3404265,https://openalex.org/W4398226318
+26,2024,,摘要 门限转移,"Cloud EMRs auditing with decentralized (t, n)-threshold ownership transfer",https://doi.org/10.1186/s42400-024-00246-4,https://openalex.org/W4402622852
+27,2025,,题名筛选,Blockchain-based secure deduplication and cloud storage auditing with fair arbitration and privacy protection,https://doi.org/10.1007/s10586-025-05196-1,https://openalex.org/W4413330070
+28,2025,,题名筛选,The hybrid-encryption-based data sharing scheme with keyword-based auditing function in cloud storage setting,https://doi.org/10.1007/s10586-025-05565-w,https://openalex.org/W4414346740
+29,2025,,题名筛选,Advancing Security and Efficiency in IoT Healthcare Applications with Challenges Benefits and Latency Reduction Techniques,https://doi.org/10.52783/jisem.v10i8s.1081,https://openalex.org/W4407181491
+30,2025,,摘要 细粒度转移,A Fine-Grained Ownership Transfer Protocol for Cloud EMRs Auditing,https://doi.org/10.1007/978-981-96-1545-2_2,https://openalex.org/W4407406265
+31,2025,,题名筛选,A Novel Approach to IoT Device Identification via Anti‐Interference Dynamic Integral Neural Network and Multiobjective Fitness‐Dependent Optimizer Algorithm,https://doi.org/10.1002/dac.70041,https://openalex.org/W4408313542
+32,2025,,题名筛选,Privacy-Preserving IoT Image Transmission: Multistage SVD Data Embedding and Heatmap Alignment,https://doi.org/10.1109/jiot.2025.3565014,https://openalex.org/W4409916747
+33,2025,,摘要 溯源,Enable Owner Transfer and Data Traceability in Public Auditing Scheme for Cloud Digital Content,https://doi.org/10.1002/cpe.70309,https://openalex.org/W4414711263
+34,2024,,题名筛选,SDTA: Secure Decentralized Trading Alliance for Electronic Medical Data,https://doi.org/10.1093/comjnl/bxae026,https://openalex.org/W4393131314
+35,2024,,题名筛选,Envisioning Usable Privacy in Smart Environments: A Technical and Intercultural Perspective,https://doi.org/10.59217/jeqv6736,https://openalex.org/W4398208423
+36,2024,,题名筛选,A Certificateless Cloud Auditing Scheme Supporting Efficient Data Ownership Transfer for Smart Healthcare,https://doi.org/10.2139/ssrn.4876512,https://openalex.org/W4399999100
+37,2024,,题名筛选,Internet of Things Multi-area Monitoring Application Research by Integrating Data Warning and Blind Area Data Processing,https://doi.org/10.31449/inf.v48i15.6291,https://openalex.org/W4402985946
+38,2025,,题名筛选,"Privacy-Preserving, Secure and Certificate-Based Integrity Auditing for Cloud Storage",https://doi.org/10.1007/978-981-95-3540-8_19,https://openalex.org/W4415408501
+39,2025,,题名筛选,Multi-Cloud Decentralized Blind Auditing for IoT Data with Lightweight Proofs and Updatable Tags,https://doi.org/10.1109/wf-iot64238.2025.11270742,https://openalex.org/W4417132449
+40,2025,,摘要 变长分段,Delegated Privacy Preserving Audit with Variable Block Size for Resource-Constrained IoT Devices,https://doi.org/10.1109/icites66466.2025.11274297,https://openalex.org/W4417250980
+41,2026,,题名筛选,A Privacy-Preserving Delegable Auditing Scheme with Edge-Assisted Deduplication in IoT,https://doi.org/10.1007/978-981-95-3551-4_11,https://openalex.org/W7118000014
+42,2025,,题名筛选,Cross-Cloud Multi-replica Auditing based on Certificateless Signature,https://doi.org/10.1109/isaics66888.2025.11349843,https://openalex.org/W7125937046
+43,2026,,摘要 长期密钥暴露,Long-Term Key-Exposure-Resilient Deduplication and Integrity Auditing for IoT Without Third Parties,https://doi.org/10.1109/jiot.2026.3674785,https://openalex.org/W7138864663
+44,2026,,摘要 无额外安全信道,Certificateless Provable Data Possession scheme with ownership transfer in cloud storage,https://doi.org/10.1016/j.csi.2026.104184,https://openalex.org/W7166302438
+45,2026,,题名筛选,Dynamic Distributed Encrypted Data Sharing With Lightweight Integrity Checking via Blockchain Systems,https://doi.org/10.1109/tcc.2026.3708084,https://openalex.org/W7166552550
+46,2026,,摘要 聚合与去重,Ownership‐Unaware and Deduplicated Integrity Auditing for Cloud Storage,https://doi.org/10.1002/cpe.70871,https://openalex.org/W7172450469
+47,2026,,题名筛选,A Secure SeDAS-Based Access Control and Authentication Mechanism for Cloud Environment,https://doi.org/10.18280/ijsse.160710,https://openalex.org/W7204168807
+48,2026,,题名筛选,Cloud-Based Auditing System with Efficient Ownership Management for Group Data Transaction: A Literature Survey,https://doi.org/10.22214/ijraset.2026.84677,https://openalex.org/W7204795085
+49,2026,,题名筛选,Data Integrity Auditing Supporting Multi-ownership Transfer in Cloud Storage,https://doi.org/10.1007/978-981-95-9514-3_30,https://openalex.org/W7212151658
+50,2024,,题名筛选,"IoT-Driven Healthcare Communication: Real-Time Interactions, Security, and Ethical Considerations",,https://openalex.org/W7216977882
+51,2026,,题名筛选,A homomorphic hash-based multi-replica data integrity verification scheme for edge computing,https://doi.org/10.1007/s00500-026-11578-3,https://openalex.org/W7221066080
+52,2026,,摘要 连续换主保持标签,Secure Public Auditing for Cloud Data with Efficient Ownership Transfer,https://doi.org/10.1109/iotcct71357.2026.11780908,https://openalex.org/W7234972936

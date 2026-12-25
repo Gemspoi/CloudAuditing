@@ -1,0 +1,10 @@
+﻿case,actual,expected
+I correct,True,True
+I missing y,False,False
+I wrong y,False,False
+I mismatched order,False,False
+III same words new width,True,True
+III changed data,False,False
+III incomplete,False,False
+III wrong order,False,False
+III different challenge,False,False

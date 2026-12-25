@@ -3,135 +3,135 @@
 *{box-sizing:border-box}html{scroll-padding-top:164px}body{margin:0;background:#fcfcf8;color:#162e32;font:16px/1.65 "Microsoft YaHei","PingFang SC",sans-serif}header{background:#113c3b;color:#eef4e8;padding:36px 0 39px}section,article,summary,.wrap{max-width:1120px;margin:auto;padding-inline:30px}h1{margin:7px 0;font:600 clamp(27px,3.8vw,42px)/1.4 "STSong",serif;letter-spacing:.04em}header p{max-width:830px;margin:10px 0 0;line-height:1.85;color:#d8ebe3} header small{color:#ecce8c;letter-spacing:.09em}nav{display:flex;gap:18px;flex-wrap:wrap}a{color:#006c63;text-underline-offset:4px}a:hover{color:#944509}.tools{background:#f0f5f0;position:sticky;top:0;border-bottom:1px solid #c9d5ce;padding:16px 0 8px;z-index:1}.controls{display:grid;grid-template-columns:1.3fr 1.3fr .85fr .65fr auto;gap:9px}select,input,button{font:inherit;font-size:14px;color:inherit;padding:8px 12px;border:1px solid #b4c5bf;border-radius:5px;background:white;min-width:0}button{cursor:pointer}button.active{background:#154f4c;color:white;border-color:#154f4c}.meta{font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}.meta button{padding:3px 9px}.presets{display:flex;gap:7px;flex-wrap:wrap}article{display:grid;grid-template-columns:120px minmax(0,1fr);gap:27px;padding-block:29px;border-bottom:1px solid #ccd8d2}article:target{background:#fff9df}article[hidden]{display:none}.key>*{display:block;margin-bottom:7px}.key a{font:bold 23px/1.7 Consolas,monospace;text-decoration:none}.key strong{font:19px Georgia,serif;color:#566863}.key b,em,small,h3{font-size:14px;font-weight:600;font-style:normal}.A{color:#006558}.B{color:#5b645f}.C{color:#876036}em{color:#905202}small,h3{color:#00685f}h2{font:600 21px/1.32 Georgia,"Microsoft YaHei",sans-serif;margin:5px 0 8px}h2 a{color:inherit;text-decoration:none}.who,.doi,footer{font-size:13px;color:#566963;overflow-wrap:anywhere}.desc{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin:10px 0 16px}h3{margin:6px 0 1px}footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}footer a{font-weight:bold}.doi{font-family:Consolas,monospace}#empty{padding-block:30px}details{padding:12px 0;border-bottom:1px solid #c9d5ce}summary{cursor:pointer;color:#00685f;font-size:15px}details p{margin:5px 0}.wrap{padding-block:6px}
 @media(max-width:880px){.tools{position:static}.controls{grid-template-columns:1fr 1fr}.controls input{grid-column:1/-1}section,article,summary,.wrap{padding-inline:18px}article{grid-template-columns:1fr;gap:3px}.key{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.key>*{margin:0}.desc{grid-template-columns:1fr;gap:8px}html{scroll-padding-top:0}}
 @media print{.tools,details{display:none}header{background:#fff;color:#132933;padding:10px}header p,header small{color:#132933}article{break-inside:avoid;display:block;font-size:11pt;padding-block:11px}.key>*{display:inline;margin-right:1em}h2{font-size:14pt}.desc{gap:12px}a{text-decoration:none}}
-</style><header><section><small>开题前调研　/　2026 年 12 月 24 日</small><h1>云存储完整性审计文献索引</h1><p>88 条资料，按八个主题归类。优先精读的 18 条排在前面。左栏标明证据来源，正文中把作者完成的工作与本次调研需要核对的问题分开。</p></section></header>
+</style><header><section><small>开题前调研　/　2026 年 12 月 25 日</small><h1>云存储完整性审计文献索引</h1><p>88 条资料，按八个主题归类。18 篇已完成全文精读，排在前面。合计 31 条正文核读、56 条摘要或节选、1 条工程资料。左栏标明证据来源，正文中把作者完成的工作与本次调研需要核对的问题分开。</p></section></header>
 <details><summary>查看证据分级、检索范围与使用方法</summary><div class="wrap"><p><b>A 正文核读</b>　取得原文，并核对标注的算法、定义、定理或实验段落。没有独立复证全部定理。</p><p><b>B 摘要或节选</b>　按可见摘要或公开节选记录工作范围。未提到某个性质时，不能推断作者没有实现它。</p><p><b>C 工程资料</b>　用于确认实际存储流程。预印本以 arXiv 或 ePrint 单独标记。</p><p>可输入作者姓氏、编号、DOI 或中文关键词，用空格连接多个条件。点编号定位，点题名访问论文。各专题快捷入口会重置其他条件。全部筛选均在本机运行，外部论文链接需要联网。</p></div></details>
 <div class="tools"><section><div class="controls"><input type="search" placeholder="搜题名、作者、机制或编号" aria-label="关键词" id="kw"><select id="area" aria-label="主题"><option value="">全部主题</option><option>持有性、动态审计与可恢复性</option><option>密文去重与所有权隐私</option><option>第三方审计、定位与仲裁</option><option>密钥安全与审计者更换</option><option>共享数据、撤销与所有权转移</option><option>多云、多副本与恢复</option><option>跨云迁移</option><option>模型检查点与相邻任务</option></select><select id="rank" aria-label="证据"><option value="">全部证据</option><option>A 正文核读</option><option>B 摘要或节选</option><option>C 工程资料</option></select><select id="year" aria-label="年份"><option value="">全部年份</option><option value="recent">2024 年起</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option><option>2020</option><option>2019</option><option>2018</option><option>2017</option><option>2016</option><option>2015</option><option>2014</option><option>2013</option><option>2011</option><option>2010</option><option>2009</option><option>2008</option><option>2007</option><option>未标年份</option></select><button id="reset">重置</button></div>
-<div class="meta"><div class="presets"><button data-group="prior">优先精读</button><button data-group="pass">审计者交接</button><button data-group="share">共享副本更新</button><button data-group="repair">定位与修复</button><button data-group="claim">异常清单复核</button></div><span id="count" aria-live="polite">88 条资料</span></div></section></div>
+<div class="meta"><div class="presets"><button data-group="prior">全文精读 18 篇</button><button data-group="pass">审计者交接</button><button data-group="share">共享副本更新</button><button data-group="repair">定位与修复</button><button data-group="claim">异常清单复核</button></div><span id="count" aria-live="polite">88 条资料</span></div></section></div>
 <section id="empty" hidden>没有匹配记录，可重置筛选或减少关键词。</section><main><article id="K05" data-year="2022" data-area="密钥安全与审计者更换" data-rank="A 正文核读" data-p="1">
-    <div class="key"><a href="#K05">K05</a><strong>2022</strong><b class="A">A 正文核读</b><em>优先精读</em></div>
+    <div class="key"><a href="#K05">K05</a><strong>2022</strong><b class="A">A 正文核读</b><em>已全文精读</em></div>
     <div><small>密钥安全与审计者更换</small><h2><a href="https://doi.org/10.7544/issn1000-1239.20220529" target="_blank" rel="noopener">支持密钥更新与审计者更换的云安全审计方案</a></h2>
     <div class="who">周磊；陈珍珠；付安民；苏铓；俞研<br>计算机研究与发展 · 59(10) · 2247-2260</div>
     <div class="desc"><div><h3>已有工作</h3>AKUAR 按签名密钥泄露、身份密钥泄露或到期、雾节点更换三种情况分别处理。</div><div><h3>对照时要核实什么</h3>基线应复现三种事件，识别时间密钥、身份密钥和标签分别由谁更新，不能把授权更换等同于密钥轮换。</div></div>
     <footer><span>定义1–4，定理1–4，表3/6，图4–8</span><nav><a rel="noopener" target="_blank" href="https://crad.ict.ac.cn/cn/article/pdf/preview/10.7544/issn1000-1239.20220529.pdf">查阅来源 ↗</a> <a rel="noopener" target="_blank" href="https://doi.org/10.7544/issn1000-1239.20220529">DOI ↗</a></nav></footer>
     <div class="doi">10.7544/issn1000-1239.20220529</div></div></article>
 <article id="C01" data-year="2025" data-area="密钥安全与审计者更换" data-rank="A 正文核读" data-p="1">
-    <div class="key"><a href="#C01">C01</a><strong>2025</strong><b class="A">A 正文核读</b><em>优先精读</em></div>
+    <div class="key"><a href="#C01">C01</a><strong>2025</strong><b class="A">A 正文核读</b><em>已全文精读</em></div>
     <div><small>密钥安全与审计者更换</small><h2><a href="https://doi.org/10.19363/J.cnki.cn10-1380/tn.2025.05.12" target="_blank" rel="noopener">支持审计者更换和数据动态的云数据完整性审计方案</a></h2>
     <div class="who">杨帆；袁艺林；张邓凡；李子臣<br>信息安全学报 · 10(3) · 197-208</div>
     <div class="desc"><div><h3>已有工作</h3>雾节点替换时更新标签与密钥，并用 ADCT 保存逻辑索引、块号、版本和时间，处理增删改。</div><div><h3>对照时要核实什么</h3>定理3规定旧节点退出后的能力。实验主图覆盖标签生成、证据生成、证据验证，不能据此推断切换期间的端到端表现。</div></div>
     <footer><span>§2–5，定理1–3，表2–8，图2–4</span><nav><a rel="noopener" target="_blank" href="https://files.sciengine.com/pdfs/2096-1146/FE9E75FC08A14801A95D1F8461EF63C7.pdf">查阅来源 ↗</a> <a rel="noopener" target="_blank" href="https://doi.org/10.19363/J.cnki.cn10-1380/tn.2025.05.12">DOI ↗</a></nav></footer>
     <div class="doi">10.19363/J.cnki.cn10-1380/tn.2025.05.12</div></div></article>
-<article id="K03" data-year="2026" data-area="密钥安全与审计者更换" data-rank="B 摘要或节选" data-p="1">
-    <div class="key"><a href="#K03">K03</a><strong>2026</strong><b class="B">B 摘要或节选</b><em>优先精读</em></div>
+<article id="K03" data-year="2026" data-area="密钥安全与审计者更换" data-rank="A 正文核读" data-p="1">
+    <div class="key"><a href="#K03">K03</a><strong>2026</strong><b class="A">A 正文核读</b><em>已全文精读</em></div>
     <div><small>密钥安全与审计者更换</small><h2><a href="https://doi.org/10.1109/TCC.2026.3759303" target="_blank" rel="noopener">Leakage-resilient Cloud Data Auditing with Efficient Permission Transfer and Error Localization for Secure Cloud Storage Services</a></h2>
     <div class="who">Li, Jing；Zhou, Yanwei；He, Siyu；Qiao, Zirui；Zhu, Tianqing；Zhang, Mingwu<br>IEEE Transactions on Cloud Computing</div>
-    <div class="desc"><div><h3>已有工作</h3>证书式云审计同时研究部分秘密泄露、权限转移和单棵 Merkle 树辅助错误块定位。</div><div><h3>对照时要核实什么</h3>高优先级重叠工作。先查权限客体及转移后旧主体的能力，再考虑新的交接场景。</div></div>
-    <footer><span>公开摘要、Crossref 题录，卷期未定</span><nav><a rel="noopener" target="_blank" href="https://eurekamag.com/research/113/419/113419071.php">查阅来源 ↗</a> <a rel="noopener" target="_blank" href="https://doi.org/10.1109/TCC.2026.3759303">DOI ↗</a></nav></footer>
+    <div class="desc"><div><h3>已有工作</h3>可信 TPA 留任，验证新凭据下的证明后切换拥有者权限。转移后的增删改重建认证器、随机矩阵和树。</div><div><h3>对照时要核实什么</h3>与稳定块号及认证目录比较。对齐泄漏范围、错误定位和整行随机量通信，区分新拥有者与新审计员。</div></div>
+    <footer><span>录用稿 PDF 1–17 页，§IV–VI，第 9 页算法 10，表 IV</span><nav><a rel="noopener" target="_blank" href="https://eurekamag.com/research/113/419/113419071.php">查阅来源 ↗</a> <a rel="noopener" target="_blank" href="https://doi.org/10.1109/TCC.2026.3759303">DOI ↗</a></nav></footer>
     <div class="doi">10.1109/TCC.2026.3759303</div></div></article>
-<article id="A02" data-year="2025" data-area="第三方审计、定位与仲裁" data-rank="B 摘要或节选" data-p="1">
-    <div class="key"><a href="#A02">A02</a><strong>2025</strong><b class="B">B 摘要或节选</b><em>优先精读</em></div>
+<article id="A02" data-year="2025" data-area="第三方审计、定位与仲裁" data-rank="A 正文核读" data-p="1">
+    <div class="key"><a href="#A02">A02</a><strong>2025</strong><b class="A">A 正文核读</b><em>已全文精读</em></div>
     <div><small>第三方审计、定位与仲裁</small><h2><a href="https://doi.org/10.1016/j.future.2025.107709" target="_blank" rel="noopener">Smart contract-based public integrity auditing for cloud storage against malicious auditors</a></h2>
     <div class="who">Tian, Hui；Gan, Nan；Peng, Fang；Quan, Hanyu；Chang, Chin-Chen；Vasilakos, Athanasios V.<br>Future Generation Computer Systems · 166 · 107709</div>
-    <div class="desc"><div><h3>已有工作</h3>合约辅助生成挑战和固化元数据。ACP 验证关键计算，APR 利用元数据回放审计过程。</div><div><h3>对照时要核实什么</h3>须逐一还原两条路径接受的语句及输入，不能统一按全量重验比较。</div></div>
-    <footer><span>出版社摘要及 ACP、APR 节选</span><nav><a rel="noopener" target="_blank" href="https://www.sciencedirect.com/science/article/pii/S0167739X25000044">查阅来源 ↗</a> <a rel="noopener" target="_blank" href="https://doi.org/10.1016/j.future.2025.107709">DOI ↗</a></nav></footer>
+    <div class="desc"><div><h3>已有工作</h3>合约存证。ACP 复算中间量和摘要，APR 再验结果。作者区分发现拖延与确保及时履行。</div><div><h3>对照时要核实什么</h3>将计划未启动、无响应和验证失败分列。合约生成挑战是单独的大项，不能只计结果存证费用。</div></div>
+    <footer><span>出版版 1–15 页，§4–7、表 3 和表 8、第 13 页合约</span><nav><a rel="noopener" target="_blank" href="https://www.sciencedirect.com/science/article/pii/S0167739X25000044">查阅来源 ↗</a> <a rel="noopener" target="_blank" href="https://doi.org/10.1016/j.future.2025.107709">DOI ↗</a></nav></footer>
     <div class="doi">10.1016/j.future.2025.107709</div></div></article>
-<article id="A03" data-year="2026" data-area="第三方审计、定位与仲裁" data-rank="B 摘要或节选" data-p="1">
-    <div class="key"><a href="#A03">A03</a><strong>2026</strong><b class="B">B 摘要或节选</b><em>优先精读</em></div>
+<article id="A03" data-year="2026" data-area="第三方审计、定位与仲裁" data-rank="A 正文核读" data-p="1">
+    <div class="key"><a href="#A03">A03</a><strong>2026</strong><b class="A">A 正文核读</b><em>已全文精读</em></div>
     <div><small>第三方审计、定位与仲裁</small><h2><a href="https://doi.org/10.1016/j.cose.2026.105006" target="_blank" rel="noopener">TMAS: A threshold multi-auditor auditing scheme for weakly trusted cloud–fog collaboration</a></h2>
     <div class="who">Tian, Hui；Wang, Haiju；Fei, Shufan；Quan, Hanyu<br>Computers &amp; Security · 170 · 105006</div>
-    <div class="desc"><div><h3>已有工作</h3>TMAS 以门限签名处理标签和审计结果，绑定轮次标识及挑战摘要，适用于弱信任云雾协作。</div><div><h3>对照时要核实什么</h3>比较门限参与者背书与独立复核输入的区别。委员会内换人与整个信任域切换应分别讨论。</div></div>
-    <footer><span>出版社摘要及贡献节选</span><nav><a rel="noopener" target="_blank" href="https://www.sciencedirect.com/science/article/pii/S0167404826001823">查阅来源 ↗</a> <a rel="noopener" target="_blank" href="https://doi.org/10.1016/j.cose.2026.105006">DOI ↗</a></nav></footer>
+    <div class="desc"><div><h3>已有工作</h3>轮号、种子、挑战摘要与结论一并签发，主节点可轮换。第 13 页明确成员集合和数据静态。</div><div><h3>对照时要核实什么</h3>同一委员会换主与整组交接不同。核对门限背书、原证明可得性、用户供种及诚实在线人数。</div></div>
+    <footer><span>出版版 1–15 页，§4–7、定理 1–5、表 5</span><nav><a rel="noopener" target="_blank" href="https://www.sciencedirect.com/science/article/pii/S0167404826001823">查阅来源 ↗</a> <a rel="noopener" target="_blank" href="https://doi.org/10.1016/j.cose.2026.105006">DOI ↗</a></nav></footer>
     <div class="doi">10.1016/j.cose.2026.105006</div></div></article>
-<article id="A01" data-year="2019" data-area="第三方审计、定位与仲裁" data-rank="B 摘要或节选" data-p="1">
-    <div class="key"><a href="#A01">A01</a><strong>2019</strong><b class="B">B 摘要或节选</b><em>优先精读</em></div>
+<article id="A01" data-year="2019" data-area="第三方审计、定位与仲裁" data-rank="A 正文核读" data-p="1">
+    <div class="key"><a href="#A01">A01</a><strong>2019</strong><b class="A">A 正文核读</b><em>已全文精读</em></div>
     <div><small>第三方审计、定位与仲裁</small><h2><a href="https://doi.org/10.1016/j.future.2019.01.009" target="_blank" rel="noopener">Outsourced dynamic provable data possession with batch update for secure cloud storage</a></h2>
     <div class="who">Guo, Wei；Zhang, Hua；Qin, Sujuan；Gao, Fei；Jin, Zhengping；Li, Wenmin；Wen, Qiaoyan<br>Future Generation Computer Systems · 95 · 309-322</div>
-    <div class="desc"><div><h3>已有工作</h3>ODPDP 将高频验证委托给外部审计员，客户能低频核查日志，另支持批量更新。</div><div><h3>对照时要核实什么</h3>优先复核客户检查的日志字段、证明覆盖的时间范围与通信量。少量指数运算不意味着少量日志。</div></div>
-    <footer><span>出版社摘要及贡献节选</span><nav><a rel="noopener" target="_blank" href="https://www.sciencedirect.com/science/article/pii/S0167739X18319861">查阅来源 ↗</a> <a rel="noopener" target="_blank" href="https://doi.org/10.1016/j.future.2019.01.009">DOI ↗</a></nav></footer>
+    <div class="desc"><div><h3>已有工作</h3>客户与审计者签计划，可选任意历史轮集合批验，合并按秩树路径，批量更新后三方签新根。</div><div><h3>对照时要核实什么</h3>先试每版保存根和历史路径、按根分组回放。低频核查与所有计划轮次均按时完成分开讨论。</div></div>
+    <footer><span>309–322 页，§3.2.4–3.2.5、算法 1–6、图 7</span><nav><a rel="noopener" target="_blank" href="https://www.sciencedirect.com/science/article/pii/S0167739X18319861">查阅来源 ↗</a> <a rel="noopener" target="_blank" href="https://doi.org/10.1016/j.future.2019.01.009">DOI ↗</a></nav></footer>
     <div class="doi">10.1016/j.future.2019.01.009</div></div></article>
 <article id="A06" data-year="2025" data-area="第三方审计、定位与仲裁" data-rank="A 正文核读" data-p="1">
-    <div class="key"><a href="#A06">A06</a><strong>2025</strong><b class="A">A 正文核读</b><em>优先精读</em></div>
+    <div class="key"><a href="#A06">A06</a><strong>2025</strong><b class="A">A 正文核读</b><em>已全文精读</em></div>
     <div><small>第三方审计、定位与仲裁</small><h2><a href="https://doi.org/10.13328/j.cnki.jos.007166" target="_blank" rel="noopener">支持错误定位与数据恢复的多云关键词审计</a></h2>
     <div class="who">薛婧婷；罗抒琴；张文政；李发根；周宇；张晓均<br>软件学报 · 36(3) · 1268-1288</div>
     <div class="desc"><div><h3>已有工作</h3>KMCA 在关键词定向审计中定位错误云与分片，研究恢复。安全部分分别分析标签、关键词关联、证明替换和机密性。</div><div><h3>对照时要核实什么</h3>图7和图8分开考察定位与恢复。复现时区分分片损坏率和错误云比例。</div></div>
     <footer><span>定义1–4，定理1–4，表3–4，图4–8</span><nav><a rel="noopener" target="_blank" href="https://www.jos.org.cn/html/2025/3/7166.htm">查阅来源 ↗</a> <a rel="noopener" target="_blank" href="https://doi.org/10.13328/j.cnki.jos.007166">DOI ↗</a></nav></footer>
     <div class="doi">10.13328/j.cnki.jos.007166</div></div></article>
-<article id="D05" data-year="2026" data-area="密文去重与所有权隐私" data-rank="B 摘要或节选" data-p="1">
-    <div class="key"><a href="#D05">D05</a><strong>2026</strong><b class="B">B 摘要或节选</b><em>优先精读</em></div>
+<article id="D05" data-year="2026" data-area="密文去重与所有权隐私" data-rank="A 正文核读" data-p="1">
+    <div class="key"><a href="#D05">D05</a><strong>2026</strong><b class="A">A 正文核读</b><em>已全文精读</em></div>
     <div><small>密文去重与所有权隐私</small><h2><a href="https://doi.org/10.1109/TON.2025.3614191" target="_blank" rel="noopener">FiDD: Secure Fine-Grained Deduplication and Dynamic Auditing Scheme for Cloud Storage</a></h2>
     <div class="who">Huang, Longxia；Mao, Xue；Zhou, Lei；Wu, Di；Gao, Longxiang；Luan, Tom H.<br>IEEE Transactions on Networking · 34 · 1020-1032</div>
-    <div class="desc"><div><h3>已有工作</h3>FiDD 同时处理块级和文件级去重，使用同态验证标签、双向链表及多重集哈希支持更新。</div><div><h3>对照时要核实什么</h3>“细粒度去重加动态审计”已有直接先例。应同口径比较单块更新波及的标签、索引和拥有者。</div></div>
-    <footer><span>IEEE 摘要</span><nav><a rel="noopener" target="_blank" href="https://ieeexplore.ieee.org/abstract/document/11197056">查阅来源 ↗</a> <a rel="noopener" target="_blank" href="https://doi.org/10.1109/TON.2025.3614191">DOI ↗</a></nav></footer>
+    <div class="desc"><div><h3>已有工作</h3>FiDD 结合文件、块两级去重与动态审计。修改共享块时复制原块并重新判重，其余用户可沿用原块。</div><div><h3>对照时要核实什么</h3>写时复制已明确出现。计入位置数组后缀移动，核实文件密钥变化时旧标签的复用条件。</div></div>
+    <footer><span>1020–1032 页，§IV–V、第 1027 页、图 10–13</span><nav><a rel="noopener" target="_blank" href="https://ieeexplore.ieee.org/abstract/document/11197056">查阅来源 ↗</a> <a rel="noopener" target="_blank" href="https://doi.org/10.1109/TON.2025.3614191">DOI ↗</a></nav></footer>
     <div class="doi">10.1109/TON.2025.3614191</div></div></article>
-<article id="D07" data-year="2025" data-area="密文去重与所有权隐私" data-rank="B 摘要或节选" data-p="1">
-    <div class="key"><a href="#D07">D07</a><strong>2025</strong><b class="B">B 摘要或节选</b><em>优先精读</em></div>
+<article id="D07" data-year="2025" data-area="密文去重与所有权隐私" data-rank="A 正文核读" data-p="1">
+    <div class="key"><a href="#D07">D07</a><strong>2025</strong><b class="A">A 正文核读</b><em>已全文精读</em></div>
     <div><small>密文去重与所有权隐私</small><h2><a href="https://doi.org/10.1109/TNSM.2025.3569833" target="_blank" rel="noopener">Secure Deduplication and Cloud Storage Auditing With Efficient Dynamic Ownership Management and Data Dynamics</a></h2>
     <div class="who">Peng, Xueqi；Shen, Wenting；Yang, Yang；Zhang, Xi<br>IEEE Transactions on Network and Service Management · 22(4) · 3463-3479</div>
-    <div class="desc"><div><h3>已有工作</h3>用 CAONT 局部重加密处理所有权变化，借助索引切换集合维持逻辑位置和存储位置的映射。</div><div><h3>对照时要核实什么</h3>最接近成员变化与内容变化同时发生的场景。应核对并发顺序、状态提交及两类操作各自成本。</div></div>
-    <footer><span>公开摘要及题录</span><nav><a rel="noopener" target="_blank" href="https://www.researchgate.net/publication/391752126_Secure_Deduplication_and_Cloud_Storage_Auditing_with_Efficient_Dynamic_Ownership_Management_and_Data_Dynamics">查阅来源 ↗</a> <a rel="noopener" target="_blank" href="https://doi.org/10.1109/TNSM.2025.3569833">DOI ↗</a></nav></footer>
+    <div class="desc"><div><h3>已有工作</h3>认证器用云存储号，云和 TPA 另存每用户每文件的位置映射。原共享密文局部重加密，审计时可能还需还原。</div><div><h3>对照时要核实什么</h3>两端收到映射更新的时刻不同，按旧挑战复核要保存什么？比较后续拥有者的认证成本。</div></div>
+    <footer><span>3463–3479 页，§V-B、定理 1–3、图 3 和图 12</span><nav><a rel="noopener" target="_blank" href="https://www.researchgate.net/publication/391752126_Secure_Deduplication_and_Cloud_Storage_Auditing_with_Efficient_Dynamic_Ownership_Management_and_Data_Dynamics">查阅来源 ↗</a> <a rel="noopener" target="_blank" href="https://doi.org/10.1109/TNSM.2025.3569833">DOI ↗</a></nav></footer>
     <div class="doi">10.1109/TNSM.2025.3569833</div></div></article>
-<article id="D09" data-year="2026" data-area="密文去重与所有权隐私" data-rank="B 摘要或节选" data-p="1">
-    <div class="key"><a href="#D09">D09</a><strong>2026</strong><b class="B">B 摘要或节选</b><em>优先精读</em></div>
+<article id="D09" data-year="2026" data-area="密文去重与所有权隐私" data-rank="A 正文核读" data-p="1">
+    <div class="key"><a href="#D09">D09</a><strong>2026</strong><b class="A">A 正文核读</b><em>已全文精读</em></div>
     <div><small>密文去重与所有权隐私</small><h2><a href="https://doi.org/10.1109/TCC.2026.3675378" target="_blank" rel="noopener">Efficient and Secure Dynamic Auditing and Deduplication in Multi-Cloud Storage</a></h2>
     <div class="who">Zhang, Xiaoxu；Wang, Rongxi；Chen, Keyan；Ha, Guanxiong；Jia, Chunfu<br>IEEE Transactions on Cloud Computing · 14(2) · 889-903</div>
-    <div class="desc"><div><h3>已有工作</h3>MDAM 将可变 Merkle 树、可更新块级消息锁定加密、秘密共享辅助代理重签名用于多云去重及审计。</div><div><h3>对照时要核实什么</h3>多云、块级更新、去重和错误定位已有相近组合。核对作者给出的对数复杂度具体包括哪些步骤。</div></div>
-    <footer><span>IEEE 摘要</span><nav><a rel="noopener" target="_blank" href="https://ieeexplore.ieee.org/abstract/document/11441461/">查阅来源 ↗</a> <a rel="noopener" target="_blank" href="https://doi.org/10.1109/TCC.2026.3675378">DOI ↗</a></nav></footer>
+    <div class="desc"><div><h3>已有工作</h3>云保留历史版本，但安全游戏每位置只激活最新版本。审计需用户参与转换，路径更新采用 VMHT。</div><div><h3>对照时要核实什么</h3>对比旧任务仍有效与拒绝旧证明答新挑战。单列用户在线轮次、定位误报和多云通信。</div></div>
+    <footer><span>889–903 页，第 893、896–897 页、§VI–VII</span><nav><a rel="noopener" target="_blank" href="https://ieeexplore.ieee.org/abstract/document/11441461/">查阅来源 ↗</a> <a rel="noopener" target="_blank" href="https://doi.org/10.1109/TCC.2026.3675378">DOI ↗</a></nav></footer>
     <div class="doi">10.1109/TCC.2026.3675378</div></div></article>
 <article id="D14" data-year="2025" data-area="密文去重与所有权隐私" data-rank="A 正文核读" data-p="1">
-    <div class="key"><a href="#D14">D14</a><strong>2025</strong><b class="A">A 正文核读</b><em>优先精读</em></div>
+    <div class="key"><a href="#D14">D14</a><strong>2025</strong><b class="A">A 正文核读</b><em>已全文精读</em></div>
     <div><small>密文去重与所有权隐私</small><h2><a href="https://doi.org/10.1109/TC.2025.3540670" target="_blank" rel="noopener">Blockchain-Based Privacy-Preserving Deduplication and Integrity Auditing in Cloud Storage</a></h2>
     <div class="who">Zhang, Qingyang；Qian, Shuai；Cui, Jie；Zhong, Hong；Wang, Fengqun；He, Debiao<br>IEEE Transactions on Computers · 74(5) · 1717-1729</div>
     <div class="desc"><div><h3>已有工作</h3>区分首次与后续上传，以区块链辅助审计，分析用户所有权隐私、标签去重和审计响应条件。</div><div><h3>对照时要核实什么</h3>实验采用 512 KB 至 10 MB 文件、1 KB 块和 128 B 扇区。区分用户、云、链上成本，调整数据规模后重新计时。</div></div>
     <footer><span>§IV，图1–3，定理1–3，表II–VII</span><nav><a rel="noopener" target="_blank" href="https://qyzhang.com/papers/zhang2025auditing.pdf">查阅来源 ↗</a> <a rel="noopener" target="_blank" href="https://doi.org/10.1109/TC.2025.3540670">DOI ↗</a></nav></footer>
     <div class="doi">10.1109/TC.2025.3540670</div></div></article>
 <article id="S06" data-year="2025" data-area="共享数据、撤销与所有权转移" data-rank="A 正文核读" data-p="1">
-    <div class="key"><a href="#S06">S06</a><strong>2025</strong><b class="A">A 正文核读</b><em>优先精读</em></div>
+    <div class="key"><a href="#S06">S06</a><strong>2025</strong><b class="A">A 正文核读</b><em>已全文精读</em></div>
     <div><small>共享数据、撤销与所有权转移</small><h2><a href="https://doi.org/10.13328/j.cnki.jos.007216" target="_blank" rel="noopener">支持高效数据所有权共享的动态云存储审计方案</a></h2>
     <div class="who">殷新春；王经纬；宁建廷<br>软件学报 · 36(7) · 3306-3320</div>
     <div class="desc"><div><h3>已有工作</h3>由可信中心协助验证，密文策略属性基加密支持细粒度共享，九个算法涵盖一对多共享及动态修改。</div><div><h3>对照时要核实什么</h3>表1把共享粒度、加密验证和转移模式分开。实验采用 AND 访问策略，外推到复杂策略需再测。</div></div>
     <footer><span>§3.1–3.2，定理1，表1–2，图2–3</span><nav><a rel="noopener" target="_blank" href="https://www.jos.org.cn/html/2025/7/7216.htm">查阅来源 ↗</a> <a rel="noopener" target="_blank" href="https://doi.org/10.13328/j.cnki.jos.007216">DOI ↗</a></nav></footer>
     <div class="doi">10.13328/j.cnki.jos.007216</div></div></article>
-<article id="S05" data-year="2026" data-area="共享数据、撤销与所有权转移" data-rank="B 摘要或节选" data-p="1">
-    <div class="key"><a href="#S05">S05</a><strong>2026</strong><b class="B">B 摘要或节选</b><em>优先精读</em></div>
+<article id="S05" data-year="2026" data-area="共享数据、撤销与所有权转移" data-rank="A 正文核读" data-p="1">
+    <div class="key"><a href="#S05">S05</a><strong>2026</strong><b class="A">A 正文核读</b><em>已全文精读</em></div>
     <div><small>共享数据、撤销与所有权转移</small><h2><a href="https://doi.org/10.1109/TCC.2026.3656359" target="_blank" rel="noopener">A Verifiable Secure Sharing and Dynamic Auditing Method for Ownership Transfer of Cloud Data</a></h2>
     <div class="who">Zhou, Yousheng；Liang, Shuang；Zuo, Xiangjian；Gao, Junbo；Liu, Yuanni<br>IEEE Transactions on Cloud Computing · 14(1) · 18-31</div>
-    <div class="desc"><div><h3>已有工作</h3>块级消息锁定加密与代理重加密支持所有权移交后继续操作密文，并支持一对多移交。</div><div><h3>对照时要核实什么</h3>先确认转移之前和之后各主体的读、写、审计与撤销权。需对照共享和移交的不同语义。</div></div>
-    <footer><span>公开摘要</span><nav><a rel="noopener" target="_blank" href="https://www.scilit.com/publications/277d729418eeee787eba1ae769e95f37">查阅来源 ↗</a> <a rel="noopener" target="_blank" href="https://doi.org/10.1109/TCC.2026.3656359">DOI ↗</a></nav></footer>
+    <div class="desc"><div><h3>已有工作</h3>以双向令牌转换认证信息，将批内多个文件分别交给接收者，接收方可更新和继续委托审计。</div><div><h3>对照时要核实什么</h3>一对多分配与同文件多人写入有别。与 K03 比较转移确认、逐块转换及后续写入条件。</div></div>
+    <footer><span>18–31 页，定义 3–7、§V–VII、表 III–IV</span><nav><a rel="noopener" target="_blank" href="https://www.scilit.com/publications/277d729418eeee787eba1ae769e95f37">查阅来源 ↗</a> <a rel="noopener" target="_blank" href="https://doi.org/10.1109/TCC.2026.3656359">DOI ↗</a></nav></footer>
     <div class="doi">10.1109/TCC.2026.3656359</div></div></article>
 <article id="P15" data-year="2023" data-area="持有性、动态审计与可恢复性" data-rank="A 正文核读" data-p="1">
-    <div class="key"><a href="#P15">P15</a><strong>2023</strong><b class="A">A 正文核读</b><em>优先精读</em></div>
+    <div class="key"><a href="#P15">P15</a><strong>2023</strong><b class="A">A 正文核读</b><em>已全文精读</em></div>
     <div><small>持有性、动态审计与可恢复性</small><h2><a href="https://doi.org/10.14722/ndss.2023.23307" target="_blank" rel="noopener">Efficient Dynamic Proof of Retrievability for Cold Storage</a></h2>
     <div class="who">Le, Tung；Huang, Pengzhi；Yavuz, Attila A.；Shi, Elaine；Hoang, Thang<br>NDSS Symposium 2023</div>
     <div class="desc"><div><h3>已有工作</h3>Porla 把纠删码和可验证计算结合，分别证明真实性与可恢复性，评估证明大小及端到端时延。</div><div><h3>对照时要核实什么</h3>冷存储数据访问模式是比较前提，不能直接把结果移到高频写入场景。</div></div>
     <footer><span>表I–II，定义3–4，定理2–3，图6–8</span><nav><a rel="noopener" target="_blank" href="https://www.ndss-symposium.org/wp-content/uploads/2023/02/ndss2023_s307_paper.pdf">查阅来源 ↗</a> <a rel="noopener" target="_blank" href="https://doi.org/10.14722/ndss.2023.23307">DOI ↗</a></nav></footer>
     <div class="doi">10.14722/ndss.2023.23307</div></div></article>
 <article id="P16" data-year="2021" data-area="持有性、动态审计与可恢复性" data-rank="A 正文核读" data-p="1">
-    <div class="key"><a href="#P16">P16</a><strong>2021</strong><b class="A">A 正文核读</b><em>优先精读</em></div>
+    <div class="key"><a href="#P16">P16</a><strong>2021</strong><b class="A">A 正文核读</b><em>已全文精读</em></div>
     <div><small>持有性、动态审计与可恢复性</small><h2><a href="https://www.usenix.org/system/files/sec21-anthoine.pdf" target="_blank" rel="noopener">Dynamic Proofs of Retrievability with Low Server Storage</a></h2>
     <div class="who">Anthoine, Gaspard；Dumas, Jean-Guillaume；de Jonghe, Mélanie；Maignan, Aude；Pernet, Clément；Hanling, Michael；Roche, Daniel S.<br>USENIX Security 2021</div>
     <div class="desc"><div><h3>已有工作</h3>低服务器冗余动态 PoR 研究存储和审计代价的权衡，并在云虚拟机上比较单线程、多核和通信成本。</div><div><h3>对照时要核实什么</h3>先固定是否允许线性读取、是否要求提取，再比较证明大小与验证时间。</div></div>
     <footer><span>定理5，表2–7</span><nav><a rel="noopener" target="_blank" href="https://www.usenix.org/system/files/sec21-anthoine.pdf">查阅来源 ↗</a> </nav></footer>
     <div class="doi"></div></div></article>
-<article id="P07" data-year="2024" data-area="持有性、动态审计与可恢复性" data-rank="B 摘要或节选" data-p="1">
-    <div class="key"><a href="#P07">P07</a><strong>2024</strong><b class="B">B 摘要或节选</b><em>优先精读</em></div>
+<article id="P07" data-year="2024" data-area="持有性、动态审计与可恢复性" data-rank="A 正文核读" data-p="1">
+    <div class="key"><a href="#P07">P07</a><strong>2024</strong><b class="A">A 正文核读</b><em>已全文精读</em></div>
     <div><small>持有性、动态审计与可恢复性</small><h2><a href="https://doi.org/10.1016/j.jpdc.2024.104870" target="_blank" rel="noopener">Public cloud object storage auditing: Design, implementation, and analysis</a></h2>
     <div class="who">Chen, Fei；Meng, Fengming；Li, Zhipeng；Li, Li；Xiang, Tao<br>Journal of Parallel and Distributed Computing · 189 · 104870</div>
-    <div class="desc"><div><h3>已有工作</h3>基于真实云对象存储和云虚拟机完成审计，讨论对象存储只提供读写接口时如何运行额外验证计算。</div><div><h3>对照时要核实什么</h3>验证真实部署时单列对象读请求数、跨服务传输量、计算实例和计费单位。</div></div>
-    <footer><span>出版社摘要</span><nav><a rel="noopener" target="_blank" href="https://doi.org/10.1016/j.jpdc.2024.104870">查阅来源 ↗</a> </nav></footer>
+    <div class="desc"><div><h3>已有工作</h3>同区虚拟机从公有云分别读取数据和标签，用户私验。原型每轮抽 460 次，对应 920 次范围读。</div><div><h3>对照时要核实什么</h3>实际有放回抽样与辅助脚本口径有别。区分原始读取、证明序列化、年费及固定实例成本。</div></div>
+    <footer><span>出版版 1–11 页，§4.4–4.7、表 1–4、配套 Java 代码</span><nav><a rel="noopener" target="_blank" href="https://doi.org/10.1016/j.jpdc.2024.104870">查阅来源 ↗</a> </nav></footer>
     <div class="doi">10.1016/j.jpdc.2024.104870</div></div></article>
-<article id="M05" data-year="2025" data-area="多云、多副本与恢复" data-rank="B 摘要或节选" data-p="1">
-    <div class="key"><a href="#M05">M05</a><strong>2025</strong><b class="B">B 摘要或节选</b><em>优先精读</em></div>
+<article id="M05" data-year="2025" data-area="多云、多副本与恢复" data-rank="A 正文核读" data-p="1">
+    <div class="key"><a href="#M05">M05</a><strong>2025</strong><b class="A">A 正文核读</b><em>已全文精读</em></div>
     <div><small>多云、多副本与恢复</small><h2><a href="https://doi.org/10.1016/j.jisa.2025.104262" target="_blank" rel="noopener">FM-DPDP: Fine-grained Multicopy Dynamic Provable Data Possession with flexible storage</a></h2>
     <div class="who">Tang, Caiyuan；Wang, Feng；Zhao, Chenbin；Cui, Hui；Ying, Zuobin；Chang, Ching-Chun；Chang, Chin-Chen<br>Journal of Information Security and Applications · 95 · 104262</div>
-    <div class="desc"><div><h3>已有工作</h3>FM-DPDP 使用 TCHT 与 Shamir 秘密共享，支持数据恢复和更灵活的冗余比例。</div><div><h3>对照时要核实什么</h3>编码冗余和相互独立的完整副本语义不同。应在同等有效冗余及恢复阈值下比较。</div></div>
-    <footer><span>摘要及结论节选</span><nav><a rel="noopener" target="_blank" href="https://doi.org/10.1016/j.jisa.2025.104262">查阅来源 ↗</a> </nav></footer>
+    <div class="desc"><div><h3>已有工作</h3>按倍率分份和三叉树维护认证信息。1.5 倍配置示例用三份中的两份恢复，另有根签名和动态维护。</div><div><h3>对照时要核实什么</h3>按相同恢复阈值对照编码加认证树。恢复部分受损份额不等于从审计响应提取整份文件。</div></div>
+    <footer><span>出版版 1–13 页，§3–6、定义 5、定理 1–5</span><nav><a rel="noopener" target="_blank" href="https://doi.org/10.1016/j.jisa.2025.104262">查阅来源 ↗</a> </nav></footer>
     <div class="doi">10.1016/j.jisa.2025.104262</div></div></article>
-<article id="M08" data-year="2025" data-area="多云、多副本与恢复" data-rank="B 摘要或节选" data-p="1">
-    <div class="key"><a href="#M08">M08</a><strong>2025</strong><b class="B">B 摘要或节选</b><em>优先精读</em></div>
+<article id="M08" data-year="2025" data-area="多云、多副本与恢复" data-rank="A 正文核读" data-p="1">
+    <div class="key"><a href="#M08">M08</a><strong>2025</strong><b class="A">A 正文核读</b><em>已全文精读</em></div>
     <div><small>多云、多副本与恢复</small><h2><a href="https://doi.org/10.1109/TIFS.2025.3630070" target="_blank" rel="noopener">Efficient and Verifiable Proof of Replicated Storage</a></h2>
     <div class="who">Jiang, Tao；He, Fang；Miao, Yinbin；Li, Xinghua；Ma, Jianfeng；Deng, Robert H.<br>IEEE Transactions on Information Forensics and Security · 20 · 12723-12738</div>
-    <div class="desc"><div><h3>已有工作</h3>μPRI-POREP 面向无计时假设的复制存储证明，关注副本块被删除情形。</div><div><h3>对照时要核实什么</h3>若要声称副本独立，须明确所用资源假设、服务器策略和证明对象，普通多标签验证无法自动继承该结论。</div></div>
-    <footer><span>公开摘要及题录</span><nav><a rel="noopener" target="_blank" href="https://www.researchgate.net/publication/397362654_Efficient_and_Verifiable_Proof_of_Replicated_Storage">查阅来源 ↗</a> <a rel="noopener" target="_blank" href="https://doi.org/10.1109/TIFS.2025.3630070">DOI ↗</a></nav></footer>
+    <div class="desc"><div><h3>已有工作</h3>对多份独立编码分别施加公开 PoR。安全定义关注完整编码块缺失，动态操作另需按秩索引。</div><div><h3>对照时要核实什么</h3>不外推物理机房隔离。分开报告副本生成、制签和日常抽查，并标明对照方案的外推设置。</div></div>
+    <footer><span>12723–12738 页，§III–VIII、定理 1–3、附录 A–B</span><nav><a rel="noopener" target="_blank" href="https://www.researchgate.net/publication/397362654_Efficient_and_Verifiable_Proof_of_Replicated_Storage">查阅来源 ↗</a> <a rel="noopener" target="_blank" href="https://doi.org/10.1109/TIFS.2025.3630070">DOI ↗</a></nav></footer>
     <div class="doi">10.1109/TIFS.2025.3630070</div></div></article>
 <article id="A07" data-year="2026" data-area="第三方审计、定位与仲裁" data-rank="B 摘要或节选" data-p="0">
     <div class="key"><a href="#A07">A07</a><strong>2026</strong><b class="B">B 摘要或节选</b></div>

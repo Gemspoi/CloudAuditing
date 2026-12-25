@@ -40,4 +40,4 @@
 | [M05](https://doi.org/10.1016/j.jisa.2025.104262) | `1-s2.0-S2214212625002996-main.pdf` |
 | [M08](https://doi.org/10.1109/TIFS.2025.3630070) | `Efficient_and_Verifiable_Proof_of_Replicated_Storage.pdf` |
 
-本轮没有覆盖原 DOCX、CSV、HTML 和 RIS。在旧 CSV 里筛选“优先精读”为“是”仍能得到相同的 18 篇。上表十一篇旧标记为 B，最新核读范围见本目录。
+2026-12-25 已据本目录将上表 11 篇由 B 更新为 A，同步 CSV、HTML 和 RIS 的核读信息。CSV 筛选“优先精读”为“是”仍能得到上述 18 篇。首轮 DOCX 保留历史统计。后续进度见[选题核查](../06_选题核查/README.md)。

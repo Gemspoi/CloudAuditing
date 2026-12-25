@@ -1,0 +1,9 @@
+﻿case,actual,expected
+tpa-read-1,1,1
+seeded-1,1,1
+tpa-read-4,1,1
+seeded-4,1,1
+tpa-read-16,1,1
+seeded-16,1,1
+tpa-read-32,1,1
+seeded-32,1,1

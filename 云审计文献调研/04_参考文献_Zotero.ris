@@ -51,7 +51,7 @@ T2  - IEEE Transactions on Cloud Computing
 DO  - 10.1109/TCC.2026.3759303
 UR  - https://eurekamag.com/research/113/419/113419071.php
 KW  - 密钥安全与审计者更换
-N1  - K03　B 摘要或节选　公开摘要、Crossref 题录，卷期未定
+N1  - K03　A 正文核读　录用稿 PDF 1–17 页，§IV–VI，第 9 页算法 10，表 IV
 ER  - 
 
 TY  - JOUR
@@ -70,7 +70,7 @@ SP  - 107709
 DO  - 10.1016/j.future.2025.107709
 UR  - https://www.sciencedirect.com/science/article/pii/S0167739X25000044
 KW  - 第三方审计、定位与仲裁
-N1  - A02　B 摘要或节选　出版社摘要及 ACP、APR 节选
+N1  - A02　A 正文核读　出版版 1–15 页，§4–7、表 3 和表 8、第 13 页合约
 ER  - 
 
 TY  - JOUR
@@ -87,7 +87,7 @@ SP  - 105006
 DO  - 10.1016/j.cose.2026.105006
 UR  - https://www.sciencedirect.com/science/article/pii/S0167404826001823
 KW  - 第三方审计、定位与仲裁
-N1  - A03　B 摘要或节选　出版社摘要及贡献节选
+N1  - A03　A 正文核读　出版版 1–15 页，§4–7、定理 1–5、表 5
 ER  - 
 
 TY  - JOUR
@@ -108,7 +108,7 @@ EP  - 322
 DO  - 10.1016/j.future.2019.01.009
 UR  - https://www.sciencedirect.com/science/article/pii/S0167739X18319861
 KW  - 第三方审计、定位与仲裁
-N1  - A01　B 摘要或节选　出版社摘要及贡献节选
+N1  - A01　A 正文核读　309–322 页，§3.2.4–3.2.5、算法 1–6、图 7
 ER  - 
 
 TY  - JOUR
@@ -149,7 +149,7 @@ EP  - 1032
 DO  - 10.1109/TON.2025.3614191
 UR  - https://ieeexplore.ieee.org/abstract/document/11197056
 KW  - 密文去重与所有权隐私
-N1  - D05　B 摘要或节选　IEEE 摘要
+N1  - D05　A 正文核读　1020–1032 页，§IV–V、第 1027 页、图 10–13
 ER  - 
 
 TY  - JOUR
@@ -168,7 +168,7 @@ EP  - 3479
 DO  - 10.1109/TNSM.2025.3569833
 UR  - https://www.researchgate.net/publication/391752126_Secure_Deduplication_and_Cloud_Storage_Auditing_with_Efficient_Dynamic_Ownership_Management_and_Data_Dynamics
 KW  - 密文去重与所有权隐私
-N1  - D07　B 摘要或节选　公开摘要及题录
+N1  - D07　A 正文核读　3463–3479 页，§V-B、定理 1–3、图 3 和图 12
 ER  - 
 
 TY  - JOUR
@@ -188,7 +188,7 @@ EP  - 903
 DO  - 10.1109/TCC.2026.3675378
 UR  - https://ieeexplore.ieee.org/abstract/document/11441461/
 KW  - 密文去重与所有权隐私
-N1  - D09　B 摘要或节选　IEEE 摘要
+N1  - D09　A 正文核读　889–903 页，第 893、896–897 页、§VI–VII
 ER  - 
 
 TY  - JOUR
@@ -247,7 +247,7 @@ EP  - 31
 DO  - 10.1109/TCC.2026.3656359
 UR  - https://www.scilit.com/publications/277d729418eeee787eba1ae769e95f37
 KW  - 共享数据、撤销与所有权转移
-N1  - S05　B 摘要或节选　公开摘要
+N1  - S05　A 正文核读　18–31 页，定义 3–7、§V–VII、表 III–IV
 ER  - 
 
 TY  - CONF
@@ -298,7 +298,7 @@ SP  - 104870
 DO  - 10.1016/j.jpdc.2024.104870
 UR  - https://doi.org/10.1016/j.jpdc.2024.104870
 KW  - 持有性、动态审计与可恢复性
-N1  - P07　B 摘要或节选　出版社摘要
+N1  - P07　A 正文核读　出版版 1–11 页，§4.4–4.7、表 1–4、配套 Java 代码
 ER  - 
 
 TY  - JOUR
@@ -318,7 +318,7 @@ SP  - 104262
 DO  - 10.1016/j.jisa.2025.104262
 UR  - https://doi.org/10.1016/j.jisa.2025.104262
 KW  - 多云、多副本与恢复
-N1  - M05　B 摘要或节选　摘要及结论节选
+N1  - M05　A 正文核读　出版版 1–13 页，§3–6、定义 5、定理 1–5
 ER  - 
 
 TY  - JOUR
@@ -338,7 +338,7 @@ EP  - 12738
 DO  - 10.1109/TIFS.2025.3630070
 UR  - https://www.researchgate.net/publication/397362654_Efficient_and_Verifiable_Proof_of_Replicated_Storage
 KW  - 多云、多副本与恢复
-N1  - M08　B 摘要或节选　公开摘要及题录
+N1  - M08　A 正文核读　12723–12738 页，§III–VIII、定理 1–3、附录 A–B
 ER  - 
 
 TY  - JOUR

@@ -1,0 +1,25 @@
+﻿k,case,expected,actual
+1,replace,1,1
+1,insert,1,1
+1,drop,1,1
+1,different revision rejected,1,1
+1,different rank rejected,1,1
+1,short proof rejected,1,1
+4,replace,1,1
+4,insert,1,1
+4,drop,1,1
+4,different revision rejected,1,1
+4,different rank rejected,1,1
+4,short proof rejected,1,1
+16,replace,1,1
+16,insert,1,1
+16,drop,1,1
+16,different revision rejected,1,1
+16,different rank rejected,1,1
+16,short proof rejected,1,1
+64,replace,1,1
+64,insert,1,1
+64,drop,1,1
+64,different revision rejected,1,1
+64,different rank rejected,1,1
+64,short proof rejected,1,1

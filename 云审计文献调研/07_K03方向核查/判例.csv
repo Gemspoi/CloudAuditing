@@ -1,0 +1,24 @@
+﻿case,expected,observed
+I 600 edits vs list,True,True
+I current signed request,True,True
+I stale version,False,False
+I wrong rank,False,False
+I wrong root,False,False
+I old owner,False,False
+I past last,False,False
+II current,True,True
+II missing,False,False
+II old manifest,False,False
+II wrong session,False,False
+II old approval,False,False
+II changed state,False,False
+II cancelled,False,False
+II stale check,False,False
+II inner failed,False,False
+III exact,True,True
+III omission,False,False
+III truncation,False,False
+III extra tail,False,False
+III reversed roots,False,False
+III wrong mark,False,False
+III all 2048 subsets n=11,True,True

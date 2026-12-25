@@ -1,0 +1,14 @@
+﻿case,expected,result
+accept_1,1,1
+accept_2,1,1
+old_epoch,0,0
+changed_version,0,0
+changed_root,0,0
+wrong_authority,0,0
+missing_entry,0,0
+old_order,0,0
+changed_after_approval,0,0
+authorized_but_different,0,0
+accept_4,1,1
+accept_8,1,1
+accept_16,1,1
