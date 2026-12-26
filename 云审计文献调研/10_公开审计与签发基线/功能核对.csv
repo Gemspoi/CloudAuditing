@@ -1,0 +1,40 @@
+﻿case,result,detail
+联合输出按两侧全长扣账,PASS,仅示范计数，未调用秘密函数
+编辑或换期不重置身份预算,PASS,over budget
+越界联合请求不扣其他余额,PASS,over budget
+跨身份累计证书预算,PASS,over budget
+拒绝负长度,PASS,invalid request
+编辑序列与列表逐步核对,PASS,"替换、插入、删除各 [731, 651, 666] 次"
+连续首插和首删,PASS,各 1024 次，树最高 16 层，最后内容顺序保持
+A 到 B，改第 3 块，换期，插入，C 继承,PASS,6 次签头全秩验证，3 次继承复用原树
+继承后按新秩读取原块及最新修订,PASS,秩 3 对应 id 2、修订 1
+旧头配当前登记,PASS,credential differs from trusted context
+错用前件,PASS,InvalidSignature
+错用权限代,PASS,InvalidSignature
+错用序号,PASS,InvalidSignature
+错用动作,PASS,InvalidSignature
+错用凭据期,PASS,credential differs from trusted context
+根计数不符,PASS,InvalidSignature
+根摘要不符,PASS,InvalidSignature
+证书签名不匹配,PASS,InvalidSignature
+用户签名不匹配,PASS,InvalidSignature
+第二秘密签名不匹配,PASS,InvalidSignature
+缺公钥,PASS,credential size
+路径截断,PASS,truncated
+路径冗余,PASS,wrong opening
+左子树大小为零,PASS,split
+非最短长度,PASS,non-canonical length
+旧目录见证,PASS,split
+重复秩,PASS,non-canonical rank list
+错误秩,PASS,wrong opening
+越界秩,PASS,non-canonical rank list
+零权重,PASS,challenge
+非规范标量,PASS,non-canonical field element
+旧修订的组合,PASS,response mismatch
+少交一组,PASS,response count
+分组逐验和批验,PASS,相同三组、相同叶
+多交一组,PASS,response count
+分组顺序不符,PASS,response mismatch
+不能混用回读头,PASS,InvalidSignature
+回读字节不符,PASS,wrong opening
+边界对照，若登记也退回旧状态,PASS,旧头仍验过，说明须另保当前性
