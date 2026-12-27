@@ -1,0 +1,6 @@
+{"bytes":36956,"case":"mixed","process_peak":30810112,"read_compare_ms":0.2563999999547377,"read_hash_ms":0.3251000000163913,"seed":0}
+{"bytes":813316,"case":"old","process_peak":32579584,"read_compare_ms":0.9429000000236556,"read_hash_ms":3.7444999999715947,"seed":0}
+{"bytes":36956,"case":"mixed","process_peak":30777344,"read_compare_ms":0.21970000001601875,"read_hash_ms":0.3125,"seed":1}
+{"bytes":813316,"case":"old","process_peak":31903744,"read_compare_ms":0.6485000000102445,"read_hash_ms":2.1701999999932013,"seed":1}
+{"bytes":36956,"case":"mixed","process_peak":30687232,"read_compare_ms":0.24160000000847504,"read_hash_ms":0.32380000001285225,"seed":2}
+{"bytes":813316,"case":"old","process_peak":32399360,"read_compare_ms":0.6587000000290573,"read_hash_ms":2.37679999996908,"seed":2}

@@ -1,0 +1,16 @@
+{
+  "pilot": [0,1,2],
+  "main": [100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129],
+  "core": ["old","single","cross","mixed"],
+  "methods": ["head","tree","joint","batch","stored"],
+  "m": [2,4,8,16,32,64],
+  "N": [4096,8192,16384],
+  "s": [64,128,256,452],
+  "fault_core": ["drop","missing","wrong_y","directory"],
+  "pilot_h": [1,2,4,8],
+  "alpha": 0.05, "bootstrap": 4000, "bootseed": 1862,
+  "block_bytes":4096,"Q":256,
+  "timings":"one per independent challenge per arm, alternate directions & cyclic offsets, one untimed warmup per arm/case",
+  "primary":"paired generation+verification and bytes: batch-joint, stored-joint, tree-joint, joint-head. Fault: first and final coverage and total bytes on same challenge.",
+  "budget":"one thread per run, max one retry by batch for verified directory, unmatched frames excluded. Timing excludes external checkpoint."
+}

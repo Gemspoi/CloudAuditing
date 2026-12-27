@@ -1,0 +1,124 @@
+-I -S -B -X utf8 verify_ch3.py
+mixed T, per-batch and combined supports: 91382 1483 509
+mixed direct [186.34, 234.54, 174.27] [32097, 8000, 500, 45295] 1483
+mixed batch [68.37, 117.8, 173.57] [32097, 8000, 500, 45295] 1483
+mixed joint [42.46, 91.88, 173.84] [32097, 8000, 500, 45295] 509
+mixed merkle [0.66, 47.05, 89.33] [32097, 7744, 3415, 47954] None
+saved B with/without installed parameters 2659 -22093
+extra computation (ms), modeled break-even (Mbit/s): 128.6716 0.1653
+old T, per-batch and combined supports: 112455 27821 510
+old direct [3034.55, 3093.2, 220.5] [88353, 33860, 500, 127411] 27821
+old batch [690.93, 748.07, 221.18] [88353, 33860, 500, 127411] 27821
+old joint [50.28, 106.47, 222.76] [88353, 33860, 500, 127411] 510
+old merkle [2.57, 57.63, 119.64] [88353, 32660, 62604, 188315] None
+saved B with/without installed parameters 60904 36152
+extra computation (ms), modeled break-even (Mbit/s): 151.5086 3.2159
+long T, per-batch and combined supports: 115260 1526 510
+long direct [200.72, 251.11, 165.59] [32097, 1828, 500, 39123] 1526
+long batch [89.5, 140.64, 200.81] [32097, 1828, 500, 39123] 1526
+long joint [51.33, 105.28, 190.73] [32097, 1828, 500, 39123] 510
+long merkle [0.68, 51.73, 87.66] [32097, 1780, 3491, 42066] None
+saved B with/without installed parameters 2943 -21809
+extra computation (ms), modeled break-even (Mbit/s): 156.2522 0.1507
+single T, per-batch and combined supports: 0 0 0
+single direct [11.27, 64.13, 440.0] [32476, 128976, 500, 166650] 0
+single batch [3.9, 57.71, 452.29] [32476, 128976, 500, 166650] 0
+single joint [3.85, 58.15, 467.04] [32476, 128976, 500, 166650] 0
+single merkle [0.67, 49.5, 205.59] [32476, 121744, 453, 159371] None
+saved B with/without installed parameters -7279 -32031
+extra computation (ms), modeled break-even (Mbit/s): 275.5507 none
+{'windows': 1848, 'crossing_empty': 18, 'clean': 452, 'mixed': {'PASS': 328, 'HOLD': 86, 'DENY': 38}, 'pp_merkle_equal': True, 'overall': 'NOT_ALL_PASS', 'retained_after_y_error': 452, 'old_checkpoint': 'REJECT', 'damaged_common_proof': 'REJECT', 'independent_subsets': ['OK', 'REJECT', 'MISSING', 'TIMEOUT'], 'recovered_items': 113}
+16384 452 2 batch count, sum of supports, union (min/median/max) [(2, 2.0, 2), (1018, 1020.0, 1020), (510, 510.0, 510)]
+16384 452 4 batch count, sum of supports, union (min/median/max) [(4, 4.0, 4), (2021, 2028.5, 2039), (508, 510.0, 510)]
+16384 452 8 batch count, sum of supports, union (min/median/max) [(8, 8.0, 8), (3994, 4022.0, 4043), (508, 510.0, 510)]
+16384 452 16 batch count, sum of supports, union (min/median/max) [(16, 16.0, 16), (7817, 7913.5, 8003), (508, 510.0, 510)]
+16384 452 32 batch count, sum of supports, union (min/median/max) [(32, 32.0, 32), (15111, 15278.5, 15558), (508, 510.0, 510)]
+16384 452 64 batch count, sum of supports, union (min/median/max) [(64, 64.0, 64), (28012, 28676.5, 29260), (508, 510.0, 510)]
+4096 452 uniform batch count, sum of supports, union (min/median/max) [(16, 16.0, 16), (7850, 7901.0, 8007), (508, 510.0, 510)]
+8192 452 uniform batch count, sum of supports, union (min/median/max) [(32, 32.0, 32), (14909, 15273.0, 15625), (508, 510.0, 510)]
+16384 64 uniform batch count, sum of supports, union (min/median/max) [(36, 42.0, 46), (11342, 12312.5, 13181), (488, 505.0, 510)]
+16384 128 uniform batch count, sum of supports, union (min/median/max) [(51, 56.0, 60), (17252, 18749.0, 19757), (504, 507.0, 510)]
+16384 256 uniform batch count, sum of supports, union (min/median/max) [(60, 63.0, 64), (23919, 24591.5, 25600), (506, 509.0, 510)]
+16384 452 uniform batch count, sum of supports, union (min/median/max) [(63, 64.0, 64), (27224, 28135.5, 28753), (508, 510.0, 510)]
+-B -X utf8 verify_ch3.py --example
+mixed T, per-batch and combined supports: 91382 1483 509
+mixed direct [186.34, 234.54, 174.27] [32097, 8000, 500, 45295] 1483
+mixed batch [68.37, 117.8, 173.57] [32097, 8000, 500, 45295] 1483
+mixed joint [42.46, 91.88, 173.84] [32097, 8000, 500, 45295] 509
+mixed merkle [0.66, 47.05, 89.33] [32097, 7744, 3415, 47954] None
+saved B with/without installed parameters 2659 -22093
+extra computation (ms), modeled break-even (Mbit/s): 128.6716 0.1653
+old T, per-batch and combined supports: 112455 27821 510
+old direct [3034.55, 3093.2, 220.5] [88353, 33860, 500, 127411] 27821
+old batch [690.93, 748.07, 221.18] [88353, 33860, 500, 127411] 27821
+old joint [50.28, 106.47, 222.76] [88353, 33860, 500, 127411] 510
+old merkle [2.57, 57.63, 119.64] [88353, 32660, 62604, 188315] None
+saved B with/without installed parameters 60904 36152
+extra computation (ms), modeled break-even (Mbit/s): 151.5086 3.2159
+long T, per-batch and combined supports: 115260 1526 510
+long direct [200.72, 251.11, 165.59] [32097, 1828, 500, 39123] 1526
+long batch [89.5, 140.64, 200.81] [32097, 1828, 500, 39123] 1526
+long joint [51.33, 105.28, 190.73] [32097, 1828, 500, 39123] 510
+long merkle [0.68, 51.73, 87.66] [32097, 1780, 3491, 42066] None
+saved B with/without installed parameters 2943 -21809
+extra computation (ms), modeled break-even (Mbit/s): 156.2522 0.1507
+single T, per-batch and combined supports: 0 0 0
+single direct [11.27, 64.13, 440.0] [32476, 128976, 500, 166650] 0
+single batch [3.9, 57.71, 452.29] [32476, 128976, 500, 166650] 0
+single joint [3.85, 58.15, 467.04] [32476, 128976, 500, 166650] 0
+single merkle [0.67, 49.5, 205.59] [32476, 121744, 453, 159371] None
+saved B with/without installed parameters -7279 -32031
+extra computation (ms), modeled break-even (Mbit/s): 275.5507 none
+{'windows': 1848, 'crossing_empty': 18, 'clean': 452, 'mixed': {'PASS': 328, 'HOLD': 86, 'DENY': 38}, 'pp_merkle_equal': True, 'overall': 'NOT_ALL_PASS', 'retained_after_y_error': 452, 'old_checkpoint': 'REJECT', 'damaged_common_proof': 'REJECT', 'independent_subsets': ['OK', 'REJECT', 'MISSING', 'TIMEOUT'], 'recovered_items': 113}
+16384 452 2 batch count, sum of supports, union (min/median/max) [(2, 2.0, 2), (1018, 1020.0, 1020), (510, 510.0, 510)]
+16384 452 4 batch count, sum of supports, union (min/median/max) [(4, 4.0, 4), (2021, 2028.5, 2039), (508, 510.0, 510)]
+16384 452 8 batch count, sum of supports, union (min/median/max) [(8, 8.0, 8), (3994, 4022.0, 4043), (508, 510.0, 510)]
+16384 452 16 batch count, sum of supports, union (min/median/max) [(16, 16.0, 16), (7817, 7913.5, 8003), (508, 510.0, 510)]
+16384 452 32 batch count, sum of supports, union (min/median/max) [(32, 32.0, 32), (15111, 15278.5, 15558), (508, 510.0, 510)]
+16384 452 64 batch count, sum of supports, union (min/median/max) [(64, 64.0, 64), (28012, 28676.5, 29260), (508, 510.0, 510)]
+4096 452 uniform batch count, sum of supports, union (min/median/max) [(16, 16.0, 16), (7850, 7901.0, 8007), (508, 510.0, 510)]
+8192 452 uniform batch count, sum of supports, union (min/median/max) [(32, 32.0, 32), (14909, 15273.0, 15625), (508, 510.0, 510)]
+16384 64 uniform batch count, sum of supports, union (min/median/max) [(36, 42.0, 46), (11342, 12312.5, 13181), (488, 505.0, 510)]
+16384 128 uniform batch count, sum of supports, union (min/median/max) [(51, 56.0, 60), (17252, 18749.0, 19757), (504, 507.0, 510)]
+16384 256 uniform batch count, sum of supports, union (min/median/max) [(60, 63.0, 64), (23919, 24591.5, 25600), (506, 509.0, 510)]
+16384 452 uniform batch count, sum of supports, union (min/median/max) [(63, 64.0, 64), (27224, 28135.5, 28753), (508, 510.0, 510)]
+PASS {1: 'PASS', 2: 'PASS'} Merkle agrees
+NOT_ALL_PASS {1: 'HOLD', 2: 'PASS'} Merkle agrees
+Old view, swapped weights, changed response, rejected opening, isolated row: OK
+-I -S -B -X utf8 check_ch3_coverage.py
+原样本 452 行 16 批 16 凭据 {'PASS': 328, 'HOLD': 86, 'DENY': 38}
+按原批、槽排序后发生位移的行数 0 直接顺序交付的等级差异 0
+原样本先按批判定再映射的正确行数 452
+各批命中量 [(0, 147), (1, 76), (2, 33), (3, 16), (4, 7), (5, 1), (6, 1), (8, 1), (10, 1), (11, 1), (14, 1), (15, 1), (16, 1), (19, 1), (20, 1), (21, 163)]
+四组按下标轮转的各组批数 [9, 8, 8, 9] 共 34
+四组按原批连续切分的各组批数 [1, 3, 14, 1] 共 19
+每组分别附批记录时，批记录条数相差 15
+样本装箱的各组批数 [1, 1, 5, 11] 共 18 下界 18
+轮转、原批连续、样本装箱若每组独立附 236 B 原始批记录，仅此字段的字节数 [8024, 4484, 4248]
+单个分组不可用且其他前提完好时，共同开口 / 整批分组上界 / 四个等长独立组的最坏保留行数 0 289 339
+受控重排，30 个种子，最小值/中位数/最大值
+  发生位移的行数 (448, 451.0, 452)
+  忽略行映射时错归的等级数 (170, 191.5, 212)
+  正确按批回填的错归数 0
+跨批共用一张凭据，22 个合成边界
+  限制每张凭据只能给一个等级时最少误分行数 (147, 168.5, 229)
+  正确按批回填的错归数 0
+诊断通过。没有计时或密码学验证。
+-B -X utf8 check_ch3_revisions.py
+repo view=0 ranks=[0] y_matches=False PP=CONTENT_REJECT Merkle=response mismatch
+repo view=0 ranks=[0, 1] y_matches=False PP=CONTENT_REJECT Merkle=response mismatch
+repo view=0 ranks=[0, 2] y_matches=False PP=CONTENT_REJECT Merkle=response mismatch
+repo view=0 ranks=[0, 1, 2] y_matches=False PP=CONTENT_REJECT Merkle=response mismatch
+PASS {1: 'PASS', 2: 'PASS'} Merkle agrees
+repo view=1 ranks=[0] y_matches=False PP=CONTENT_REJECT Merkle=response mismatch
+repo view=1 ranks=[0, 1] y_matches=False PP=CONTENT_REJECT Merkle=response mismatch
+repo view=1 ranks=[0, 2] y_matches=False PP=CONTENT_REJECT Merkle=response mismatch
+repo view=1 ranks=[0, 1, 2] y_matches=False PP=CONTENT_REJECT Merkle=response mismatch
+NOT_ALL_PASS {1: 'HOLD', 2: 'PASS'} Merkle agrees
+Old view, swapped weights, changed response, rejected opening, isolated row: OK
+repo      PP     correct=6/14 mismatch=8/14
+repo      Merkle correct=6/14 mismatch=8/14
+reference PP     correct=14/14 mismatch=0/14
+reference Merkle correct=14/14 mismatch=0/14
+原例更正视图，系数交换时的接口表现 [('PP', 'CONTENT_REJECT', {1: 'HOLD', 2: 'PASS'}), ('Merkle', 'raised ValueError', 'response mismatch')]
+14 项 = 两份政策 × 7 个非空秩子集。只核对该三行样例，不能解释为线上错误率。

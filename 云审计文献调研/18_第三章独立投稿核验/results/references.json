@@ -1,0 +1,516 @@
+{
+  "as_of": "2026-12-27",
+  "date_basis": "collection host, topical search cutoff",
+  "lookup": {
+    "pas": {
+      "url": "http://ranger.uta.edu/~jiang/publication/Journals/2019/2019-Information%20Sciences%28Hui%20Tian%29.pdf",
+      "bytes": 1384984,
+      "sha256": "1fbbd59be44f7d7912a6e4d23811e95b0aaaaf644309760c303556ccc5b573a2",
+      "status": "PDF"
+    },
+    "oruta": {
+      "url": "https://iqua.ece.toronto.edu/papers/boyang-tcc14.pdf",
+      "bytes": 583944,
+      "sha256": "4eee0d5592e39a738a3672fa176628cd809b7afe20d6d31fef0dc3a71f99069e",
+      "status": "PDF"
+    },
+    "ndn": {
+      "url": "https://conferences.sigcomm.org/acm-icn/2017/proceedings/icn17-10.pdf",
+      "bytes": 1196403,
+      "sha256": "bc13f88e8c32470cdf3aec4c909094430e968477457b28f82933dcb54b6df584",
+      "status": "PDF"
+    },
+    "etsi": {
+      "url": "https://www.etsi.org/deliver/etsi_ts/119100_119199/11910202/01.04.01_60/ts_11910202v010401p.pdf",
+      "bytes": 464535,
+      "sha256": "b3481e9078e60901dd480ec2605e1daa2b84e47aebd73bf6b681e25ef27dfb83",
+      "status": "PDF"
+    },
+    "wcoa": {
+      "url": "https://api.openalex.org/works/https://doi.org/10.1002/cpe.70309",
+      "sha256": "d6846140cdf3c5c8b6ea3e52f9fb9b9a1785e5955d29a3cd71a7507350a49371",
+      "status": "metadata"
+    },
+    "wcss": {
+      "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1002/cpe.70309?fields=title,openAccessPdf,authors",
+      "sha256": "cbcfc9bab0f09f9746049149d800958ce3d93fc57c8b7676d1052cba0dea072d",
+      "status": "metadata"
+    },
+    "wccr": {
+      "url": "https://api.crossref.org/works/10.1002/cpe.70309",
+      "sha256": "745b9fc4dfff99ce8c25a073fba314a6cf16aab24ff6f74fd69801c4fa488aa1",
+      "status": "metadata"
+    },
+    "pcoa": {
+      "url": "https://api.openalex.org/works/https://doi.org/10.1007/978-3-031-22972-5_8",
+      "sha256": "ae37260e5080ff1fbd89d0ad831cceca57c3c01e82236e811c0b009fd0fe52f8",
+      "status": "metadata"
+    },
+    "pcss": {
+      "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1007/978-3-031-22972-5_8?fields=title,openAccessPdf,authors",
+      "sha256": "1ed5cc35bab9ec02f4eb7dc685edc3ca3f3380b194a90cfb16d0d7537453f0db",
+      "status": "metadata"
+    },
+    "pccr": {
+      "url": "https://api.crossref.org/works/10.1007/978-3-031-22972-5_8",
+      "sha256": "2eb9c64a0ada9dfa0a78751f390b871f76f0e63cc8f18229a523e61aba54bb39",
+      "status": "metadata"
+    },
+    "wang18": {
+      "status": "user-provided PDF",
+      "pages": 15,
+      "sha256": "96c6c034b0e59e1a3dd3584298837e64302cc14191d078819feacdf4a87626e2",
+      "filename": "Concurrency and Computation - 2025 - Wang - Enable Owner Transfer and Data Traceability in Public Auditing Scheme for Cloud.pdf"
+    },
+    "lp18": {
+      "status": "user-provided PDF",
+      "pages": 28,
+      "sha256": "7ae0cbfb14e869ec77f1c69fde10e11b3e3cc45b8f3221ed9e9d30316dade625",
+      "filename": "asiacrypt2022-final314.pdf"
+    }
+  },
+  "search": {
+    "oa0": {
+      "url": "https://api.openalex.org/works?search=cloud+auditing+historical+authorization+revocation+shared+data&filter=from_publication_date%3A2024-01-01%2Cto_publication_date%3A2026-12-27&per_page=15",
+      "results": [
+        [
+          "https://doi.org/10.1016/j.ins.2026.124326",
+          "Blockchain-based bidirectional secure and traceable auditing for group data sharing"
+        ],
+        [
+          "https://doi.org/10.2139/ssrn.7559339",
+          "Authorization Revocation for Long-Running AI Agents: Root-Scoped Quiescence under Delegation and Asynchronous Execution"
+        ],
+        [
+          "https://doi.org/10.3390/electronics14153104",
+          "Blockchain-Driven Smart Contracts for Advanced Authorization and Authentication in Cloud Security"
+        ],
+        [
+          "https://doi.org/10.32604/cmc.2023.046106",
+          "A Blockchain and CP-ABE Based Access Control Scheme with Fine-Grained Revocation of Attributes in Cloud Health"
+        ],
+        [
+          "https://doi.org/10.1007/s44443-026-01288-z",
+          "A puncturing-based KP-ABE scheme for immediate and scalable user revocation in cloud-assisted IoMT"
+        ],
+        [
+          "https://doi.org/10.3390/automation7060194",
+          "Byzantine-Resilient Zero-Trust Authorization for Edge Internet of Things with Blockchain-Verifiable Audit Checkpoints"
+        ],
+        [
+          "https://doi.org/10.3390/fi18010037",
+          "Leveraging the DAO for Edge-to-Cloud Data Sharing and Availability"
+        ],
+        [
+          "https://doi.org/10.1007/s44443-026-01428-5",
+          "Cross-domain data sharing scheme for industrial IOT based on compact weighted access control and dynamic revocation"
+        ],
+        [
+          "https://doi.org/10.1007/s44443-026-01191-7",
+          "Privacy-preserving secure data sharing in edge-cloud collaborative environments"
+        ],
+        [
+          "https://doi.org/10.21203/rs.3.rs-11092238/v1",
+          "PBAC-ZTA: A Trust-Adaptive Polynomial-Based Access Control Framework for Continuous Authorization in Zero-Trust Cloud Environments"
+        ],
+        [
+          "https://doi.org/10.15407/intechsys.2026.03.102",
+          "Two-Point Authorization Engine with Revocable Sharing for Multitenant Environments"
+        ],
+        [
+          "https://doi.org/10.35377/saucis...1986038",
+          "ACTA: A Verifiable Accountable Decryption Mechanism for Secure and Auditable Blockchain-Based Data Sharing"
+        ],
+        [
+          "https://doi.org/10.55041/ijsrem60423",
+          "SecureSync: A Secure Cloud File Sharing Platform"
+        ],
+        [
+          "https://doi.org/10.1145/3813822.3813895",
+          "Distributed Attribute-Based Threshold Proxy Re-Encryption with Public Verification and User Revocation"
+        ],
+        [
+          "https://doi.org/10.64643/ijirtv12i7-191686-459",
+          "The Unified Adaptive Security (UAS)-Cloud Framework: An Ai-Driven Approach to Cloud Security and Data Protection in Shared Multi-Cloud Environments"
+        ]
+      ],
+      "sha256": "07329937b3dab388573fac8134abf34def315d70f1e7b0d74c351ac676f0a14f"
+    },
+    "cr0": {
+      "url": "https://api.crossref.org/works?query.bibliographic=cloud+auditing+historical+authorization+revocation+shared+data&filter=from-pub-date%3A2024-01-01%2Cuntil-pub-date%3A2026-12-27&rows=12",
+      "results": [
+        [
+          "10.1016/j.sysarc.2026.104024",
+          "Keyword-based data integrity auditing scheme with anonymous authorization for encrypted cloud data"
+        ],
+        [
+          "10.1109/jiot.2026.3728026",
+          "Anonymous Authorization Auditing Scheme Over Fuzzy Multikeyword Searchable Encrypted Data in Cloud Storage"
+        ],
+        [
+          "10.1109/istems60181.2024.10560092",
+          "Certificateless Multi -Replica Data Integrity Auditing for Shared Data in Cloud-Based Disaster Resilience Systems"
+        ],
+        [
+          "10.21203/rs.3.rs-5320312/v1",
+          "A Novel Approach Data Security in Cloud Using Authenticationwith Blockchain Authorization"
+        ],
+        [
+          "10.2139/ssrn.7559339",
+          "Authorization Revocation for Long-Running AI Agents: Root-Scoped Quiescence under Delegation and Asynchronous Execution"
+        ],
+        [
+          "10.1109/rait65068.2025.11088992",
+          "Auditing of Shared Data in Cloud Storage with User Privacy Preserving -Using AES Algorithm"
+        ],
+        [
+          "10.5815/ijcnis.2026.04.05",
+          "Integrity Checking Mechanism for PrivacyPreserved Auditing of Cloud Shared-Data"
+        ],
+        [
+          "10.5220/0014499000005024",
+          "Enhancing Cloud Data Security and Access Control an Efficient Auditing Scheme"
+        ],
+        [
+          "10.1109/tcss.2022.3165213",
+          "Enabling Parity Authenticator-Based Public Auditing With Protection of a Valid User Revocation in Cloud"
+        ],
+        [
+          "10.2139/ssrn.5093310",
+          "Dynamic Remote Data Auditing using Privacy-Preserving Auditing Protocol in Cloud Environment"
+        ],
+        [
+          "10.1002/cpe.70997",
+          "Research on Medical Data Auditing and Revocation Mechanisms in Trusted Execution Environments"
+        ],
+        [
+          "10.2139/ssrn.5080686",
+          "Dynamic Remote Data Auditing using Privacy-Preserving Auditing Protocol in Cloud Environment"
+        ]
+      ],
+      "sha256": "f8926dd55d2b5e6d291dd424afb72a8f321bb84a8290a25f337bee1f83421f94"
+    },
+    "oa1": {
+      "url": "https://api.openalex.org/works?search=long+term+digital+signature+validation+revocation+timestamp&filter=from_publication_date%3A2024-01-01%2Cto_publication_date%3A2026-12-27&per_page=15",
+      "results": [
+        [
+          null,
+          "Benchmarking of classical and post-quantum digital signature algorithms for the creation of RFC3161 timestamps"
+        ],
+        [
+          "https://doi.org/10.5121/csit.2026.160502",
+          "Prolonging Anti-Deepfake Signatures Lifetime with Blockchain-Based Timestamps"
+        ],
+        [
+          "https://doi.org/10.1109/access.2026.3702164",
+          "Quantum-Secure Timestamp for the Integrity of Classical Signatures in Quantum Transition"
+        ],
+        [
+          null,
+          "A Novel Approach in Certificate Revocation and Validation Using Bitcoin’s UTXO Model"
+        ],
+        [
+          "https://doi.org/10.14722/ndss.2024.24017",
+          "Efficient and Timely Revocation of V2X Credentials"
+        ],
+        [
+          "https://doi.org/10.14722/ndss.2026.230213",
+          "CTng: Secure Certificate and Revocation Transparency"
+        ],
+        [
+          "https://doi.org/10.70827/bxjw9358.2024.40.04",
+          "Electronic and Digital Signatures in Banking Systems"
+        ],
+        [
+          "https://doi.org/10.3390/electronics0004724103",
+          "PDFSigDiff: A Differential Study of PDF Approval Signature Validation"
+        ],
+        [
+          "https://doi.org/10.1145/3731599.3767557",
+          "Securing HDF5 Plugins with Digital Signatures"
+        ],
+        [
+          "https://doi.org/10.5753/sbseg.2026.27116",
+          "A Post-Quantum Evidence Layer for Incremental Migration of Legacy Digital Signature Systems"
+        ],
+        [
+          "https://doi.org/10.1109/access.2024.3372390",
+          "Efficient Blockchain-Based Pseudonym Authentication Scheme Supporting Revocation for 5G-Assisted Vehicular Fog Computing"
+        ],
+        [
+          "https://doi.org/10.3390/app152312722",
+          "Standard-Compliant Blockchain Anchoring for Timestamp Tokens"
+        ],
+        [
+          "https://doi.org/10.1109/access.2024.3400530",
+          "A Scheme for Distributed Vehicle Authentication and Revocation in Decentralized VANETs"
+        ],
+        [
+          "https://doi.org/10.3390/electronics15112471",
+          "Blockchain-Enabled Lattice-Based Attribute-Based Searchable Encryption with Instant Revocation"
+        ],
+        [
+          "https://doi.org/10.21203/rs.3.rs-10228660/v1",
+          "An ECC-Diffie Hellman Authentication Scheme with PK-based Revocation for VANETs"
+        ]
+      ],
+      "sha256": "761f0b82e3fd4e027b8198713d8d5721483604afcdaba52f120fe1c82e0bf3f3"
+    },
+    "cr1": {
+      "url": "https://api.crossref.org/works?query.bibliographic=long+term+digital+signature+validation+revocation+timestamp&filter=from-pub-date%3A2024-01-01%2Cuntil-pub-date%3A2026-12-27&rows=12",
+      "status": "no results retrieved"
+    },
+    "oa2": {
+      "url": "https://api.openalex.org/works?search=batch+public+cloud+auditing+invalid+proof+localization&filter=from_publication_date%3A2024-01-01%2Cto_publication_date%3A2026-12-27&per_page=15",
+      "results": [
+        [
+          "https://doi.org/10.3934/bdia.2025006",
+          "Lightweight multi-copy public data auditing scheme with error localization for fog-assisted digital twins"
+        ],
+        [
+          "https://doi.org/10.1007/s10791-026-09994-y",
+          "Cryptographically auditable quantum entropy for cloud HSMs and KMS"
+        ],
+        [
+          "https://doi.org/10.3390/fi18080411",
+          "SDAP-K: A Kerberos-Assisted Secure Data Auditing Protocol for Cloud Storage"
+        ],
+        [
+          "https://doi.org/10.48550/arxiv.2509.15653",
+          "Future-Proofing Cloud Security Against Quantum Attacks: Risk, Transition, and Mitigation Strategies"
+        ],
+        [
+          "https://doi.org/10.34133/icomputing.0619",
+          "BZA-DIA: Blockchain-Based Dynamic Data Integrity Auditing Scheme for Cloud Storage in Artificial-Intelligence-Driven Environments"
+        ],
+        [
+          "https://doi.org/10.1002/cpe.70918",
+          "H‐ SPDZ ‐Cloud: A Formal Prototype for Hierarchical Authenticated MPC in Edge–Fog–Cloud Architectures"
+        ],
+        [
+          "https://doi.org/10.1016/j.heliyon.2024.e34407",
+          "Blockchain-enabled EHR access auditing: Enhancing healthcare data security"
+        ],
+        [
+          "https://doi.org/10.5281/zenodo.24424023",
+          "Temporal auditing of AI outputs"
+        ],
+        [
+          "https://doi.org/10.5281/zenodo.22339329",
+          "From Public Predictions to Auditable Outcomes: Operationalization and Evidence in 120 Cybersecurity Conference Forecasts, 2005–2018"
+        ],
+        [
+          "https://doi.org/10.1145/3799712",
+          "Lightweight and High-Throughput Secure Logging for Internet of Things and Cold Cloud Continuum"
+        ],
+        [
+          "https://doi.org/10.1109/comst.2024.3353265",
+          "Unleashing the Power of Edge-Cloud Generative AI in Mobile Networks: A Survey of AIGC Services"
+        ],
+        [
+          null,
+          "Etterkontroll: Audit Log Analysis for Unauthorized Access Detection"
+        ],
+        [
+          "https://doi.org/10.5281/zenodo.22864584",
+          "Valid State Transition Framework: Audit-Revised Manuscript and Reproducibility Package"
+        ],
+        [
+          "https://doi.org/10.84168/atp.book.221226.1",
+          "AI-Powered Intelligent Test Automation for Cloud-Native"
+        ],
+        [
+          "https://doi.org/10.3390/math12243883",
+          "Certificateless Provable Data Possession Scheme for Cloud-Based Electronic Health Records System"
+        ]
+      ],
+      "sha256": "9d40c7f6774edb0c45e4a6569d71135f1a1dd82ccb7014eb391b2126eae7f670"
+    },
+    "cr2": {
+      "url": "https://api.crossref.org/works?query.bibliographic=batch+public+cloud+auditing+invalid+proof+localization&filter=from-pub-date%3A2024-01-01%2Cuntil-pub-date%3A2026-12-27&rows=12",
+      "results": [
+        [
+          "10.1109/tcc.2024.3452324",
+          "Attribute-Based Hierarchical Keyword Auditing With Batch Fault Localization Assisted by Smart Contracts"
+        ],
+        [
+          "10.1109/tcc.2026.3759303",
+          "Leakage-resilient Cloud Data Auditing with Efficient Permission Transfer and Error Localization for Secure Cloud Storage Services"
+        ],
+        [
+          "10.1109/dss64273.2024.00014",
+          "A Certificate-Based Data Integrity Batch Auditing Scheme in Cloud Storage"
+        ],
+        [
+          "10.1109/iotcct71357.2026.11780908",
+          "Secure Public Auditing for Cloud Data with Efficient Ownership Transfer"
+        ],
+        [
+          "10.2139/ssrn.5218326",
+          "Optimization of Public Data Auditing in Cloud Computing Through Dynamic and Partial Signature-Based Techniques"
+        ],
+        [
+          "10.1109/ciot67574.2025.11410013",
+          "Efficient and Quantum-Resistant Public Auditing Scheme for Cloud-Assisted IoT"
+        ],
+        [
+          "10.1109/ccsb71176.2026.11716436",
+          "Blockchain-Assisted Context-Bound Semantic-Private Batch Auditing for Dynamic Cross-Cloud Storage"
+        ],
+        [
+          "10.1201/9781042026333-30",
+          "Auditing QoS of Public Cloud Server Using Blockchain"
+        ],
+        [
+          "10.2139/ssrn.7081212",
+          "Simple criteria to identify area coverage and localization of invalid data in satellite images"
+        ],
+        [
+          "10.1186/s13677-026-00934-1",
+          "Blockchain-based big data model for public auditing in cloud storage using fully homomorphic encryption and modified future search heuristic approach"
+        ],
+        [
+          "10.56726/irjmets51932",
+          "CloudGuard: Enhancing Security and Privacy through Public Auditing in Cloud Storage."
+        ],
+        [
+          "10.1109/miccis66057.2025.00044",
+          "A Secure Public Auditing Scheme for Cloud Storage Based on Proxy Re-Signature"
+        ]
+      ],
+      "sha256": "80afee4fbdfe724495c06a55aa756167d1a87bd77643e0b356b803d7cfe0f2a0"
+    },
+    "oa3": {
+      "url": "https://api.openalex.org/works?search=shared+data+auditing+traceability+dynamic+user+revocation&filter=from_publication_date%3A2024-01-01%2Cto_publication_date%3A2026-12-27&per_page=15",
+      "results": [
+        [
+          "https://doi.org/10.1016/j.comnet.2024.110623",
+          "Auditable and dynamic access control scheme with behavior and identity tracing"
+        ],
+        [
+          "https://doi.org/10.1002/cpe.70997",
+          "Research on Medical Data Auditing and Revocation Mechanisms in Trusted Execution Environments"
+        ],
+        [
+          "https://doi.org/10.47974/jdmsc-1901",
+          "CR-IBE based data sharing and revocation in the cloud"
+        ],
+        [
+          "https://doi.org/10.1049/ise2/3917525",
+          "Blockchain‐Enabled Privacy‐Preserving Access Control for EHRs Sharing With Optimized User and Attribute Revocation"
+        ],
+        [
+          "https://doi.org/10.48550/arxiv.2505.12968",
+          "Lara: Lightweight Anonymous Authentication with Asynchronous Revocation Auditability"
+        ],
+        [
+          "https://doi.org/10.1016/j.jisa.2026.104421",
+          "Enhanced verifiable traceability and policy update data-sharing system for IoMT against flooding and DDoS attacks"
+        ],
+        [
+          "https://doi.org/10.1007/s44443-026-01428-5",
+          "Cross-domain data sharing scheme for industrial IOT based on compact weighted access control and dynamic revocation"
+        ],
+        [
+          "https://doi.org/10.1109/access.2024.3493464",
+          "Blockchain-Based Traceable Multi-Level Revocation Attribute-Based Encryption"
+        ],
+        [
+          "https://doi.org/10.1145/3736655",
+          "Transaction-Level Blockchain Rewrites with Revocation and Traceability Using Attribute-Based Cryptosystems"
+        ],
+        [
+          "https://doi.org/10.1007/s44443-026-01096-5",
+          "H–trace: a fine–grained access control and traceability framework for medical data sharing based on administrative hierarchies"
+        ],
+        [
+          "https://doi.org/10.64751/ajaccm.2025.v5.n4.641",
+          "IMPROVING SECURITY IN CLOUD STORAGE: AUDITING BY IDENTITY, HIDDEN DATA, AND SECURE SHARING"
+        ],
+        [
+          "https://doi.org/10.53894/ijirss.v8i4.8348",
+          "Dynamic key revocation and recovery framework for smart city authentication systems"
+        ],
+        [
+          "https://doi.org/10.1109/trustcom66490.2025.00288",
+          "Multi-keyword Searchable Encryption Scheme with Policy Hiding Support for User Revocation in Cloud Environment"
+        ],
+        [
+          "https://doi.org/10.48550/arxiv.2505.18279",
+          "Collaborative Memory: Multi-User Memory Sharing in LLM Agents with Dynamic Access Control"
+        ],
+        [
+          "https://doi.org/10.1109/access.2024.3412754",
+          "Secure and Fine-Grained Access Control With Optimized Revocation for Outsourced IoT EHRs With Adaptive Load-Sharing in Fog-Assisted Cloud Environment"
+        ]
+      ],
+      "sha256": "a57b668af736452bc67395f8f3fe0a33f4e29e226de186aade91b09029477d10"
+    },
+    "cr3": {
+      "url": "https://api.crossref.org/works?query.bibliographic=shared+data+auditing+traceability+dynamic+user+revocation&filter=from-pub-date%3A2024-01-01%2Cuntil-pub-date%3A2026-12-27&rows=12",
+      "results": [
+        [
+          "10.1109/icnlp65360.2025.11108365",
+          "A Flexible Dynamic Data Sharing Scheme with Revocation and Traceability in Cloud Computing"
+        ],
+        [
+          "10.1287/isre.2024.1179",
+          "Forget Me If You Can: Auditing User Data Revocation in Recommendation Systems"
+        ],
+        [
+          "10.1109/ngise64126.2025.11085259",
+          "An Efficient Distributed Auditing Scheme with Secure User Revocation"
+        ],
+        [
+          "10.1145/3731867.3731886",
+          "Multi-keyword Searchable Encryption Scheme with Data User Traceability and Revocation"
+        ],
+        [
+          "10.1109/iceect61758.2024.10739201",
+          "Enhancing User Revocation Mechanisms for Shared Resources to Strengthen Data Security in Public Clouds"
+        ],
+        [
+          "10.1016/j.csi.2025.104042",
+          "Multiuser data integrity auditing atop blockchain with secure user revocation for cognitive IoT networks"
+        ],
+        [
+          "10.1109/asens69964.2026.11605199",
+          "Efficient Dynamic Integrity Auditing Scheme for Shared Data in Cognitive IoT"
+        ],
+        [
+          "10.1109/rait65068.2025.11088992",
+          "Auditing of Shared Data in Cloud Storage with User Privacy Preserving -Using AES Algorithm"
+        ],
+        [
+          "10.1016/j.jisa.2023.103676",
+          "Efficient public auditing scheme for non-administrator group with secure user revocation"
+        ],
+        [
+          "10.1109/tcss.2022.3165213",
+          "Enabling Parity Authenticator-Based Public Auditing With Protection of a Valid User Revocation in Cloud"
+        ],
+        [
+          "10.1002/cpe.70997",
+          "Research on Medical Data Auditing and Revocation Mechanisms in Trusted Execution Environments"
+        ],
+        [
+          "10.1007/978-3-030-71522-9_301018",
+          "User Revocation"
+        ]
+      ],
+      "sha256": "81bd0ef191a8eb91ded2b4293b699ce07ef822e6d23ec937de902b48d43f72d3"
+    }
+  },
+  "texts": {
+    "14/bbsta": "5e3d122792264464c0b6d43d27f9a675364895cd8e5eb0756593e0e227d8c25e",
+    "14/pkisn": "e249f212b8a76223960eb8a4f4c139355bb06e26233da517b7d65a769e0247d6",
+    "14/DPDP": "fc49ed2383112d6baa31da477e367a16e58740c4ab1a96401288e5f8d66959ae",
+    "14/pp": "90007a566281cf441f70e7767414cc4d1ead6d11976bd5d8c6f1d077551bd3f3",
+    "16/lprslides": "ca79d3ee9556f2dc4d8154ea9e3a099457d1dd4a90f69b20673a0e89b7d902c3",
+    "16/S06p": "3123b5569603144e3461a35d9c51a634d158d4915339674610a72075c51e2ee5",
+    "16/C01": "97ae284b83f5df01338c21ba82dcfeaa4e398955e8f5aad5e9902628c989adad",
+    "16/A_Verifiable_Secu": "8a0a60f791133e171a458026c32239c1e4795d51f1ca3b9b9ce988d8e6e058cf",
+    "16/tapir": "60a1aa0d35f072ff80ea3ae5afe8628066c996477da1640071f1358d09132282",
+    "16/Leakage-resilient": "35ff6379077d605617d9259dece743210303f44220c8dc796801e627c4b69bc9"
+  }
+}
