@@ -1,0 +1,1 @@
+{"windows": 1848, "crossing_empty": 18, "clean": 452, "mixed": {"PASS": 328, "HOLD": 86, "DENY": 38}, "pp_merkle_equal": true, "overall": "NOT_ALL_PASS", "retained_after_y_error": 452, "old_checkpoint": "REJECT", "damaged_common_proof": "REJECT", "independent_subsets": ["OK", "REJECT", "MISSING", "TIMEOUT"], "recovered_items": 113}
