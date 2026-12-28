@@ -1,0 +1,7 @@
+﻿stage,n,matched18,checks,miss,spurious,misbound,wrong_grade
+controls,96,0,86784,0,0,0,0
+drift,72,0,65088,0,0,0,0
+holdout,4140,0,3742560,0,0,0,0
+main,3240,60,2928960,0,0,0,0
+pilot,486,0,439344,0,0,0,0
+scale,180,0,108240,0,0,0,0

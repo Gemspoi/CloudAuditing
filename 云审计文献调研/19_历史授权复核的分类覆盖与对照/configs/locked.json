@@ -1,0 +1,78 @@
+{
+  "pilot": {
+    "cross_0_pp_452_3.jsonl": "6563a3b2eeecf31b8251a653423cca9c4fc28b46328fa7260368a7207f2b31af",
+    "cross_1_pp_452_3.jsonl": "b57120cc175c769942a359538015894215958a562a557c9c64f34354686ee969",
+    "cross_2_pp_452_3.jsonl": "5ae9fa45367836311e3dafa003fda7daaf310409143e96974d23d86d6d436996",
+    "dev_0_pp_452_3.jsonl": "dfbd2337e9261fa875b472e8c63155e9d7524d22affbaa7bcb093f7d47684b4d",
+    "dev_1_pp_452_3.jsonl": "1cab0c117b9938fb3c4802406ab350839f5eac5936309b11d1f3e29052ee3d9c",
+    "dev_2_pp_452_3.jsonl": "d9437386bc2950c754a8fe42b0ebc61fdfaa6d5a5480707f5502967562e54f20",
+    "mixed_0_pp_452_3.jsonl": "922c04c9efa62e7b65fdf44a1193d958849391f57c06d19ff69921945349f21f",
+    "mixed_1_pp_452_3.jsonl": "db2676ea03b6eac98ae48b3afab9cfed3a970460673b3307f2ac9be629b43af3",
+    "mixed_2_pp_452_3.jsonl": "e01b2bcacd0d5fda5268fc65e3f111fbd65d254edbaa98b8bc79e1043f0b0307"
+  },
+  "main": {
+    "mixed": 100,
+    "cross": 100
+  },
+  "holdout": {
+    "flat": 19100,
+    "skew": 19200,
+    "mirror": 19300
+  },
+  "routes": [
+    "global",
+    "sorted",
+    "whole",
+    "batch"
+  ],
+  "trials": 30,
+  "workers": 4,
+  "primary": [
+    "max",
+    "uniform",
+    "weighted",
+    "multi"
+  ],
+  "stress": [
+    "PASS",
+    "HOLD",
+    "DENY"
+  ],
+  "pair": "whole - sorted, within archive/challenge; independent archive validation, no pooling",
+  "bootstrap": 4000,
+  "rng": 192811,
+  "budgets": {
+    "exact_units": 4,
+    "rows": 113,
+    "bytes": [
+      4096,
+      8192
+    ],
+    "request_plus_response": [
+      65536,
+      73728
+    ]
+  },
+  "budget_basis": "normal first round reserved. Loss does not free capacity. Headers and content count in the total.",
+  "development": {
+    "dev": 67
+  },
+  "versions": {
+    "cryptography": "50.0.2",
+    "pyblst": "0.3.15",
+    "numpy": "2.3.5"
+  },
+  "system": "Windows-11-10.0.26300-SP0",
+  "cpu": "Intel64 Family 6 Model 181 Stepping 0, GenuineIntel",
+  "logical": 14,
+  "python": "3.12.16 (main, Oct 26 2026, 14:10:56) [MSC v.1944 64 bit (AMD64)]",
+  "points": "85ae556789c834eb06f69acc570b8f137b859eaa978643f9ec631058dd4c9391",
+  "baseline": "46389e9c3e2fe292b0a10031d921915a06c8a5e7",
+  "scripts": {
+    "prepare.py": "185f2f9e80b325a2def04e4467feb7d300a24f64ef7d0fa1a1f2ea96db39ef6e",
+    "rules.py": "1ae7bcc6b81743df2b8d749a92ec4f3451f1ee2a907f5bd6766c7dc61d58a922",
+    "base.py": "65f1fc7ad143a688c5924734d22161354f67f84a5f2100f190451d55394e050c",
+    "experiment.py": "e6b24f02bf09b3f6b91f4a226781b2880ce88ffc389a96d3c1c94c6c9aeb4d9a",
+    "freeze.py": "d2420d9e691f7d176da87a697cfd05679bf5cc9aba16e36fa5d11683b66e4bcb"
+  }
+}
