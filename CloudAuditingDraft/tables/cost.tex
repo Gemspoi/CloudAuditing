@@ -1,25 +1,63 @@
-\begin{table}[htbp]
-\centering\small
-\caption{一次正常首发的主要计算与通信开销}\label{tab:cost}
-\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.15}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\begin{table}[!htbp]
+\centering\linespread{1.0}\small
+\caption{一次正常首发的主要计算开销对比}\label{tab:cost}
+\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.27}
+\setlength{\medmuskip}{2.5mu}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ccc@{}}
 \toprule
-方案 & 云端生成 & 审计方验证\\
+\textbf{方案} & \textbf{云端生成} & \textbf{审计方验证}\\
 \midrule
-Oruta \cite{oruta} & $(k+us)E_1$ & $(2k+s)E_1+(u+2)P$\\
-PASCD \cite{tian} & $(s+r+1)P$ & $P$ 及 $O(s+r)$ 次群运算\\
-\midrule
-双树 & $O(sd+D_v+W+T)$ & $O(s+d+D_v+W+T)$\\
-共同基 PP & $O(sd+D_v+W+A_f+hQ)$ & $O(s+d+D_v+W)$\\
-其中原槽群运算 & $\sum_j\mathrm{MSM}_1(G_j)$ & $sE_2+hE_1+(m_\Sigma+2h)M_L$\\
-\midrule
-方案 & 挑战上行 & 证明下行\\
-\midrule
-Oruta & $O(s)$ & $O(k+u+s)$\\
-PASCD & $O(s+r+u)$ & $O(1)$\\
-双树 & $O(s)$ & $O(s+d+D_v+W+T)$\\
-共同基 PP & $O(s)$ & $O(s+d+D_v+W+h)$\\
+Oruta \cite{oruta}
+ & $\begin{gathered}
+    (k+us)E_1\\
+    {}+s(u+k)C_m+kC_h
+   \end{gathered}$
+ & $\begin{gathered}
+    (2k+s)E_1+(u+2)P\\
+    {}+(2k+s+u)C_m+sC_h
+   \end{gathered}$\\
+\addlinespace[3pt]
+PASCD \cite{tian}
+ & $\begin{gathered}
+    (s+r+1)(P+E_T)\\
+    {}+2(s+r-1)C_m
+   \end{gathered}$
+ & $\begin{gathered}
+    P+2E_1+4E_T\\
+    {}+(s+r+4)C_m+(s+r)C_h
+   \end{gathered}$\\
+\addlinespace[3pt]
+Wang 等\cite{wangtransfer}
+ & $sE_1+(2s-1)C_m$ & $3P+3E_1+2C_m$\\
+\addlinespace[3pt]
+BBSTA \cite{bbsta}
+ & $skC_m$
+ & $\begin{gathered}
+    (v+4)P+n_E E_1\\
+    {}+(n_E-2)C_m+(s+v)C_h
+   \end{gathered}$\\
+\addlinespace[4pt]
+双树
+ & $sdC_m+n_D C_h$
+ & $\begin{gathered}
+    \mathsf{MSM}_1(d)+\mathsf{MSM}_1(s)+(3+2m_\Sigma+a_\Sigma)V_{\rm sig}\\
+    {}+(n_V+n_T)C_h
+   \end{gathered}$\\
+\addlinespace[4pt]
+共同基 PP
+ & $\begin{gathered}
+    \sum_{\kappa=1}^{h}\mathsf{MSM}_1(G_\kappa)+(sd+A_f+s)C_m\\
+    {}+(n_D+n_w)C_h
+   \end{gathered}$
+ & $\begin{gathered}
+    \mathsf{MSM}_1(d)+\mathsf{MSM}_1(s)+(3+2m_\Sigma+a_\Sigma)V_{\rm sig}\\
+    {}+(n_V+n_w)C_h+3sC_m+hE_1+sE_2+(m_\Sigma+2h)M_L+hF_e
+   \end{gathered}$\\
 \bottomrule
 \end{tabular*}\par\smallskip
-\parbox{\linewidth}{\footnotesize $E_1,E_2$ 为两源群指数运算或标量乘，$P$ 为完整配对，$M_L$ 为 Miller 循环。文献行列主要运算，本文行按固定安全参数计渐近量。原槽分项不重复累加，另需每单元一次最终配对比较。}
+\parbox{\linewidth}{\footnotesize
+注：$E_1,E_2,E_T$ 分别计 $\G_1,\G_2,\G_T$ 上的标量乘或幂运算，$\mathsf{MSM}_1(n)$ 计 $\G_1$ 上的 $n$ 项多标量乘，$G_\kappa\le 2Q-2$。
+$P,M_L,F_e,V_{\rm sig}$ 分别计完整配对、Miller 循环、最终幂和验签。
+$C_h$ 计一次哈希，$C_m$ 计一次域乘、乘加或群乘法。$n_E=2s+v(k+1)$ 含标签聚合用幂。
+编码、索引、事件流查询及单独的标量加法略去。}
 \end{table}

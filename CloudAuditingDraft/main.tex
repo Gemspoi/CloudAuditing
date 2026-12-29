@@ -12,7 +12,7 @@
 \setmainfont{texgyrepagella}[
   Extension=.otf, UprightFont=*-regular, ItalicFont=*-italic,
   BoldFont=*-bold, BoldItalicFont=*-bolditalic]
-\linespread{1.16}
+\linespread{1.105}
 \usepackage[left=30mm,right=30mm,top=30mm,bottom=30mm,
             columnsep=20pt,headheight=21pt]{geometry}
 \usepackage{graphicx,booktabs,placeins,tikz,array,tabularx}
@@ -38,8 +38,10 @@
 \renewcommand{\abstracttextfont}{\normalfont\small}
 \titleformat{\section}[block]{\large\bfseries\centering}{\thesection.}{.75em}{}
 \titleformat{\subsection}[block]{\normalsize\bfseries\centering}{\thesubsection.}{.75em}{}
+\titleformat{\subsubsection}[block]{\normalsize\bfseries}{\thesubsubsection}{.7em}{}
 \titlespacing*{\section}{0pt}{2.0ex plus .7ex minus .2ex}{1.1ex plus .3ex}
 \titlespacing*{\subsection}{0pt}{1.65ex plus .5ex minus .2ex}{.85ex plus .25ex}
+\titlespacing*{\subsubsection}{0pt}{1.4ex plus .4ex minus .2ex}{.7ex}
 \setlength{\parindent}{2em}
 \setlength{\emergencystretch}{2em}
 \setlength{\floatsep}{12pt plus 2pt minus 2pt}
@@ -57,9 +59,12 @@
 \renewcommand{\headrulewidth}{.4pt}
 
 \theoremstyle{definition}
+\newtheorem{definition}{定义}
+\newtheorem*{remark}{注记}
 \newtheorem{theorem}{定理}
-\newtheorem{proposition}{命题}
 \newtheorem{lemma}{引理}
+\newtheorem{proposition}{命题}
+\newcounter{algorithm}
 \renewcommand{\proofname}{证明}
 \renewcommand{\qedsymbol}{\ensuremath{\blacksquare}}
 \newcommand{\yes}{\ensuremath{\checkmark}}
@@ -79,10 +84,27 @@
 \newcommand{\avail}{\mathcal U}
 \newcommand{\uid}{\mathit{id}}
 \newcommand{\rev}{\mathit{rev}}
+\newcommand{\alg}[1]{\mathsf{#1}}
+\newcommand{\tup}[1]{\langle #1\rangle}
+\newcommand{\pp}{\mathit{pp}}
+\newcommand{\sid}{\mathit{sid}}
+\newcommand{\req}{\mathsf{Req}}
+\newcommand{\sreq}{\mathsf{SuppReq}}
+\newcommand{\adv}{\mathsf{Adv}}
+\newcommand{\game}[1]{\mathsf{Game}_{#1}}
+\newcommand{\hist}{\mathcal M}
+\newcommand{\rows}{\mathcal P}
+\newcommand{\facts}{\mathcal L}
+\newenvironment{formalsteps}{\begin{list}{(\arabic{enumi})}{%
+  \usecounter{enumi}\setlength{\leftmargin}{2.25em}\setlength{\labelwidth}{1.9em}%
+  \setlength{\labelsep}{.35em}\setlength{\itemsep}{1.5pt}\setlength{\parsep}{0pt}%
+  \setlength{\topsep}{2pt}\setlength{\partopsep}{0pt}}}{\end{list}}
+\newcommand{\phase}[1]{\par\smallskip\noindent\textbf{#1}\quad}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
-\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
-\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}}
 \widowpenalty=6500
 \clubpenalty=6500
 \makeatletter
@@ -110,7 +132,7 @@
 
 \begin{abstract}
 \noindent
-共享文件的审批权限被追溯更正后，接任审计者既需验证当前内容的抽样应答，又需复核每项修订签发时的资格。为此，提出一种以规范修订连接当前目录秩与原签发批槽位的联合审计协议。审计者独立固定发布头、登记根和政策根，分别核验加权应答与历史证明。部分材料缺失时，保留已核资格，允许在原会话中按批补证。证明了可信检查点下的逐项一致性，给出单批失效时的首轮覆盖上界及分类范围。对含 16\,384 个活块的删插档案进行 30 次配对抽查，跨批合并公共基系数使整包生成相对按批多标量乘加速 7.12 倍。与双 Merkle 树相比，向量承诺方案的下行减少 31.80\%，两端计算增加 155.91 毫秒。两次抽查都核实了 452 项中的 226 项，一次查明全部 35 项无资格修订，另一次却漏掉全部 37 项，后者经一次补证全部恢复。结果显示，首轮核实总量达到上界时，仍可能遗漏整类需复查的修订。
+共享文件的审批权限被追溯更正后，接任审计者既需验证当前内容的抽样应答，又需复核每项修订签发时的资格。为此，提出一种以规范修订连接当前目录秩与原签发批槽位的联合审计协议。审计者独立固定发布头、登记根和政策根，分别核验加权应答与历史证明。部分材料缺失时，保留已核资格，允许在原会话中按批补证。证明了可信检查点下的逐项一致性，给出单批失效时的首轮覆盖上界及分类范围。对含 16\,384 个活块的删插档案进行 30 次配对抽查，跨批合并公共基系数使整包生成相对按批多标量乘加速 7.12 倍。与双 Merkle 树相比，向量承诺方案的下行减少 31.80\%，两端计算增加 155.91 毫秒。在混合档的两次抽查中，首轮均核实 452 项中的 226 项，一次查明全部 35 项无资格修订，另一次漏掉全部 37 项，经一次补证后全部查明。结果显示，首轮核实总量达到上界时，仍可能遗漏整类需复查的修订。
 \end{abstract}
 \smallskip
 \noindent\textbf{关键词}\quad 共享云存储\quad 完整性审计\quad 历史授权\quad 向量承诺\quad 逐项复核
@@ -125,7 +147,7 @@
 \FloatBarrier
 
 \begingroup
-\small
+\linespread{1.04}\small
 \providecommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
 \let\oldthebibliography\thebibliography
 \renewcommand{\thebibliography}[1]{%

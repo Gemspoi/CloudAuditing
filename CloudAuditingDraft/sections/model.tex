@@ -1,31 +1,121 @@
-\section{系统模型与形式化定义}
-\subsection{参与方与可信视图}
-图~\ref{fig:system}中，供稿人与审核人依次批准同一批修订，写者按批准的操作维护当前目录并发布版本。授时方为指定批次提供时间下界，登记者在看到完整双签后封存原件。授权方签发票据并公布政策更正。云服务器保存当前块、目录、原档及相应认证路径。接任审计者无需沿用前任的缓存，经云外认证渠道取得检查点 $J$。
+\section{系统模型、方案定义与安全模型}
+\subsection{设计目标}
+\phase{功能目标}
+（1）支持插入、删除和修改，按当前秩定位到同一修订的原签发批与槽位。（2）保留原签包和发布版本，按更正后的政策逐项重判。（3）对缺件、拒绝和超时分别记录，保留已核行并允许在原会话中补证一次。
 
+\phase{安全目标}
+（1）维护当前秩、修订、原槽和挑战系数的一致性，确保通过内容检验的应答等于真实加权向量。（2）保证报告与实际可认证的事实逐行一致，补证只扩充已核域。（3）保证受保护角色首次登记的签名消息可追溯到相应的批准请求。
+
+\subsection{系统模型与主要符号}
+如图~\ref{fig:system}~所示，授权方管理凭据和政策，供稿人与审核人依次批准原批，授时方释放批次专用随机量，登记者封存双签包。写者维护当前目录，发布方签发版本头。检查点服务协调三个视图。云保存当前块、原批与认证路径。接任审计者（下称验方）独立获取检查点，向云发起挑战并形成报告。表~\ref{tab:symbols}~汇总主要符号。
 \input{figures/system}
-令 $F$ 标识文件及其世代，$t$ 为发布版本，$\view$ 为含 $N$ 个活块的有序目录。每个可独立批准的条目对应一个块。逻辑块号 $\uid$ 不复用，修改时增加修订号 $\rev$。原批 $b$ 中的槽号为 $j$，原档 $\arc$ 只追加。用 $D$ 表示内容承诺，则第 $i$ 个挑战行要求
-\begin{equation}\label{eq:join}
- X_i=\view[k_i]=\arc[b_i,j_i],\qquad X_i=(\uid_i,\rev_i,b_i,D_i).
-\end{equation}
-当前秩 $k_i$ 和原槽 $j_i$ 从零编号，行号 $i$ 从一编号。每个 $(F,\uid,\rev)$ 只建档一次，同一块号在当前目录最多有一个活修订。例如，目录中原来排第二的条目因前一项删除而移至首位，其原批槽号却保持不变。槽号由云给出并经验证，不能从当前秩推算。多块对象若需整体审批，还须另证对象清单及分块关系。
-
-写者诚实核对编辑前件、批准范围与目录，登记服务完整收录且不能回填，授权方如实公布已受理的更正。检查点服务保证目标头、登记根 $R$ 和政策根 $S$ 相容且达到任务要求的水位。仅更正政策时可固定头和 $R$，更换 $S$ 后另开任务。旧头签名本身不能证明视图最新。
-
-\subsection{算法接口与输出}
-表~\ref{tab:api}给出七组接口。验方固定会话标识 $\mathit{sid}$、截止时刻及分组规则，保存有序挑战表 $((i,k_i,\alpha_i))_{i=1}^s$。云按批处理时必须保留行号，系数 $\alpha_i$ 始终跟随原行。
 \input{tables/interfaces}
-验方输出 $(C_y,\mathcal L,A)$。全局内容结果 $C_y$ 取通过、拒绝或未完成，$\mathcal L$ 依原行记录证据状态与资格，$A$ 为首轮整包接受位。对证据齐备且核验成功的行，资格取 $\pass$（通过）、$\hold$（待核）或 $\deny$（无资格）。每行先记录 $(i,k_i)$ 与收件状态，验证通过才填入修订、原槽、凭据版本、时间窗和等级。明确缺件、证据拒绝和截至期限未收到响应分别记为缺证、拒绝和超时，均不赋级。待核表示证据有效但无法依据规定的时间界线确定资格。
 
-\subsection{威胁模型与安全实验}\label{sec:game}
-挑战者生成公参和角色密钥，维护明文、真实目录、原批、授权历史和会话记录。概率多项式时间敌手控制云与传输，可选择初始数据，自适应请求合法签发、编辑、发布、政策更正、历史证明及验收反馈。允许其控制无关用户或在归档后取得离任者的密钥，禁止替换信任锚、改写已确认历史或控制目标验方。签发来源另有登记前的密钥保护条件。
+设 $[s]=\{1,\ldots,s\}$，行号从 1 开始，秩与槽号从 0 开始。每个可单独批准的条目对应一个块，逻辑块号在文件世代内不复用，每次修改递增修订号。所审计的关系为
+\begin{equation}\label{eq:join}
+ X_i=\view[k_i]=\arc[b_i,j_i],\qquad
+ X_i=(\uid_i,\rev_i,b_i,D_i),\quad i\in[s].
+\end{equation}
+删除前序叶会改变 $k_i$，但保持 $b_i,j_i$ 不变。同一 $(F,\uid,\rev)$ 只封存一次，每个块号在 $\view$ 中至多有一个活修订。令 $\hist$ 汇集按修订索引的块、签发包、政策记录及三类认证路径。$U_b$ 为单批签发时间上界，$\avail\subseteq[s]$ 为给定可用原件后逐项独立取证所能核实的行集。
+\FloatBarrier
 
-敌手选择合法快照。挑战者固定 $J$ 和真实历史，发起新挑战。敌手可删改、重排、延迟或复用材料，收到首轮反馈后至多响应一次补证。后续发布不改变本会话。挑战者用两份独立参照判定结果。一份从完整历史给出 $X_i^*,j_i^*$、资格 $\gamma_i^*$ 与加权向量 $y^*$。另一份按实际收件、截止时刻和约定单元核对证明关系及事实，确定首轮与补后的应交付域 $I_0,I_f$。该域不从验方最终显示的行反推。
+\subsection{方案形式化定义}
+\subsubsection{算法定义}\label{sec:api}
+$\tup{\cdot}$ 表示逻辑消息元组，字段的编码顺序、类型与长度由 $\enc$ 固定。各算法读取所属实体的本地状态，更新操作同时返回新状态。除验证算法按项记录失败外，非法输入返回 $\bot$，不提交状态变更。目录维护按初始化、编辑和发布三个入口描述。
+\begin{formalsteps}
+\item $\alg{Setup}(1^\lambda,d,Q,\alg{fmt})\to\pp$。管理方选择块编码和原档格式，输出公共基、哈希域、签名参数、信任锚及格式所需的承诺参数。
+\item $\alg{Enrol}(\pp,F,g,\alg{roles},a_g,[\ell_g,e_g))\to((pk_{g,r},sk_{g,r})_{r=1,2},T_g)$。两名签发人各自生成并保管密钥，授权方核对角色、动作和有效期，签发唯一版本的票据。私钥只在对应角色本地输出。
+\item $\alg{Seal}(\pp,F,b,\arc[b,\cdot],T_g,L_b,\nu_b;sk_{g,1},sk_{g,2})\to(C_b,m_b,\sigma_b,\tau_b)$。两名签发人在核对批承诺及其授时上下文后依次签名。批长满足 $1\le n_b\le Q$。
+\item $\alg{Register}(\pp,R_{\rm old},T_g,m_b,\sigma_b,\tau_b,U_b)\to(E_b,R)$。登记者读取预留位置，核对授时上下文与双签，以接收完整包的时刻确定 $U_b$，拒绝重复登记。
+\item $\alg{Init}/\alg{Edit}/\alg{Publish}$。写者和发布方按以下入口维护目录，$\mathcal D$ 为候选目录，$o$ 为获准操作，$\mathcal E$ 为对应登记材料，$sk_{\rm pub}$ 表示两名发布角色各自的签名密钥。
+\[
+\begin{aligned}
+ \alg{Init}(F,(X_i)_i,\mathcal E)&\to\mathcal D,\\
+ \alg{Edit}(F,H_{t-1},\mathcal D,o,\mathcal E)&\to\mathcal D',\\
+ \alg{Publish}(F,t,\mathcal D',\mathcal E;sk_{\rm pub})&\to(\view,H_t).
+\end{aligned}
+\]
+初次发布取 $\mathcal D'=\mathcal D$。此后须核对已确认前件与目标修订。
+\item $\alg{Pin}(F,t,\theta_{\min};H_t,R,S)\to J$。检查点服务选择满足请求的相容水位 $\theta\ge\theta_{\min}$，验方核验检查点后固定视图。
+\item $\alg{Chal}(J,N,s,\alg{mode})\to(Q_c,\req)$。验方生成会话标识，抽取 $s$ 个互异秩及对应非零系数。本地保存 $Q_c$，发送其请求编码 $\req$。模式指定格式、分组和共享方式。
+\item $\alg{Prove}(\pp,Q_c,\view,\arc,\hist)\to\Pi$。云按请求匹配固定视图，生成目录证明、加权应答和各历史单元，依次组帧。
+\item $\alg{Verify}(\pp,J,Q_c,\Pi)\to(C_y,\facts_0,A)$。验方按截止时刻的实际收件分别验证内容与历史，缓存目录、已核事实及未核行。
+\item $\alg{SuppChal}(Q_c,\facts_0)\to\sreq$。验方在目录已认证、仍有未核行且会话未补证时，生成唯一的补证请求。
+\item $\alg{SuppProve}(\pp,Q_c,\sreq,\view,\arc,\hist)\to\Pi'$。云核对请求摘要和行号，按原批为可用行提交独立证据。
+\item $\alg{SuppVerify}(J,Q_c,\sreq,\Pi';C_y,\facts_0,A)\to(C_y,\facts_f,A)$。验方核对未决请求，填充通过检验的空行，关闭会话。无补证时令 $\facts_f=\facts_0$。
+\end{formalsteps}
 
-在任一被计会话发生下列事件之一，敌手即获胜。
-\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
-\item 在 $A=1$ 时，$E_X$ 表示秩、修订、原槽或系数对应错误，$E_g$ 表示原签、动作、时间或政策事实不符，或有行参考等级并非 $\pass$。
-\item $E_C$：$C_y$ 通过而 $y\ne y^*$，无论 $A$ 取何值。整包接受错误向量的事件 $E_y$ 包含在 $E_C$ 内。
-\item $E_I$：任一阶段在应交付域内漏报、重报、错位、错报事实或等级，或给域外行赋级。
-\item $E_{\rm keep}$：补证改写首轮已核元组、$C_y$ 或 $A$。
-\end{itemize}
-拒答会缩小应交付域。上述定义约束验方能据收件报告的事实，不保证云如实解释缺件原因，也不保证第三方能监督恶意验方披露全部收件。
+逐项报告按原行排列。每行记录原行号 $i$、秩 $k_i$ 和收件状态。验收成功时补入 $X_i,j_i,g,L_b,U_b$ 与等级 $\gamma_i\in\{\pass,\hold,\deny\}$，依次表示通过、待核和无资格。明确缺件、证据无效和逾期未收到响应分别记为缺证、拒绝和超时，均保留空等级。内容结果 $C_y$ 取通过、拒绝或未完成，$A\in\{0,1\}$ 表示首轮整包是否接受。
+
+\subsubsection{正确性定义}
+考虑合法建档、编辑和挑战，取 $1\le s\le N$。星号表示从真实目录、原档及政策直接计算的参考值。记 $\alg{Rank}$ 和 $\alg{OpenOK}$ 为目录验秩与单元原槽检验，$\alg{Rows}(\facts)$ 为已赋级行集，$B$ 表示首轮结构完整且编码合法。在诚实建档成功且相应帧完整交付的条件下，要求
+\begin{align}
+ \Pr[\alg{Rank}(H_t,(k_i)_i,\pi_{\rm dir})=(X_i^*)_{i\in[s]}]&=1,\label{eq:corrdir}\\
+ \Pr\!\left[\forall\kappa,\,
+ \bigl(\alg{OpenOK}(\Pi_\kappa,(X_i^*)_{i\in\rows_\kappa})=1\land
+          \forall i\in\rows_\kappa,\ j_i=j_i^*\bigr)\right]&=1,\label{eq:corrslot}\\
+ \Pr[C_y=\pass\ \land\ y=\textstyle\sum_i\alpha_i x_i^*]&=1.\label{eq:corry}
+\end{align}
+式~\eqref{eq:corrslot}~针对交付的完整单元，式~\eqref{eq:corry}~针对已收到的完整内容帧。允许部分历史单元缺失时，以规约确定的应交付域 $I_0,I_f$ 为准。记 $\facts^*$ 为完整参考报告，$A^{(f)},C_y^f$ 为补证后读出的主包位和内容结果。第四项要求为
+\begin{equation}\label{eq:corrreport}
+ \Pr\!\left[
+ \begin{aligned}
+ &\forall v\in\{0,f\},\ \alg{Rows}(\facts_v)=I_v,\quad
+   \facts_v|_{I_v}=\facts^*|_{I_v},\\
+ &A=\ind[B\land C_y=\pass\land I_0=[s]\land\forall i,\gamma_i^*=\pass],\\
+ & I_0\subseteq I_f,\quad (C_y^f,A^{(f)})=(C_y,A)
+ \end{aligned}\right]=1 .
+\end{equation}
+
+\subsection{安全模型}\label{sec:game}
+\subsubsection{威胁模型}
+\phase{敌手能力}
+概率多项式时间敌手控制云与传输，可选择初始数据，自适应请求合法更新、发布和政策更正，观察既往证明与验收反馈，删改、替换、重排或延迟报文。敌手可腐化无关用户，在原件登记后取得离任签发人的密钥。目标验方保留本地挑战和实际收件，敌手不能替换信任锚或改写已确认的历史。
+
+\phase{受保护角色与外部服务}
+公参按规定生成，设置秘密销毁。写者核准前件、获准操作及修订与块承诺间的对应关系，发布方认证真实目录。签发来源实验要求目标角色仅签批准消息，私钥受保护至目标首次登记。授时量在 $L_b$ 前不可预测，登记者核验完整双签、唯一收录并禁止回填。授权方认证凭据范围，完整记录受理的政策更正。检查点服务确认登记覆盖、政策水位与头部相容性，验方通过云外认证渠道检查来源及新鲜性。发布头、登记根和政策根可异步更新，后续水位不改变在途会话。旧头签名只认证既有版本，新鲜性与跨视图一致性由该渠道和检查点服务承担。
+
+\phase{可见信息与证明接口}
+验方可见挑战行、确定性内容承诺、加权应答、凭据身份、原签包和签发窗。对目录、登记、政策与请求摘要采用分域抗碰撞哈希。内容承诺满足定义~\ref{def:binding}~的全域绑定性。PP 后端另采用该定义的跨承诺位置绑定接口，Libert 等\cite{ppr}在随机预言机模型下基于 $n$-DHE 分析该接口。签发来源采用定义~\ref{def:euf}。验方依据实际收件和指定政策判定资格，缺件原因由业务方另行核实。
+
+\filbreak
+\subsubsection{形式化安全游戏}\label{sec:games}
+挑战者 $\mathcal C$ 保留真实目录、原件、密钥状态和会话记录。前两个游戏共用一次执行，分别判定两类事件。会话按 $\sid$ 隔离，允许交错执行。敌手可自适应选择目标快照，各查询须通过相应的权限与前件检查，非法查询返回 $\bot$。每个游戏的优势定义为至少一个目标会话满足胜利条件的概率。
+
+\phase{游戏一 $\game{1}$（联合定位与内容应答不可伪造性）}
+\begin{formalsteps}
+\item \textbf{初始化阶段。} $\mathcal C$ 运行 $\alg{Setup}$ 和 $\alg{Enrol}$，接收敌手选择的初始文件，按合法建档流程完成首次发布。给出公参、公钥和初始认证状态，保存每次发布的有序明文序列。
+\item \textbf{询问阶段。} $\mathcal A_1$ 可自适应申请签发、登记、编辑、政策更正和历史审计，取得合法证明与反馈，查询各域预言机和允许腐化的密钥。
+\item \textbf{挑战阶段。} $\mathcal A_1$ 选定合法的 $F,t$ 和政策视图。$\mathcal C$ 固定 $J$，以新会话标识和独立抽样生成 $\req$，从真实历史确定 $(X_i^*,j_i^*,\alpha_i)_{i\in[s]}$ 及 $y^*=\sum_i\alpha_i x_i^*$。若同一会话后续发生补证，挑战及首轮判定均保持不变。
+\item \textbf{伪造与判定阶段。} 敌手提交一份主包或部分帧。挑战者执行 $\alg{Verify}$，以本地挑战表为准逐行比较。$E_X$ 表示 $A=1$ 且某行的秩、修订、原槽或系数关联偏离参考。$E_C$ 表示 $C_y=\pass$ 且 $y\ne y^*$，包括 $A=0$ 的情形。由验收规则，$E_y=\{A=1\land y\ne y^*\}\subseteq E_C$。
+\end{formalsteps}
+\begin{equation}\label{eq:adv1}
+ \adv_{\mathcal A_1}^{\game{1}}(\lambda)=\Pr[E_X\cup E_C].
+\end{equation}
+
+\phase{游戏二 $\game{2}$（逐项资格一致性与补证保持性）}
+\begin{formalsteps}
+\item \textbf{初始化阶段。} $\mathcal C$ 建立与游戏一相同的状态，另保存原票据、封存时间窗、完整政策历史和独立收件记录。
+\item \textbf{询问阶段。} $\mathcal A_2$ 可使用游戏一的查询，观察同一发布头在不同政策下的报告及已结束会话的补证结果。
+\item \textbf{挑战阶段。} 敌手选择相容视图。$\mathcal C$ 生成新挑战，按完整历史计算各行的 $(X_i^*,j_i^*,g_i^*,L_{b_i},U_{b_i},\gamma_i^*)$。敌手安排首轮交付，观察反馈后至多响应一次补证请求。令 $\mathcal K_0,\mathcal K_1$ 为规约确定的首轮与补证单元集合，分别以单元号 $\kappa$ 和批号 $b$ 索引。$\mathcal C$ 根据独立收件记录计算谓词 $\alg{OK}$，当且仅当单元按期到达、帧结构与请求相符、公共依赖和该单元的全部验证关系成立时取 1。定义
+\[
+ I_0=\bigcup_{\substack{\kappa\in\mathcal K_0\\\alg{OK}_0(\kappa)=1}}\rows_\kappa,\qquad
+ I_f=I_0\cup\bigcup_{\substack{b\in\mathcal K_1\\\alg{OK}_1(b)=1}}\rows'_b .
+\]
+$\rows'_b$ 仅含请求集合 $[s]\setminus I_0$ 内属于批 $b$ 的行。未补证时 $\mathcal K_1=\varnothing$。两域均先于报告比对确定。
+\item \textbf{伪造与判定阶段。} $E_g$ 表示主包已被接受（$A=1$），但至少一行存在原签、作用域、授权动作、时间或政策事实不符，或该行 $\gamma_i^*\ne\pass$。$E_I$ 表示任一阶段在应交付域内漏报、重报、错位、错报事实或等级，或给域外行赋级。$E_{\rm keep}$ 表示补证改变了已核元组、$C_y$ 或 $A$。
+\end{formalsteps}
+\begin{equation}\label{eq:adv2}
+ \adv_{\mathcal A_2}^{\game{2}}(\lambda)=\Pr[E_g\cup E_I\cup E_{\rm keep}].
+\end{equation}
+
+\phase{游戏三 $\game{3}$（签发来源不可伪造性）}
+\begin{formalsteps}
+\item \textbf{初始化阶段。} $\mathcal C$ 建立签发、授权和发布角色的密钥及登记状态。对每把公钥 $pk$ 建立已签消息集 $\mathcal Q_{pk}$，各角色 $r$ 至多有 $q_r$ 把候选公钥。
+\item \textbf{询问阶段。} $\mathcal A_3$ 可自适应请求注册、批准签名、授时、登记与腐化。挑战者核对批准范围与签名次序，把实际签署的完整分域消息记入 $\mathcal Q_{pk}$，记录密钥暴露时刻。
+\item \textbf{挑战阶段。} 敌手自适应选择目标公钥，要求对应私钥至首次登记时仍受保护。敌手提交候选签发包及其预留上下文。挑战消息 $m^*$ 包含角色标记，复签消息还包含确切首签。以受理前的查询集判定新鲜性。
+\item \textbf{伪造与判定阶段。} 挑战者按预留上下文核对完整包。若候选包首次登记成功，目标签名可验，且 $m^*\notin\mathcal Q_{pk}$，则发生 $E_{\rm src}$。对同一已签消息的重复提交按原登记和查询记录处理。
+\end{formalsteps}
+\begin{equation}\label{eq:adv3}
+ \adv_{\mathcal A_3}^{\game{3}}(\lambda)=\Pr[E_{\rm src}].
+\end{equation}

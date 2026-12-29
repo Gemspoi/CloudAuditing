@@ -1,109 +1,212 @@
-\section{联合审计协议的构造}
-\subsection{内容编码、当前目录与动态编辑}
-管理方固定块长、字节序、编码规则和参数指纹。在 $\G_1$ 中按协议域和列号生成公共基 $\Phi_1,\ldots,\Phi_d$，要求不存在已知的非平凡线性关系。原型在 BLS12-381 上采用分域的散列到群映射\cite{h2c}。每块 4096 字节按至多 31 字节一段作大端编码，得到 $d=133$ 维向量 $x$。若允许变长末块，须在文件描述中认证真长和填充方式。定义
-\begin{equation}\label{eq:commit}
- D=\Com(x)=\sum_{a=1}^{d}x[a]\Phi_a,\qquad x\in\F^d.
+\filbreak
+\section{联合审计协议的具体构造}
+\subsection{系统初始化与角色注册阶段}\label{sec:setup}
+\phase{系统初始化 $\alg{Setup}$}
+管理方确定块长、字节序、原批容量 $Q$、哈希函数和签名套件，为每个文件世代分配唯一标识 $F$。以用途和列号为域标识，通过散列到群映射\cite{h2c}生成内容基 $\Phi_1,\ldots,\Phi_d\in\G_1$。设 $\alg{fmt}$ 表示双 Merkle 树或 PP。公共参数包含
+\[
+ \pp=\tup{p,\G_1,d,Q,(\Phi_a)_{a=1}^{d},H,H_f,\enc,\alg{fmt},\pp_{\rm arc},pk_{\rm AU},\omega}.
+\]
+其中 $\pp_{\rm arc}$ 为后端参数，$\omega$ 绑定套件与参数指纹。双树采用计数和分域哈希。PP 后端另给出 $\G_2,\G_T,e$ 及下列幂序列。设置时随机选 $\xi\in\F^*$，计算
+\begin{equation}\label{eq:srs}
+ Y_k=\xi^kY_0\ (1\le k\le 2Q,\ k\ne Q+1),\qquad
+ Z_k=\xi^kZ_0\ (1\le k\le Q).
 \end{equation}
-此承诺具有加法同态性，确定性编码不提供内容隐藏。
 
-写者将当前修订按逻辑次序置于平衡二叉树的叶上。令 $\rho(v)$ 为结点引用，包含子树叶数和摘要。对左右孩子 $v_l,v_r$ 及其叶数 $n_l,n_r$，计算
+\phase{角色注册 $\alg{Enrol}$}
+供稿人和审核人分别提交 $\tup{F,g,r,pk_{g,r}}$，$r=1,2$。授权方核准凭据版本与两种角色的联合动作许可 $a_g\in\{0,1\}$，签发
+\begin{equation}\label{eq:ticket}
+ B_g=\tup{\alg{ticket},F,g,pk_{g,1},pk_{g,2},a_g,\ell_g,e_g},\qquad
+ T_g=\tup{B_g,\Sign_{\rm AU}(\enc(B_g))}.
+\end{equation}
+两个角色共用原授权期 $[\ell_g,e_g)$，初始取 $z_g=u_g=e_g$。授权方返回 $\tup{F,g,T_g}$，并将 $\tup{T_g,z_g,u_g}$ 写入按 $g$ 索引的政策树。发布角色另取得认证其两把公钥的发布凭证 $\alg{Cert}_{\rm pub}$。签名消息均按 $\enc$ 规范编码，后文省略签名输入外层的编码符号。
+
+\subsection{内容编码与原批封存登记阶段}\label{sec:archive}
+\phase{内容编码}
+将每个 4096 字节的块按至多 31 字节一段作大端编码，得 $d=133$ 维向量 $x\in\F^d$。变长末块依据文件描述中已认证的真长和填充规则还原。计算
+\begin{equation}\label{eq:commit}
+ D=\Com(x)=\sum_{a=1}^d x[a]\Phi_a,\qquad X=(\uid,\rev,b,D).
+\end{equation}
+供稿人按 $(\uid,\rev)$ 严格递增排列本批修订，得到 $\arc[b,0],\ldots,\arc[b,n_b-1]$。两种后端均用 $C_b=(n_b,P_b)$ 认证真实长度和批内容。原批签发和发布过程如图~\ref{fig:issuance}~所示。
+\input{figures/issue-flow}
+
+\phase{双 Merkle 树后端}
+当前目录和原批分别认证。设 $\rho(v)$ 是含叶数与摘要的结点引用，左右子结点为 $v_l,v_r$，叶数为 $n_l,n_r$。规定
 \begin{equation}\label{eq:tree}
 \begin{aligned}
- \rho(X)&=(1,H(\mathrm{leaf},\enc(X))),\\
- \rho(v)&=(n_l+n_r,H(\mathrm{node},\rho(v_l),\rho(v_r))).
+ \rho(X)&=(1,H(\alg{leaf},\enc(X))),\\
+ \rho(v)&=(n_l+n_r,H(\alg{node},\rho(v_l),\rho(v_r))).
 \end{aligned}
 \end{equation}
-文件世代在签名头中绑定。空树使用独立空摘要与零计数。验证秩 $k$ 时，若 $k<n_l$ 则进入左子树，否则在右子树查询 $k-n_l$。多个秩共用路径的部分只展开一次，边界附上完整引用。验方依据自己的秩表分配子查询，核对计数、根及证明是否恰好用尽。
+空树使用独立空摘要与零计数。原批树递归平分真实槽区间，奇数时左短右长，根引用即 $C_b$。多槽证明只传展开子树外的边界引用。两树的已核边界类型、计数及摘要均相同时，云可复用目录引用，在完整边界与引用编号两种编码中选取较短者。
 
-初始目录从已建档的修订建立。插入在当前间隙放置新块号，修改保留块号并递增修订号，两者都须先完成新条目的封存。删除仅移除指定活叶，退出目录的原槽仍可能用于证明同批的其他修订。写者逐步核对文件世代、已确认前件、目标秩与预期旧修订，重算受影响路径及旋转结点。前件发生冲突时重新取得已发布状态。只因移位而改变秩的修订无需重新签发。
-
-\subsection{原批封存、时间窗与政策更正}
-授权方以票据 $T_g$ 关联凭据版本 $g$、两名签发人的公钥、文件、动作和原授权期 $[\ell_g,e_g)$。本文中两种角色的动作均需获准，两人共用一组时间界线。签发人按 $(\uid,\rev)$ 严格递增排列批内修订。令 $n_b\le Q$ 为真实批长，$C_b=(n_b,P_b)$ 为带长度的原批承诺，$P_b$ 的两种构造见第~\ref{sec:archive}~节。
-
-登记服务为指定文件、批号、凭据和承诺预留位置。授时方在 $L_b$ 才释放绑定该上下文的一次性随机量 $\nu_b$。记 $\omega$ 为套件与参数标识，签发消息及顺序双签为
-\begin{equation}\label{eq:sign}
-\begin{aligned}
- m_b&=\enc(\mathrm{issue},\omega,F,b,C_b,g,H(T_g),L_b,\nu_b),\\
- \sigma_b&=\Sign_1(\mathrm{first},m_b),\qquad
- \tau_b=\Sign_2(\mathrm{second},m_b,\sigma_b).
-\end{aligned}
-\end{equation}
-审核人先核对首签和审批范围，复签覆盖收到的首签字节。登记者验证完整签包，并把最迟已见该包的可信时刻 $U_b$ 连同签包封存为 $E_b$。登记树按 $b$ 认证 $E_b$，原签发窗为闭区间 $[L_b,U_b]$。自报日期不能替代收件证据。只有较晚的见证时，必须使用较晚的上界。
-
-发布方以独立消息域顺序双签包含 $F,\omega,t$ 和计数根的发布头 $H_t$。登记树与政策树按键认证，空位、叶和内部结点分域。检查点服务确认登记已覆盖本版引用的批次，政策包含相应票据及更正记录，给出
-\begin{equation}\label{eq:pin}
- J=(H(F,H_t),R,S,\theta),\qquad L_b\le U_b\le\theta,
-\end{equation}
-其中 $\theta$ 为已确认水位。验方独立验证来源及新鲜性。政策更正仅更新 $S$ 所认证的界线及相应水位，保留原票据和登记原件，不重签数据块。
-
-省略下标，政策 $S[g]$ 要求 $\ell\le z\le u\le e$，将授权期分为有效段 $[\ell,z)$、争议段 $[z,u)$ 与失效段 $[u,e)$。令 $a$ 表示票据许可所需动作。仅当证据齐备、文件和凭据相符、时间次序合法时，依次判定
-\begin{equation}\label{eq:grade}
- \gamma_i=\begin{cases}
- \deny,&\neg a\ \text{或}\ U<\ell\ \text{或}\ L\ge u,\\
- \pass,&a\ \text{且}\ L\ge\ell\ \text{且}\ U<z,\\
- \hold,&\text{其余情形。}
- \end{cases}
-\end{equation}
-例如，动作获准且 $\ell=0,z=u=10$ 时，窗口 $[8,9]$ 通过，$[9,10]$ 待核，$[10,12]$ 无资格。若最后一项缺少登记路径，验方只能记录缺证。该规则判断在所给证据上可以采取的处置，不推断窗内签署的确切瞬间。
-
-\subsection{原批槽位的两种认证方式}\label{sec:archive}
-\textbf{双 Merkle 树。} 原批树将真实槽区间递归平分，奇数时左短右长，按式~\eqref{eq:tree}生成批根 $P_b$。验方以目录中已认证的 $X_i$ 和云提供的槽 $j_i$ 重建批根，与 $E_b$ 内的承诺比较。同一摘要若要跨树引用，须先验证该引用，且两处的编码、类型和计数一致。云从完整边界编码与复用已核引用的编码中选择较短者。
-
-\textbf{向量承诺。} 采用非隐藏的 PP 开口\cite{pp}。设 $Y_0,Z_0$ 为两源群生成元。可信设置用非零随机标量 $\xi$ 生成 $Y_k=\xi^kY_0$（$1\le k\le2Q,\ k\ne Q+1$）和 $Z_k=\xi^k Z_0$（$1\le k\le Q$），设置后不保留可用秘密。对真实槽令 $v_{bk}=H_f(\mathrm{archive},\enc(\arc[b,k]))$，映射到零则建档失败，尾部空槽补零。批承诺点和第 $j$ 槽见证分别为
+\phase{PP 后端}
+对 $0\le k<n_b$ 取 $v_{bk}=H_f(\alg{archive},\enc(\arc[b,k]))$。真实槽若映为零则建档失败，尾部空槽填零。批承诺点和第 $j$ 槽的见证为
 \begin{equation}\label{eq:opening}
  P_b=\sum_{k=0}^{n_b-1}v_{bk}Y_{k+1},\qquad
  \pi_{bj}=\sum_{\substack{0\le k<n_b\\ k\ne j}}v_{bk}Y_{Q+1-j+k}.
 \end{equation}
+非对角下标避开 $Q+1$。真实批长为 1 时，第 0 槽见证为群单位元。两种后端各自建档，后续挑战按签名头指定的格式出证。
 
-在一个独立单元内，验方按批号和槽号升序重建命中槽集 $K_b$，令 $\mathcal T_b=(P_b,[(j,v_{bj})]_{j\in K_b})$，$\mathcal T$ 为所有 $\mathcal T_b$ 的有序表，$o_b$ 为批在表中的序号。采用域分离的两级权重，计算
+\phase{顺序双签 $\alg{Seal}$}
+供稿人向授时与登记服务提交预留请求 $\tup{F,b,g,C_b}$。授时方在 $L_b$ 释放绑定此请求的一次性随机量，答复 $\tup{L_b,\nu_b}$。供稿人构造消息，审核人收到 $\tup{m_b,\sigma_b}$ 后核对批内容、动作和首签，按顺序计算
+\begin{equation}\label{eq:sign}
+\begin{aligned}
+ m_b&=\tup{\alg{issue},\omega,F,b,C_b,g,H(T_g),L_b,\nu_b},\\
+ \sigma_b&=\Sign_{g,1}(\tup{\alg{first},m_b}),\\
+ \tau_b&=\Sign_{g,2}(\tup{\alg{second},m_b,\sigma_b}).
+\end{aligned}
+\end{equation}
+票据摘要只覆盖静态票据，复签覆盖本次首签的确切字节。
+
+\phase{封存登记 $\alg{Register}$}
+审核人提交 $\tup{m_b,\sigma_b,\tau_b,T_g}$。登记者重建预留上下文，核对票据及两签，在收到完整包时确定上界 $U_b$，形成
+\[
+ E_b=\tup{b,g,L_b,U_b,\nu_b,C_b,\sigma_b,\tau_b},\qquad
+ R=\alg{Root}_R(\{b\mapsto E_b\}).
+\]
+登记者向写者返回 $\tup{E_b,R}$。登记树和政策树分别按键认证，叶、内部结点及空位使用不同域。验方由 $E_b,T_g,F,\omega$ 重建 $m_b$。签发窗为闭区间 $[L_b,U_b]$，延迟收件相应扩大该窗。
+
+\subsection{动态目录维护与检查点发布阶段}
+\phase{目录初始化 $\alg{Init}$}
+写者逐项核对 $\tup{F,X,b,j,E_b}$ 与已登记原批，以逻辑次序为中序叶序列建立平衡计数树，引用遵循式~\eqref{eq:tree}。在任一内部结点查询局部秩 $k$ 时，若 $k<n_l$ 则进入左子树，否则以 $k-n_l$ 进入右子树。多个秩共用路径只展开一次。
+
+\phase{目录编辑 $\alg{Edit}$}
+写者接收 $\tup{F,H_{t-1},o}$，核对前件、操作权限和目标位置。$N$ 为编辑前的活块数。
+\begin{formalsteps}
+\item \textbf{修改。} $o=\tup{\alg{mod},k,X_{\rm old},X',E_{b'}}$。核对 $0\le k<N$ 与原叶，保持块号不变，令 $\rev'=\rev+1$。新内容经式~\eqref{eq:commit}~承诺并完成封存登记后，以 $X'$ 替换目标叶，更新祖先摘要，叶数不变。
+\item \textbf{删除。} $o=\tup{\alg{del},k,X_{\rm old}}$。验证指定秩的现行修订后移除该叶，收缩空分支，自底向上调整计数与平衡，活块数变为 $N-1$。原档保留退出目录的槽，以供同批其余修订出证。
+\item \textbf{插入。} $o=\tup{\alg{ins},k,X',E_{b'}}$。核对间隙 $0\le k\le N$、新块号及其首次登记，在间隙插入新叶。重算搜索路径及旋转涉及的结点，活块数变为 $N+1$。
+\end{formalsteps}
+发生冲突则丢弃候选变更，重新取得已确认前件。仅改变秩的修订沿用原签发包，无需重签。
+
+\phase{发布与固定视图 $\alg{Publish},\alg{Pin}$}
+记目录根为 $\rho_t$，发布方对 $M_t=\tup{\alg{head},F,\omega,t,\rho_t}$ 依次生成首签和覆盖首签的复签，输出 $H_t=\tup{\omega,t,\rho_t,\alg{Cert}_{\rm pub},\sigma_t^H,\tau_t^H}$。写者向云交付 $\tup{F,H_t,\view,\Delta\arc,\Delta\hist}$，其中 $\Delta$ 表示本次新增或更新的材料。发布、登记与授权服务分别提交 $\tup{F,H_t}$、$\tup{F,R}$、$\tup{F,S}$。
+
+授权方受理更正 $\tup{F,g,z_g',u_g'}$ 时检查 $\ell_g\le z_g'\le u_g'\le e_g$，保留 $T_g$ 并重算政策路径。接任审计者向检查点服务发送 $\tup{F,t,\theta_{\min}}$。服务核对登记和政策覆盖关系，在满足水位要求时返回
+\begin{equation}\label{eq:pin}
+ J=\tup{H(F,H_t),R,S,\theta},\qquad L_b\le U_b\le\theta .
+\end{equation}
+无相容检查点时暂停该次挑战。仅更正政策时，沿用 $H_t,R$，以新的 $S,\theta$ 开启复核。
+
+\subsection{审计挑战与证明生成阶段}\label{sec:joint}
+\phase{挑战 $\alg{Chal}$}
+验方依据指定版本的活块数 $N$，在 $[0,N)$ 中均匀无放回抽取 $s$ 个秩，升序编号后独立选择 $\alpha_i\leftarrow\F^*$。令 $\alg{mode}$ 包含格式、分组策略、请求组数及共享标志。验方保存完整上下文，发送
+\begin{equation}\label{eq:req}
+\begin{aligned}
+ Q_c&=\tup{\sid,J,\alg{mode},(i,k_i,\alpha_i)_{i=1}^s},\\
+ \req&=\tup{\sid,H(J),\alg{mode},(k_i,\alpha_i)_{i=1}^s}.
+\end{aligned}
+\end{equation}
+云以 $H(J)$ 匹配已保存的视图，按表中位置恢复行号。空文件只核发布头。审计与补证流程见图~\ref{fig:audit}。
+\input{figures/audit-flow}
+
+\phase{取数与分组 $\alg{Prove}$}
+云按秩生成目录多证明 $\pi_{\rm dir}$，以 $(F,\uid_i,\rev_i)$ 读取 $x_i$，依原行计算 $y=\sum_i\alpha_i x_i$。验方和云按相同规则由认证行重建划分 $\rows_1,\ldots,\rows_h$，只计非空组。全局策略将所有行放入一组。连续策略按 $(b,\uid,\rev)$ 排序后尽量等长切分，余数从前向后分配。整批均衡按命中量降序处理原批，每批整体加入当前行数最少的组，命中量相同时批号小者优先，负载相同时组号小者优先。按批独立为每个命中批单设一组。各策略均保留行号 $i$。
+
+\phase{原槽开口}
+单元 $\kappa$ 内按批号与槽号升序排列，记命中批集为 $\mathcal B_\kappa$，各批命中槽集为 $K_b$，涉及的凭据集为 $\mathcal G_\kappa$。双树按当前修订和槽号给出原树边界。PP 令 $\mathcal T_b=(P_b,[(j,v_{bj})]_{j\in K_b})$，$\mathcal T$ 为各 $\mathcal T_b$ 的有序表，$o_b$ 为该批在表中的序号。计算
 \begin{equation}\label{eq:weight}
 \begin{aligned}
- w_{bj}&=H_{\rm in}(j,\mathcal T_b)\,H_{\rm out}(o_b,\mathcal T),\\
- \pi&=\sum_b\sum_{j\in K_b} w_{bj}\pi_{bj},\qquad
+ w_{bj}&=H_{\rm in}(j,\mathcal T_b)H_{\rm out}(o_b,\mathcal T),\\
+ \pi&=\sum_b\sum_{j\in K_b}w_{bj}\pi_{bj},\qquad
  z_\pi=\sum_b\sum_{j\in K_b}w_{bj}v_{bj}.
 \end{aligned}
 \end{equation}
-云发送 $\pi$ 及槽位。验方从当前修订重算槽值、权重和 $z_\pi$，检查
+两级权重按不同哈希域映射到 $\F$，用于原槽开启。内容系数 $\alpha_i$ 始终按挑战行使用。
+
+\phase{单云跨批共同基计算}
+Pointproofs 原文\cite{pp}第 4.1 节在直接生成单承诺聚合开口时合并同基指数，第 4.2 节再对多个承诺的已有证明加权。单云持有同一套公参下各命中批的完整向量时，可将外层权重提前乘入域系数。对本单元令 $r=Q+1-j+k$，按下标归并
+\begin{equation}\label{eq:msm}
+ c_{br}=\sum_{j\in K_b}\sum_{\substack{0\le k<n_b,\ k\ne j\\Q+1-j+k=r}} w_{bj}v_{bk},
+ \qquad \pi=\sum_r\Big(\sum_b c_{br}\Big)Y_r .
+\end{equation}
+云初始化零累加器，逐批、逐槽加入非对角乘积，遍历结束后对非零系数执行一次多标量乘（MSM）。按批路径则分别计算各批的 MSM 后相加。置 $a_b'=\max K_b$，$d_b'=n_b-1-\min K_b$。对固定 $j$，偏移 $k-j$ 遍历 $[-j,n_b-1-j]$ 去掉零。去零前各区间均含零，故按批累计与跨批去重的候选基位置数为
+\begin{equation}\label{eq:G}
+ G_\Sigma=\sum_b(a_b'+d_b'),\qquad
+ G=\max_b a_b'+\max_b d_b'\le 2Q-2 .
+\end{equation}
+实际非零位置还受域内抵消影响。两种次序的非对角乘积数均为 $\sum_b|K_b|(n_b-1)$。每个独立单元单独归并，已预存单槽见证时则可直接按式~\eqref{eq:weight}~加权\cite{tomescu}。
+
+\phase{证明组帧}
+记 $\pi_{R,\kappa},\pi_{S,\kappa}$ 为两棵树的多证明，$\pi_\kappa$ 为原树边界或 PP 开口。非共享时发送
+\begin{equation}\label{eq:packet}
+\begin{aligned}
+ \Pi_\kappa&=\tup{(E_b)_{b\in\mathcal B_\kappa},(T_g,S[g])_{g\in\mathcal G_\kappa},
+ \pi_{R,\kappa},\pi_{S,\kappa},(j_i)_{i\in\rows_\kappa},\pi_\kappa},\\
+ \Pi&=\tup{H_t,\pi_{\rm dir},y,\Pi_{\rm pre},(\Pi_\kappa)_{\kappa=1}^h}.
+\end{aligned}
+\end{equation}
+$S[g]$ 表示与票据关联的政策字段，票据在单元内仅传一次。槽表按上述批序与批内顺序编码，保留到原行号的映射。目录与头同帧，内容单独成帧。帧编码为 $\tup{H(\req),\alg{no},\alg{len},\alg{body}}$。默认 $\Pi_{\rm pre}$ 为空。共享模式将各单元所需的登记、票据、政策和对应多证明合并到公共前缀，单元只传原槽材料。
+
+\subsection{联合验证与逐项判定阶段}
+\phase{目录定位与内容验证 $\alg{Verify}$}
+验方以本地 $Q_c$ 检查帧号、长度和请求摘要，验证 $H(F,H_t)$ 与 $J$ 一致，核对发布凭证、双签和根计数 $N$。按 $k_i$ 在计数树中分配子查询，重算目录根，检查各子树计数及边界是否恰好用尽，恢复 $(i,k_i,\alpha_i,X_i)$。随后分别验证内容和历史。内容向量必须有 $d$ 个规范域元素，检验
+\begin{equation}\label{eq:content}
+ \Com(y)\ \stackrel{?}{=}\ \sum_{i=1}^s\alpha_i D_i .
+\end{equation}
+\textbf{正确性分析。} 将诚实应答按列展开并交换有限求和次序，得到
+\begin{equation}\label{eq:linproof}
+\begin{aligned}
+ \Com(y)&=\sum_{a=1}^{d}y[a]\Phi_a\\
+ &=\sum_{a=1}^{d}\left(\sum_{i=1}^s\alpha_i x_i[a]\right)\Phi_a\\
+ &=\sum_{i=1}^s\alpha_i\left(\sum_{a=1}^{d}x_i[a]\Phi_a\right)=\sum_{i=1}^s\alpha_iD_i .
+\end{aligned}
+\end{equation}
+
+\phase{历史单元与原槽验证}
+验方从目录重建分组和批号，由登记记录得到凭据集合。重算 $R,S$，核对票据、文件、凭据版本、双签、批长和窗口次序。批内按 $(\uid,\rev)$ 排序，在该顺序下检查槽号严格递增且小于 $n_b$。双树由已核 $X_i$ 和原槽边界按式~\eqref{eq:tree}~重算 $C_b$。PP 由当前修订重算槽值，再依式~\eqref{eq:weight}~求权重和 $z_\pi$，检验
 \begin{equation}\label{eq:pair}
  \prod_b e\left(P_b,\sum_{j\in K_b}w_{bj}Z_{Q-j}\right)
- =e(\pi,Z_0)\,e(z_\pi Y_1,Z_Q).
+ \ \stackrel{?}{=}\ e(\pi,Z_0)\,e(z_\pi Y_1,Z_Q).
 \end{equation}
-权重只用于原槽检查。两种后端须各自建档，云不能在挑战后更换已签承诺。
-
-\subsection{挑战、证明单元与一次补证}
-验方在 $[0,N)$ 无放回均匀抽取 $1\le s\le N$ 个秩，排序后为各行独立选择非零系数 $\alpha_i\in\F$。请求 $q$ 绑定 $J$、新会话、证明格式、分组方式、共享标志及挑战表。空文件只核发布头。云提交当前目录多证明，以 $(F,\uid_i,\rev_i)$ 读取块向量 $x_i$ 并返回一份全局应答。生成规则与验证等式分别为
-\begin{equation}\label{eq:content}
- y=\sum_{i=1}^s\alpha_i x_i,\qquad
- \Com(y)\ \stackrel{?}{=}\ \sum_{i=1}^s\alpha_iD_i.
+\textbf{正确性分析。} 记 $g_T=e(Y_0,Z_0)$，下式中 $j\in K_b$，$0\le k<n_b$。由双线性性将左端展开，
+\begin{equation}\label{eq:pairexp}
+\begin{aligned}
+ \prod_b e\left(P_b,\sum_j w_{bj}Z_{Q-j}\right)
+ &=\prod_{b,j,k}e(Y_{k+1},Z_{Q-j})^{w_{bj}v_{bk}}\\
+ &=\prod_{b,j,k}g_T^{w_{bj}v_{bk}\xi^{Q+1-j+k}}\\
+ &=\left(\prod_{b,j,k\ne j}g_T^{w_{bj}v_{bk}\xi^{Q+1-j+k}}\right)
+     g_T^{\xi^{Q+1}\sum_{b,j}w_{bj}v_{bj}}\\
+ &=e(\pi,Z_0)\,e(z_\pi Y_1,Z_Q).
+\end{aligned}
 \end{equation}
+其中 $k=j$ 的对角项具有相同幂次 $Q+1$，合为第二项。$k\ne j$ 的各项由槽见证合成第一项，消去后即得验证等式。
 
-验方由认证目录重建互斥的行集 $\mathcal P_1,\ldots,\mathcal P_h$。全局策略只用一个单元。连续策略按 $(b,\uid,\rev)$ 排序后尽量等长切分。整批均衡按命中量降序将每批放入当前最轻组，平局依次按批号、组号决定。按批独立则每个命中批自成一组。只计非空组。每单元携带所需登记记录、票据、政策、两树路径及原槽证明。若共享一份历史前缀，前缀验证失败会同时影响所有依赖组。
-
+\phase{资格判定与独立验收}
+对证据完整的行，简记 $[L_b,U_b]=[L,U]$，$S[g]$ 给出 $\ell\le z\le u\le e_g$，令 $a=a_g$。有效段、争议段和失效段分别为 $[\ell,z)$、$[z,u)$ 和 $[u,e_g)$。验方按下式赋级
+\begin{equation}\label{eq:grade}
+ \gamma_i=\begin{cases}
+ \deny,&a=0\ \text{或}\ U<\ell\ \text{或}\ L\ge u,\\
+ \pass,&a=1\ \text{且}\ L\ge\ell\ \text{且}\ U<z,\\
+ \hold,&\text{其余情形。}
+ \end{cases}
+\end{equation}
+取 $a=1,\ell=0,z=u=10$，窗口 $[8,9]$ 通过，$[9,10]$ 跨越界线，判为待核，$[10,12]$ 无资格。若缺少登记路径，则记录缺证，留空等级。验收顺序见算法~\ref{alg:verify}。
 \input{tables/verify}
 
-设 $\mathcal J_0$ 为主包中按约定独立验收成功的单元集合，$\mathcal J_1$ 为一次补证中成功的单元集合。令 $\mathcal P'_j$ 为请求范围内按批重建的行集，则
-\begin{equation}\label{eq:sets}
- I_0=\bigcup_{j\in\mathcal J_0}\mathcal P_j,\qquad
- I_f=I_0\cup\bigcup_{j\in\mathcal J_1}\mathcal P'_j .
-\end{equation}
-令 $B$ 表示主包结构完整且格式合法。以 $[s]=\{1,\dots,s\}$ 表示所有挑战行，主包位在第一次验收后按下式冻结，
+\subsection{部分失败下的一次补证与预知缺件机制}
+\phase{冻结首轮结果}
+设 $\mathcal J_0$ 为按期通过验证的主包单元集合。公共目录失败时 $I_0=\varnothing$，否则 $I_0=\bigcup_{\kappa\in\mathcal J_0}\rows_\kappa$。公共前缀失效时所有依赖单元均失效。首轮结束即冻结
 \begin{equation}\label{eq:accept}
- A=\ind\big[B\ \land\ C_y=\pass\ \land\ I_0=[s]\ \land\
-             (\forall i\in[s],\ \gamma_i=\pass)\big].
+ A=\ind[B\land C_y=\pass\land I_0=[s]\land(\forall i\in[s],\gamma_i=\pass)] .
 \end{equation}
-即使 $I_f=[s]$，补证也不追溯更改 $A$。主包失去公共目录时无法补证。仅历史前缀失效时，补证可携带独立路径。若云在出证前已知哪些批无法提供，可先声明缺批，验方从目录重建其余行并只验一份子集证明。非空缺批声明不能使主包通过。若只是传输丢帧，重发已缓存的原单元也可恢复结论。
 
-\subsection{单云条件下的跨批共同基计算}\label{sec:joint}
-当单云持有同套公参下各命中批的完整原向量时，可在计算群点之前合并相同下标的系数。对单个单元令 $r=Q+1-j+k$，由式~\eqref{eq:opening}和式~\eqref{eq:weight}交换有限求和次序得
-\begin{equation}\label{eq:msm}
- c_{br}=\sum_{j\in K_b}
- \sum_{\substack{0\le k<n_b,\ k\ne j\\Q+1-j+k=r}}
- w_{bj}v_{bk},\qquad
- \pi=\sum_r\left(\sum_b c_{br}\right)Y_r.
+\phase{请求与补交 $\alg{SuppChal},\alg{SuppProve}$}
+目录有效且 $I_{\rm miss}=[s]\setminus I_0$ 非空时，令 $s'=|I_{\rm miss}|$。验方按递增行号发送 $\sreq$，云重建对应原批，返回
+\begin{equation}\label{eq:supp}
+ \sreq=\tup{H(\req),s',(i)_{i\in I_{\rm miss}}},\qquad
+ \Pi'=\tup{(\Pi'_b)_{b\in\mathcal B_{\rm miss}}}.
 \end{equation}
-按批方法先对每批做一次多标量乘（MSM），再合并结果。共同基方法先累加域系数，最后至多做一次 MSM。令 $a_b=\max K_b$，$d_b=n_b-1-\min K_b$。固定 $j$ 时，$k-j$ 的候选区间为 $[-j,n_b-1-j]$ 去掉零。去零前各区间均含零，因此按批累计和跨批去重的基位置数分别为
-\begin{equation}\label{eq:G}
- G_\Sigma=\sum_b(a_b+d_b),\qquad
- G=\max_b a_b+\max_b d_b\le 2Q-2 .
+会话标识已由 $H(\req)$ 绑定。$\mathcal B_{\rm miss}$ 按批号递增，$\rows'_b=\{i\in I_{\rm miss}:b_i=b\}$。补交单元按式~\eqref{eq:packet}~独立携带该批所需的全部路径，以 $H(\sreq)$ 为帧标记。仍无原件的批保留未核状态。
+
+\phase{补证验收 $\alg{SuppVerify}$}
+验方核对唯一未决请求、行域和截止时间，按批重验，仅向空位写入事实。令 $\mathcal J_1$ 为补证通过的批号集合，则
+\begin{equation}\label{eq:sets}
+ I_f=I_0\cup\bigcup_{b\in\mathcal J_1}\rows'_b,\qquad
+ \facts_f|_{I_0}=\facts_0|_{I_0},\qquad(C_y^f,A^{(f)})=(C_y,A).
 \end{equation}
-该式计可能出现的位置，不扣除域内抵消。合并不减少 $\sum_b |K_b|(n_b-1)$ 次非对角乘积，也不改变报文和验方。互相独立的 $h$ 个单元需分别计算，不能用一个共享开口替代。若原向量不全，或已预存逐槽见证\cite{tomescu}，应另行比较计算与留存代价。
+补证使用独立路径，可绕过失效的历史前缀。目录未通过时直接结束会话。补证结束后拒绝重入。若故障仅为传输丢帧且缓存可用，可在重传对照中按原帧号重发。
+
+\phase{预知缺件}
+采用预知缺件模式时，云在出证前提交缺批清单 $\Pi_{\rm pre}=\tup{H(\req),\alg{no},\alg{len},\tup{|\mathcal O|,\mathcal O}}$。验方要求 $\mathcal O$ 严格递增且为命中批的子集，依据已核目录排除对应行，对剩余非空行集验一份联合证明。该单元绑定 $H(H(\req),\Pi_{\rm pre})$。非空清单使 $I_0\ne[s]$，故 $A=0$。
+\FloatBarrier

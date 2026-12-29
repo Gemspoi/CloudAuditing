@@ -3,17 +3,19 @@
 \caption{不同审计任务的验证对象与输出边界}\label{tab:features}
 \renewcommand{\arraystretch}{1.18}
 \setlength{\tabcolsep}{4pt}
-\begin{tabularx}{\linewidth}{@{}L{.21\linewidth}L{.32\linewidth}Y@{}}
+\begin{tabularx}{\linewidth}{@{}L{.17\linewidth}L{.315\linewidth}Y@{}}
 \toprule
 方案 & 主要验证对象 & 面向历史复核的接口边界\\
 \midrule
-Oruta \cite{oruta} & 共享块的完整性与签名 & 可复验不同审计证明的子集，签名者身份对外隐藏\\
-PASCD \cite{tian} & 当前块及撤销成员经手的块 & 可借修改记录追踪操作者，需另约定原记录留存\\
-殷新春等\cite{yin} & 共享密文及所有权更新 & 在动态修改时核对当前操作权限\\
-杨帆等\cite{yang} & 更换审计者后的标签 & 更新密钥与标签，维持后续审计\\
-BBSTA \cite{bbsta} & 链上事件与不同时期的标签 & 可按密钥版本验证旧标签，撤员另行处理\\
+Oruta \cite{oruta} & 共享块签名与多个审计证明 & 隐藏签名者，批验失败可对子集复验（第 5.6 节）\\
+PASCD \cite{tian} & 当前块及撤销成员经手的块 & 修改记录可追责，成功后允许清理（第 114 页）\\
+殷新春等\cite{yin} & 共享密文及所有权更新 & 维护动态索引，验证算法 (6) 输出接受位（第 3.2 节）\\
+杨帆等\cite{yang} & 更换审计者后的标签 & 更新密钥与标签以供续验（第 3.3 节）\\
+BBSTA \cite{bbsta} & 事件流及不同时期的标签 & 旧标签沿用旧公钥，撤员另处理（第 4.3 节）\\
+Wang 等\cite{wangtransfer} & 转移后的密文及提供方名单 & 更新标签后续验，另查交易追溯提供方（第 4.1 节、算法 1）\\
+Li 等\cite{lilocal} & 认证器与随机化树路径 & 递归核查分支，返回受损块索引（证明检查算法）\\
 本文 & 当前修订及签发原槽 & 固定发布头，更正政策后按原行重判，缺证行留空\\
 \bottomrule
 \end{tabularx}\par\smallskip
-\parbox{\linewidth}{\footnotesize 比较范围限于所引文献给出的接口。未列的能力不据此判为不支持。本文向验方公开审批凭据，不提供签发者身份隐藏。}
+\parbox{\linewidth}{\footnotesize 比较以所列验证接口的输入和输出为准。历史复核以同一发布头下的挑战行为单位，政策版本由审计委托指定。}
 \end{table}

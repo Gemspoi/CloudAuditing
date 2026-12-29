@@ -1,0 +1,22 @@
+\begin{figure}[htbp]
+\centering
+\input{figures/sequence-style}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \foreach \x in {0,3.9,7.8,11.7}{\draw[lifeline] (\x,-.3)--(\x,-6.93);}
+  \node[participant] at (0,0) {供稿人与审核人};
+  \node[participant] at (3.9,0) {授时与登记服务};
+  \node[participant] at (7.8,0) {写者与授权方};
+  \node[participant] at (11.7,0) {检查点服务};
+  \messageat{.93}{7.8}{0}{1}{原授权票据 $\tup{F,g,T_g}$}
+  \messageat{1.56}{0}{3.9}{2}{预留 $\tup{F,b,g,C_b}$}
+  \messageat{2.19}{3.9}{0}{3}{授时 $\tup{L_b,\nu_b}$}
+  \node[action] at (1.2,-2.68) {\textbf{4}\enspace $\tup{m_b,\sigma_b}$ 经审核后复签 $\tau_b$};
+  \messageat{3.55}{0}{3.9}{5}{$\tup{m_b,\sigma_b,\tau_b,T_g}$}
+  \node[action] at (5.38,-4.0) {\textbf{6}\enspace 验双签，记录 $U_b$，封存 $E_b$};
+  \messageat{4.82}{3.9}{7.8}{7}{登记 $\tup{E_b,R}$}
+  \messageat{5.45}{3.9}{11.7}{8}{提交登记视图 $\tup{F,R}$}
+  \messageat{6.08}{7.8}{11.7}{9}{$\tup{F,H_t}$，$\tup{F,S}$}
+  \node[action,anchor=east] at (12.96,-6.68) {\textbf{10}\enspace 核对覆盖关系与水位，确认 $\tup{H(F,H_t),R,S,\theta}$};
+\end{tikzpicture}
+\caption{原批封存、时间窗登记与检查点发布。授时量释放与完整签包收件分别给出 $L_b$ 和 $U_b$。同列角色按职责分别提交发布头和政策根。}\label{fig:issuance}
+\end{figure}

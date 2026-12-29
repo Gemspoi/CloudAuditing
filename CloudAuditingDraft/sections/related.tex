@@ -1,14 +1,49 @@
 \section{相关工作与基础知识}
 \subsection{动态共享审计与历史责任}
-动态数据持有证明利用带秩认证结构定位更新后的数据\cite{dpdp}。共享审计还涉及谁可以更新数据、谁能够验证以及如何处理成员变更。Oruta 通过环签名向外部审计者隐藏签名者身份，多项审计证明一起验证失败时，可对子集复验\cite{oruta}。PASCD 在公共审计中纳入撤销成员经手的数据块，利用修改记录追踪操作者，验证成功后允许清理相应记录\cite{tian}。要求日后重判时，原批准材料的留存期限必须另行约定。
+动态数据持有证明通过带秩认证结构维护文件更新后的逻辑次序\cite{dpdp}。在多用户环境下，Oruta 利用环签名保护签名者身份，并通过子集复验处理多份审计证明的批验失败\cite{oruta}。PASCD 将撤销成员经手的块纳入审计，管理者利用修改记录追溯操作者，当前版本验证成功后可清理相应记录\cite{tian}。历史复核将批准材料的留存期延伸至后续授权更正和审计交接。
 
-殷新春等\cite{yin}研究数据所有权共享，杨帆等\cite{yang}研究审计者更换时的密钥与标签更新。与本文更为接近的 BBSTA\cite{bbsta} 依据链上事件与密钥版本验证历史标签。确定应使用哪把旧公钥后，仍需判断该密钥的持有者在批准这项修订时是否具有相应权限。表~\ref{tab:features}按验证者能够核对的对象区分这些任务。
+殷新春等\cite{yin}研究数据所有权共享，杨帆等\cite{yang}研究审计者更换时的密钥与标签更新。Wang 等\cite{wangtransfer}在所有权转移后按新身份验证标签，另由链上交易追溯内容提供者。BBSTA\cite{bbsta}支持不同时期的标签参与同一次审计，验方根据事件流选择相应公钥。表~\ref{tab:features}~归纳了各方案的验证对象。本文考察提供者和公钥均未改变、原审批权限的有效区间发生更正的情形，沿当前修订回查原签包，在新政策下逐项判定。
 \input{tables/features}
 
 \subsection{历史核验与局部保留}
-PKISN 根据签发者的合法期判断证书登记时点\cite{pkisn}。本文把签发与登记分开，用可信的上下界包围两次签名，再按委托指定的更正视图判定。Hartung 等\cite{hartung}利用多个子聚合保留未受错误签名影响的声明，Idalino 与 Moura\cite{nested}进一步研究可增长的容错聚合。已有工作说明，证明的组织方式会影响部分失败后的可验范围。本文将失去签发原件、某个传输帧未到达、时间证据完整却横跨政策边界分开处理，三者分别需要取回原件、重传报文和查明授权事实。
+PKISN 依据签发者的合法期核对证书登记时点\cite{pkisn}。本文把签发与登记分开，通过授时下界和登记上界确定两次签名所在的时间窗。不同消息的聚合签名可压缩签名集合\cite{bgls}，有序多签名可核验签署顺序\cite{oms}。在原件复核场景中，验方还要重建复签所覆盖的首签字节及含两签的登记叶，因而协议保留逐批签名包。
 
-\subsection{密码学接口}
-设安全参数为 $\lambda$，$\G_1,\G_2$ 为素数阶 $p$ 的加法群，$\G_T$ 为同阶乘法群。非退化双线性映射 $e:\G_1\times\G_2\to\G_T$ 满足 $e(aP,bZ)=e(P,Z)^{ab}$。双树方案无需配对。各类型使用有明确长度和用途标识的单射编码 $\enc$，结构摘要 $H$ 满足抗碰撞性。签名来源的保证采用选择消息攻击下的存在性不可伪造性，即给定合法签名查询的答复，敌手仍难以为未查询的新消息产生有效签名。
+Camenisch 等\cite{batchshort}研究多份短签名的批量验证。Hartung 等\cite{hartung}通过覆盖族构造交叠子聚合，在正确聚合的条件下保留未受错误签名影响的声明。Idalino 与 Moura\cite{nested}进一步分析聚合分量丢失。Li 等\cite{lilocal}使用随机化认证树定位内容错误。对于历史复核，一个原批不可用会同时影响包含该批的多个证明单元。第~\ref{sec:covercontrol}~节将覆盖族的分组方法应用于原批，比较原件缺失后仍可独立核验的修订范围。
 
-内容承诺要求整个域向量空间上的计算绑定性。原档采用 Pointproofs（PP）时，还要求跨承诺位置绑定\cite{pp,ppr}。具体地，允许两次声明涉及不同批和槽集合，但若两份聚合证明均通过验证，则它们对相同承诺的公共槽位给出的值应当一致。这里比较的是完整聚合声明，仅有单槽开口的正确性不足以支持这一推断。
+\subsection{审计隐私与可恢复性}
+Cong Wang 等\cite{wangprivacy}用随机掩码保护线性应答，并在附录中同时盲化聚合认证器和应答。Zhu 等\cite{zhuipor}在交互证明中引入逐列掩码和随机化标签。Shacham 与 Waters\cite{swpor}将有效应答、恢复足量编码块和解码文件分步论证。本文研究固定快照下的加权应答和审批事实之间的对应关系，以本次挑战行作为历史复核的交付单位。
+
+\subsection{基础知识}
+设 $\lambda$ 为安全参数，$\operatorname{negl}(\lambda)$ 表示可忽略函数。下列概率取遍参数生成、算法与概率多项式时间敌手的随机性。$\enc$ 表示按类型、长度和字段顺序确定的单射编码。
+
+\begin{definition}[双线性映射]
+设 $\G_1,\G_2$ 为素数阶 $p$ 的加法循环群，$\G_T$ 为同阶乘法循环群，$Y_0,Z_0$ 分别为两源群的生成元。若映射 $e:\G_1\times\G_2\to\G_T$ 满足以下性质，则称其为可计算的非退化双线性映射。
+\begin{formalsteps}
+\item 双线性。对任意 $P\in\G_1,Z\in\G_2$ 和 $a,b\in\F$，有 $e(aP,bZ)=e(P,Z)^{ab}$。
+\item 非退化性。$e(Y_0,Z_0)\ne 1_{\G_T}$，因而该元素生成 $\G_T$。
+\item 可计算性。给定任意合法群元素 $P,Z$，存在多项式时间算法计算 $e(P,Z)$。
+\end{formalsteps}
+\end{definition}
+
+\begin{definition}[抗碰撞哈希函数，CRHF]
+设 $H\leftarrow\mathcal H(1^\lambda)$ 选取公开哈希函数。若任意敌手 $\mathcal A$ 满足
+\[
+ \Pr\big[(m,m')\leftarrow\mathcal A(H),\ m\ne m',\ H(m)=H(m')\big]\le\operatorname{negl}(\lambda),
+\]
+则称 $\mathcal H$ 具有抗碰撞性。结构摘要 $H$ 与原槽编码 $H_f:\{0,1\}^*\to\F$ 分别计入相应的碰撞事件。
+\end{definition}
+
+\begin{definition}[选择消息攻击下的存在性不可伪造性，EUF-CMA]\label{def:euf}
+设签名方案为 $(\alg{KeyGen},\Sign,\alg{Vfy})$，生成 $(pk,sk)\leftarrow\alg{KeyGen}(1^\lambda)$。敌手持有 $pk$，可自适应查询 $\Sign_{sk}(\cdot)$，以 $\mathcal Q$ 记录被签消息集合。若任意敌手均满足
+\[
+ \Pr\big[(m^*,\sigma^*)\leftarrow\mathcal A^{\Sign_{sk}(\cdot)}(pk),\
+ m^*\notin\mathcal Q,\ \alg{Vfy}_{pk}(m^*,\sigma^*)=1\big]\le\operatorname{negl}(\lambda),
+\]
+则称该签名方案满足 EUF-CMA。
+\end{definition}
+
+\begin{definition}[线性向量承诺绑定性与跨承诺位置绑定性]\label{def:binding}
+线性承诺 $\Com:\F^d\to\G_1$ 满足 $\Com(ax+by)=a\Com(x)+b\Com(y)$。内容绑定要求给定公共基后，敌手输出不同的 $x,x'\in\F^d$ 且 $\Com(x)=\Com(x')$ 的概率可忽略。定义域取整个向量空间，以覆盖任意加权应答。
+
+对 Pointproofs（PP）\cite{pp,ppr}，记聚合声明 $\mathcal T$ 的元素为承诺点 $P$ 及其被打开的位置值对 $(j,v)$。跨承诺位置绑定要求，敌手在同一套公参下给出两份均被接受的声明与证明 $(\mathcal T,\pi),(\mathcal T',\pi')$，且在某一公共承诺 $P$ 的同一槽 $j$ 上分别声明 $v\ne v'$ 的概率可忽略。两份声明的其余承诺、位置集合和长度可以不同。
+\end{definition}

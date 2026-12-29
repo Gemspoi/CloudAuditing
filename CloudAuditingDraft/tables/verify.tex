@@ -2,18 +2,21 @@
 \centering\small
 \begin{minipage}{\linewidth}
 \hrule height .8pt\smallskip
-\textbf{算法 1\quad 联合验证与补证（Verify / Supplement）}\par
+\refstepcounter{algorithm}\label{alg:verify}%
+\textbf{算法 \thealgorithm\quad 联合验证与一次补证}\hfill $\alg{Verify}$、$\alg{SuppVerify}$\par
 \smallskip\hrule\smallskip
-\noindent\textbf{输入}\quad 独立认证的 $J$、本地请求 $q$、截止时刻及逐帧收件记录。\\
-\textbf{输出}\quad 内容结果 $C_y$、逐行报告 $\mathcal L$、首轮主包位 $A$。
-\begin{enumerate}\setlength{\itemsep}{1.5pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
-\item 置 $A\gets0$，$C_y$ 为未完成，所有行等级留空。核会话、发布授权、头部双签、套件、秩界与目录多证明。公共目录未通过则记录失败并结束。
-\item 保存 $(i,k_i,\alpha_i,X_i)$。若收到 $y$，检查维数、规范标量及式~\eqref{eq:content}，据此置内容通过或拒绝。继续核验历史单元。
-\item 由验方重建分组及批集合。对每个按时到达的单元检查帧号、请求绑定、$R,S$ 路径、原票据、双签和时间窗。拒绝重复槽、非法点、尾随数据与未消费的声明。
-\item 用 $X_i$ 和 $0\le j_i<n_{b_i}$ 重建原批树或核式~\eqref{eq:pair}。整单元成功才按 $i$ 写入事实与式~\eqref{eq:grade}的等级。失败只记状态，保留其他单元已核事实。
-\item 仅当主包结构完整、$C_y$ 通过且所有 $s$ 行均已核为 $\pass$ 时置 $A\gets1$。冻结 $C_y,A$ 和首轮已核元组。
-\item 若允许补证且仍有空行，发送 $H(q)$、数量及递增未核行号。对绑定本次请求摘要的按批响应重复步骤 3、4，只填请求内的空位。拒绝重入、越界或迟到响应，按原行顺序输出。
-\end{enumerate}
-\hrule height .8pt
+\noindent\textbf{输入}\quad 检查点 $J$，本地挑战 $Q_c$，主包 $\Pi$，截止时刻与可选的补证响应 $\Pi'$。\\
+\textbf{输出}\quad $\tup{C_y,\facts_f,A}$ 及首轮报告 $\facts_0$。
+\begin{formalsteps}
+\item 置 $A\gets0$，$C_y\gets\text{未完成}$，$I_0\gets\varnothing$，逐行初始化空等级。核对会话、发布凭证、双签及 $\pi_{\rm dir}$。目录失败则记录原因，置 $\facts_f\gets\facts_0$ 并返回。
+\item 若收到内容帧，检查规范编码和式~\eqref{eq:content}，令 $C_y$ 为通过或拒绝。继续处理历史帧。
+\item 检查整体结构 $B$、共享前缀或预知缺批清单，按 $Q_c$ 与认证行重建分组。公共依赖失败时，对受影响行记录相应状态。
+\item 对每个可处理的 $\kappa$，检查帧号、长度与上下文，核对 $R,S$ 路径、票据、顺序双签和时间窗。缺证、拒绝、超时分记，失败则跳至下一单元。
+\item 用已核 $X_i$ 和槽号 $0\le j_i<n_{b_i}$ 重算原树根或检验式~\eqref{eq:pair}。拒绝重复槽、非法点、尾随数据及未消费的声明。整单元通过后按式~\eqref{eq:grade}~回填原行，令 $I_0\gets I_0\cup\rows_\kappa$。
+\item 按式~\eqref{eq:accept}~求 $A$，冻结 $C_y,A$ 和 $\facts_0|_{I_0}$，令 $\facts_f\gets\facts_0$。
+\item 若允许补证且 $I_0\ne[s]$，发出 $\sreq$。对绑定该请求的按批响应重做步骤 4、5 的检查，仅将新事实写入 $\facts_f$ 的请求空位。拒绝重入、越界和迟到响应。
+\item 关闭会话，按行号返回报告及两个冻结结果。
+\end{formalsteps}
+\smallskip\hrule height .8pt
 \end{minipage}
 \end{table}
