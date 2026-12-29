@@ -1,0 +1,21 @@
+# Keep the paper preview (main.pdf) and the three source figures.
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex*
+*.toc
+*.xdv
+*.dvi
+*.bcf
+*.run.xml
+*.lof
+*.lot
+/build/
+/out/
+__pycache__/
+.venv/
+.ipynb_checkpoints/

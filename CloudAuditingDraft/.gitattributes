@@ -1,0 +1,10 @@
+*.tex text eol=lf
+*.bib text eol=lf
+*.bst text eol=lf
+*.csv text eol=lf
+*.md text eol=lf
+*.py text eol=lf
+*.txt text eol=lf
+latexmkrc text eol=lf
+*.pdf binary
+*.png binary

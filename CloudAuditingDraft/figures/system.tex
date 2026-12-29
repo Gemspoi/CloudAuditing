@@ -1,0 +1,23 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,
+ box/.style={draw=black!57,rounded corners=1.5pt,align=center,minimum height=1.12cm,minimum width=3.18cm,inner sep=3pt},
+ flow/.style={-{Stealth[length=2mm]},semithick,draw=black!75}]
+\node[box,fill=blue!5] (pub) at (0,0) {发布与登记\\文件头、原签};
+\node[box,fill=blue!5] (view) at (4.32,0) {独立检查点 $J$\\发布头、$R$、$S$};
+\node[box,fill=blue!5] (auth) at (8.64,0) {授权方\\票据、更正界线};
+\node[box] (cloud) at (0,-2.36) {云存储\\内容、原批、路径};
+\node[box,fill=teal!9] (auditor) at (4.32,-2.36) {接任审计者\\目录与分组验证};
+\node[box,fill=teal!9] (out) at (8.64,-2.36) {审计报告\\内容位、逐行资格};
+\draw[flow] (pub)--(view);
+\draw[flow] (auth)--(view);
+\draw[flow] (pub)--(cloud);
+\draw[flow] (view)--node[right,font=\footnotesize]{云外取得} (auditor);
+\draw[flow] (cloud)--(auditor);
+\draw[flow] (auditor)--(out);
+\draw[flow] (auditor.south)--++(0,-.52) -| (cloud.south);
+\node[font=\footnotesize,fill=white] at (2.16,-3.50) {挑战或未核行请求};
+\end{tikzpicture}
+\caption{接任者独立固定检查点，再核验云端提供的内容应答和历史证据。}
+\label{fig:system}
+\end{figure}

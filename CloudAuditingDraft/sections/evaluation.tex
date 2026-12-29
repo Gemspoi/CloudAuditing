@@ -1,0 +1,87 @@
+\section{实验评价}
+\subsection{设置与对照}
+在 Windows 11 x64、14个逻辑处理器上运行 Python 3.12.16，使用 pyblst 0.3.15 和 cryptography 50.0.2。四个工作进程处理不同挑战，同一挑战内各策略串行。报告本机墙钟中位数。云端耗时含目录出证、取数、加权应答、历史出证和组帧，验方耗时含解析、验签、路径、开口及报告生成。计时不含建档、真值枚举及网络。签名和开口实际执行，授时、登记及故障由测试程序模拟。
+
+\textbf{覆盖实验。} 五份合成档案各含768个活块。混合档含两个长批和多个短批，交错档由等长批经过多次改写形成，均匀档有24个等长批，偏斜档有18个长短差异较大的批，重排档保留混合档的批长序列，同时改变块序、签名与政策分配。每档30个挑战，每次抽452块。每次先生成完整证明，再撤下依赖命中量最大批的单元。同一档案、同一挑战下各策略共用故障批，补证上限为一次。
+
+\textbf{开销实验。} 规模实验另用每批256块的档案。改变活块数 $N$、挑战数 $s$ 和连续分组数 $h$，每个组合运行三个种子。后端对照则在相同档案和挑战下切换原槽证明。两组实验均未复现外部文献的完整系统，图中的曲线只表示本地实现的配置。
+
+\subsection{总量相同会遗漏哪些修订}
+表~\ref{tab:cases}给出混合档的两次抽查。同样有226行未核，挑战106中可由补证恢复的行比挑战100多17行。对挑战106，按批补证增加14747字节，恢复78项，其中37项需要转交复查。其余148项仍缺原件，不能用重发同一份报文解决。
+
+\begin{table}[htbp]
+\centering\small
+\caption{连续四组的实际验收。无资格列以完整档案中的该类数量为分母。}
+\label{tab:cases}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrr@{}}
+\toprule
+挑战 & 原件缺失 & 额外牵连 & 首轮已核 & 首轮无资格 & 补后已核 & 补后无资格\\
+\midrule
+\tablerows{cases}
+\bottomrule
+\end{tabular*}
+\end{table}
+
+连续分组在混合档中有3次未核出任何无资格项，重排档中有14次。重排档的该类覆盖率中位数仍为100\%。在这14次零覆盖的挑战中，每次只有2至5项无资格修订可通过补证恢复。故障批本身包含该类的大部分原件，调整分组只能改变少量结果。
+
+\subsection{整批放置的收益取决于档案分布}
+图~\ref{fig:paired}将相同挑战下整批均衡与连续分组逐对相减。偏斜档的总量中位差为96行，无资格覆盖率中位差为28.50个百分点。交错档的总量中位差为0，无资格覆盖率中位差却为负21.07个百分点。改变分组会改变与失效批同组的修订。交错档中，同样大小的失效单元可以包含完全不同的角色与审批结果。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/paired.pdf}
+\caption{最大命中批不可用时，整批均衡减连续四组。点为同一档案内30次配对差，菱形为中位数。自上而下为混合、交错、均匀、偏斜和重排档。}
+\label{fig:paired}
+\end{figure}
+
+整批均衡不能保证单元均不超过113行。若113行是硬上限，混合档内最大批本身就无法整批放入一个单元。因此，图~\ref{fig:paired}只固定了单元数。若可增加单元数，按批独立可在首轮保留其他批的全部可核行。混合档按批独立与连续四组首轮双向字节中位数分别为66194和58563。允许一次按批补证后，两者已核数中位数均为296.5行，总通信中位数分别为66544和64091字节。
+
+\subsection{数据规模、抽样强度与单元数}
+固定 $s=452$，图~\ref{fig:size}中连续四组的生成时间在三个规模下分别为368.08、370.70和369.22毫秒。每次抽取相同数量的行，且原批长度始终为256，因此非对角系数乘积数保持不变。与此同时，命中批数中位数从16增至64，验证时间由293.88增至330.98毫秒，双向通信由91984增至142231字节。三个规模点无法证明生成开销与文件大小无关。
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/size.pdf}
+\caption{总数据块数 $N$ 对正常首发的影响，固定抽查452块。三条线为连续分组数 $h$，点为三个种子的中位数，竖线为最小值至最大值。}
+\label{fig:size}
+\end{figure}
+
+固定 $N=16384$，图~\ref{fig:sample}中连续四组从抽查64块增至452块，验证时间由99.68增至330.98毫秒，通信由49371增至142231字节。抽查规模同时改变加权应答的输入量和需要验证的槽数。两图的横轴分别对应文件扩容和提高抽查强度两种操作。
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/sample.pdf}
+\caption{抽查块数 $s$ 对正常首发的影响，固定文件为16384块。标记含义同图~\ref{fig:size}，各点仅在实际测量的位置连线。}
+\label{fig:sample}
+\end{figure}
+
+表~\ref{tab:units}把正常出证代价与故障后的可核数量放在一起。将单元数从8增到16，首轮多保留27行，正常生成时间增加535.40毫秒。一次补证后各配置的可核总量中位数均为438行。若允许等待补证，增加单元数带来的收益主要体现在首轮。
+\begin{table}[htbp]
+\centering\small
+\caption{连续分组的正常开销与最大缺批后的交付量。$N=16384,s=452$，各列分别取三个种子的中位数。}
+\label{tab:units}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrr@{}}
+\toprule
+$h$ & 生成（ms） & 验证（ms） & 正常双向（B） & 首轮已核 & 补后已核\\
+\midrule
+\tablerows{units}
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\FloatBarrier
+\subsection{原槽证明的计算与通信取舍}
+表~\ref{tab:backend}显示，在相同的连续四组下，混合档的 PP 比双树少传2700字节，但生成时间从42.65增至294.74毫秒。历史档在16384块上做512轮随机删插。单项成批时，PP 甚至多传7420字节。单项批的树路径很短，固定记录与开口开销难以由路径节省抵消。该实验使用逐点标量乘，不能外推至采用不同多标量乘实现的系统。
+\begin{table}[htbp]
+\centering\small
+\caption{相同挑战下双树与 PP 正常首发的中位数。时间以毫秒计，流量以字节计。每档三个种子，$s=452$。}
+\label{tab:backend}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{生成}&\multicolumn{2}{c}{验证}&\multicolumn{2}{c}{双向流量}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+档案 & 双树 & PP & 双树 & PP & 双树 & PP\\
+\midrule
+\tablerows{backends}
+\bottomrule
+\end{tabular*}
+\end{table}
+\FloatBarrier

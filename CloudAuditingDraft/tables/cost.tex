@@ -1,0 +1,27 @@
+\begin{table}[htbp]
+\centering
+\caption{首发的主要计算与通信量。群运算列仅列所标运算，渐近量按固定安全参数计。}
+\label{tab:cost}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+方案 & 云端生成 & 审计方验证\\
+\midrule
+Oruta \cite{oruta} & $(k+ds)E_1$ & $(2k+s)E_1+(d+2)P$\\
+PASCD \cite{tian} & $(s+r+1)P$ & $P+O(s+r)$\\
+双树 & $O(sp+D+W+T)$ & $O(s+p+D+W+T)$\\
+本文 PP & $O(sp+D+W+A+hQ)$ & $O(s+p+D+W)$\\
+PP 开口分项 & $\le h(2Q-2)E_1$ & $sE_2+(m_\Sigma+2h)M_L$\\
+\midrule
+方案 & 挑战上行 & 证明下行\\
+\midrule
+Oruta & $O(s)$ & $O(k+d+s)$\\
+PASCD & $O(s+r+u)$ & $O(1)$\\
+双树 & $O(s)$ & $O(s+p+D+W+T)$\\
+本文 PP & $O(s)$ & $O(s+p+D+W+h)$\\
+\bottomrule
+\end{tabular*}\par\smallskip
+
+\parbox{\linewidth}{\footnotesize $E_1,E_2$ 为源群指数运算或标量乘，$P$ 为完整双线性配对，$M_L$ 为 Miller 循环。PP 开口分项已包含在上一行。文献行依据 Oruta 第6节和 PASCD 式(2)--(8)、表3。表中不含建档、排序与重试。}
+\end{table}

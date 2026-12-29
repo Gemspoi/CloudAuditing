@@ -1,0 +1,2 @@
+# Default for a local "latexmk main.tex". On Overleaf also choose XeLaTeX.
+$pdf_mode = 5;
