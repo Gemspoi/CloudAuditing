@@ -15,7 +15,7 @@
 \linespread{1.16}
 \usepackage[left=30mm,right=30mm,top=30mm,bottom=30mm,
             columnsep=20pt,headheight=21pt]{geometry}
-\usepackage{graphicx,booktabs,placeins,tikz}
+\usepackage{graphicx,booktabs,placeins,tikz,array,tabularx}
 \usetikzlibrary{arrows.meta,positioning}
 \usepackage[hang,small,labelfont=bf,textfont=up,labelsep=quad]{caption}
 \captionsetup[table]{position=top,skip=5pt}
@@ -26,7 +26,7 @@
 \definecolor{linkblue}{HTML}{184D79}
 \hypersetup{
   unicode=true,colorlinks=true,allcolors=linkblue,bookmarksnumbered=true,
-  pdftitle={共享云数据的内容与历史签发资格联合审计——部分证据缺失下的逐项复核与开销},
+  pdftitle={面向历史授权更正的共享云数据联合审计与逐项复核},
   pdfauthor={},pdfsubject={共享云存储完整性审计与历史授权复核}
 }
 \urlstyle{same}
@@ -35,9 +35,9 @@
 \renewcommand{\refname}{参考文献}
 \renewcommand{\abstractname}{摘要}
 \renewcommand{\abstractnamefont}{\normalfont\bfseries}
-\renewcommand{\abstracttextfont}{\normalfont\small\itshape}
+\renewcommand{\abstracttextfont}{\normalfont\small}
 \titleformat{\section}[block]{\large\bfseries\centering}{\thesection.}{.75em}{}
-\titleformat{\subsection}[block]{\large\centering}{\thesubsection.}{.75em}{}
+\titleformat{\subsection}[block]{\normalsize\bfseries\centering}{\thesubsection.}{.75em}{}
 \titlespacing*{\section}{0pt}{2.0ex plus .7ex minus .2ex}{1.1ex plus .3ex}
 \titlespacing*{\subsection}{0pt}{1.65ex plus .5ex minus .2ex}{.85ex plus .25ex}
 \setlength{\parindent}{2em}
@@ -68,8 +68,25 @@
 \newcommand{\deny}{\mathrm{DENY}}
 \newcommand{\hold}{\mathrm{HOLD}}
 \newcommand{\pass}{\mathrm{PASS}}
+\newcommand{\Com}{\operatorname{Com}}
+\newcommand{\enc}{\operatorname{enc}}
+\newcommand{\Sign}{\operatorname{Sign}}
+\newcommand{\F}{\mathbb F_p}
+\newcommand{\G}{\mathbb G}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\view}{\mathcal V_t}
+\newcommand{\arc}{\mathcal A_F}
+\newcommand{\avail}{\mathcal U}
+\newcommand{\uid}{\mathit{id}}
+\newcommand{\rev}{\mathit{rev}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\widowpenalty=6500
+\clubpenalty=6500
 \makeatletter
-% 表格行来自 plot.py，可在不运行 Python 的情况下直接编译。
+% 数据表由 Python 离线生成，编译时只读本目录下的 TeX 文件。
 \newcommand{\tablerows}[1]{\@@input tables/#1.tex }
 % article 的默认标题即使作者和日期为空也会保留两行高度。
 \renewcommand{\@maketitle}{%
@@ -83,8 +100,7 @@
 % 作者和单位确认后，在此填写。留空时不占用作者栏。
 \newcommand{\paperauthor}{}
 \newcommand{\paperinstitution}{}
-\title{\fontsize{16pt}{21pt}\selectfont\bfseries 共享云数据的内容与历史签发资格联合审计\\[4pt]
-       \large\mdseries 部分证据缺失下的逐项复核与开销}
+\title{\fontsize{16pt}{21pt}\selectfont\bfseries 面向历史授权更正的共享云数据联合审计与逐项复核}
 \author{\paperauthor}
 \date{\paperinstitution}
 
@@ -94,12 +110,14 @@
 
 \begin{abstract}
 \noindent
-共享文件的审批权限被追溯更正后，接任审计者需要判断每项当前修订在签发时是否获准。多项修订共用一份证明时，一份原件缺失也可能使其他修订暂时无法核实。本文将当前内容应答与原批签发记录关联，按挑战行分别记录资格结论与缺证状态，推导等长分组下的首轮覆盖上界。在五份合成档案上各做 30 次配对抽查。两次抽查都核实了 452 项中的 226 项，其中一次识别出全部 35 项无资格修订，另一次遗漏了全部 37 项。后一次按批补证后，37 项全部恢复。整批均衡分组在偏斜档案中比连续分组多核实 96 项，在交错档案中却使无资格项覆盖率下降 21.07 个百分点，均为配对中位差。结果表明，审计报告需要同时披露可核总量和不同资格类别的遗漏风险。
+共享文件的审批权限被追溯更正后，接任审计者既需验证当前内容的抽样应答，又需复核每项修订签发时的资格。为此，提出一种以规范修订连接当前目录秩与原签发批槽位的联合审计协议。审计者独立固定发布头、登记根和政策根，分别核验加权应答与历史证明。部分材料缺失时，保留已核资格，允许在原会话中按批补证。证明了可信检查点下的逐项一致性，给出单批失效时的首轮覆盖上界及分类范围。对含 16\,384 个活块的删插档案进行 30 次配对抽查，跨批合并公共基系数使整包生成相对按批多标量乘加速 7.12 倍。与双 Merkle 树相比，向量承诺方案的下行减少 31.80\%，两端计算增加 155.91 毫秒。两次抽查都核实了 452 项中的 226 项，一次查明全部 35 项无资格修订，另一次却漏掉全部 37 项，后者经一次补证全部恢复。结果显示，首轮核实总量达到上界时，仍可能遗漏整类需复查的修订。
 \end{abstract}
 \smallskip
-\noindent\textbf{关键词}\quad 共享云存储\quad 完整性审计\quad 历史授权\quad 部分失败\quad 证据聚合
+\noindent\textbf{关键词}\quad 共享云存储\quad 完整性审计\quad 历史授权\quad 向量承诺\quad 逐项复核
 
 \input{sections/intro}
+\input{sections/related}
+\input{sections/model}
 \input{sections/protocol}
 \input{sections/analysis}
 \input{sections/evaluation}
@@ -108,9 +126,10 @@
 
 \begingroup
 \small
+\providecommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
 \let\oldthebibliography\thebibliography
 \renewcommand{\thebibliography}[1]{%
-  \oldthebibliography{#1}%
+  \oldthebibliography{#1}\raggedright%
   \setlength{\parskip}{0pt}%
   \setlength{\itemsep}{.45ex plus .25ex}}
 \phantomsection

@@ -2,6 +2,7 @@
 from pathlib import Path
 import sys
 import matplotlib as mpl
+from matplotlib import font_manager
 mpl.use('Agg')
 import matplotlib.pyplot as plt
 import numpy as np
@@ -15,7 +16,7 @@ ctrl=df.query("stage=='controls' and timing=='normal' and fault=='ok' and strate
 trial=df.query("stage in ['main','holdout'] and timing=='late' and fault=='max' and retry=='split' and strategy in ['sorted','whole','batch','global'] and mode=='pp'").copy()
 assert (len(scale),len(ctrl),len(trial))==(180,24,600)
 if len(sys.argv)>1:
-    pd.concat([scale,ctrl,trial])[cols].to_csv(root/'data/measurements.csv',index=False)
+    pd.concat([scale,ctrl,trial])[cols].to_csv(root/'data/measurements.csv',index=False,lineterminator='\n')
 scale["N"]=scale.case.str[4:].astype(int)
 normal=scale.query("timing=='normal' and fault=='ok'").copy()
 normal['KiB']=normal.B0/1024
@@ -24,7 +25,13 @@ assert np.allclose(trial.DENY,100*trial.DENY_0/trial.DENY_n)
 assert (trial['first']+trial.intrinsic+trial.extra==trial.s).all()
 assert trial.groupby(['case','strategy']).seed.nunique().eq(30).all()
 assert ctrl.groupby(['case','mode']).seed.nunique().eq(3).all()
-mpl.rcParams.update({'font.family':'DejaVu Sans','font.size':9.2,'axes.spines.right':False,
+# Use Chinese labels when rebuilding on a computer with a CJK font.
+fonts = {f.name for f in font_manager.fontManager.ttflist}
+cjk = next((f for f in ('Microsoft YaHei', 'Noto Sans CJK SC', 'Source Han Sans SC', 'SimHei', 'PingFang SC')
+            if f in fonts), None)
+def label(zh, en):
+    return zh if cjk else en
+mpl.rcParams.update({'font.family':['DejaVu Sans', cjk] if cjk else ['DejaVu Sans'],'font.size':9.2,'axes.spines.right':False,
     'axes.spines.top':False,'axes.edgecolor':'#536273','axes.linewidth':.7,
     'xtick.color':'#344659','ytick.color':'#344659','axes.labelcolor':'#172a40',
     'text.color':'#14283e','pdf.fonttype':42,'mathtext.fontset':'dejavusans',
@@ -37,11 +44,11 @@ def save(fig,name):
     fig.savefig(out/(name+'.pdf'),bbox_inches='tight',pad_inches=.045,metadata={'CreationDate':None})
     plt.close(fig)
 for var,sub,lab,ylims,name in [
-    ('N',normal.query("s==452"),'Total blocks, $N$',[(0,1320),(250,405),(75,160)],'size'),
-    ('s',normal.query("N==16384"),'Challenged blocks, $s$',[(0,1450),(0,402),(33,160)],'sample')]:
+    ('N',normal.query("s==452"),label('活块总数 N', 'Total blocks, $N$'),[(0,1320),(250,405),(75,160)],'size'),
+    ('s',normal.query("N==16384"),label('抽查块数 s', 'Challenged blocks, $s$'),[(0,1450),(0,402),(33,160)],'sample')]:
     fig,axes=plt.subplots(1,3,figsize=(7.15,2.70))
     fig.subplots_adjust(left=.085,right=.985,wspace=.42,top=.79,bottom=.22)
-    for ax,key,title,lim in zip(axes,['g0','v0','KiB'],['(a) Generation (ms)','(b) Verification (ms)','(c) Traffic (KiB)'],ylims):
+    for ax,key,title,lim in zip(axes,['g0','v0','KiB'],label(['(a) 生成时间 (ms)','(b) 验证时间 (ms)','(c) 双向通信 (KiB)'], ['(a) Generation (ms)','(b) Verification (ms)','(c) Traffic (KiB)']),ylims):
         ax.set_title(title,fontsize=10,pad=7)
         ax.set_xlabel(lab,labelpad=4)
         ax.grid(axis='y',color='#d8dfe6',lw=.55)
@@ -63,7 +70,7 @@ diff=paired.xs('whole',axis=1,level=1)-paired.xs('sorted',axis=1,level=1)
 assert not diff.isna().any().any()
 fig,axes=plt.subplots(1,2,figsize=(6.8,2.8),sharey=True)
 fig.subplots_adjust(left=.12,right=.975,bottom=.19,top=.85,wspace=.18)
-for ax,k,title,lab,lim,c in zip(axes,['first','DENY'],['(a) Verified rows','(b) DENY coverage'],['Difference (rows)','Difference (percentage points)'],[(-28,140),(-110,110)],[blue,orange]):
+for ax,k,title,lab,lim,c in zip(axes,['first','DENY'],label(['(a) 首轮已核行数','(b) 无资格项覆盖率'], ['(a) Verified rows','(b) DENY coverage']),label(['配对差 (行)','配对差 (百分点)'], ['Difference (rows)','Difference (percentage points)']),[(-28,140),(-110,110)],[blue,orange]):
     ax.axvline(0,color='#567080',ls='--',lw=1)
     ax.set_xlim(lim)
     ax.set_title(title,fontsize=10,pad=7)
@@ -74,7 +81,7 @@ for ax,k,title,lab,lim,c in zip(axes,['first','DENY'],['(a) Verified rows','(b) 
         y=i+np.random.default_rng(2026+i).uniform(-.165,.165,len(z))
         ax.scatter(z,y,color=c,s=14,alpha=.46,linewidths=0)
         ax.scatter(np.median(z),i,color=c,s=42,edgecolors='white',lw=.75,marker='D',zorder=4)
-    ax.set_yticks(range(5),['Mixed','Interleaved','Uniform','Skewed','Reordered'])
+    ax.set_yticks(range(5),label(['混合','交错','均匀','偏斜','重排'], ['Mixed','Interleaved','Uniform','Skewed','Reordered']))
     ax.set_ylim(4.5,-.5)
     ax.spines['left'].set_visible(False)
     ax.tick_params(axis='y',length=0)
@@ -83,7 +90,7 @@ print(diff.groupby(level=0).median())
 print(ctrl.groupby(['case','mode'])[['g0','v0','B0']].median().round(2))
 print(normal.groupby(['N','s','h'])[['g0','v0','B0']].median().round(2))
 def table(name,rows):
-    (root/'tables'/(name+'.tex')).write_text(''.join(' & '.join(map(str,row))+r' \\'+'\n' for row in rows),encoding='utf-8')
+    (root/'tables'/(name+'.tex')).write_text(''.join(' & '.join(map(str,row))+r' \\'+'\n' for row in rows),encoding='utf-8',newline='\n')
 cases2=trial.query('case=="mixed" and strategy=="sorted" and seed in (100,106)').sort_values('seed')
 assert len(cases2)==2 and cases2['first'].eq(226).all()
 table('cases',[[r.seed,r.intrinsic,r.extra,r.first,f'{r.DENY_0}/{r.DENY_n}',r.final,f'{r.DENY_f}/{r.DENY_n}'] for r in cases2.itertuples()])
@@ -92,4 +99,4 @@ ok=conditions.query("timing=='normal'").groupby('h')[['g0','v0','B0']].median()
 late=conditions.query("timing=='late' and fault=='max'").groupby('h')[['first','final']].median()
 table('units',[[h,f'{r.g0:.2f}',f'{r.v0:.2f}',int(r.B0),int(late.loc[h,'first']),int(late.loc[h,'final'])] for h,r in ok.iterrows()])
 bc=ctrl.groupby(['case','mode'])[['g0','v0','B0']].median()
-table('backends',[[label]+[format(bc.loc[(case,mode),key],'.0f' if key=='B0' else '.2f') for key in ['g0','v0','B0'] for mode in ('tree','pp')] for case,label in [('mixed','混合'),('cross','交错'),('old','历史档'),('single','单项成批')]])
+table('backends',[[label]+[format(bc.loc[(case,mode),key],'.0f' if key=='B0' else '.2f') for key in ['g0','v0','B0'] for mode in ('tree','pp')] for case,label in [('mixed','混合'),('cross','交错'),('old','删插'),('single','单项')]])

@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering\small
+\caption{联合审计的算法接口及失败处理}\label{tab:api}
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}L{.255\linewidth}L{.315\linewidth}Y@{}}
+\toprule
+阶段 & 执行方及主要输入 & 输出与约束\\
+\midrule
+Setup / Enrol & 管理方给定安全参数、角色、动作及授权期 & 公参、角色公钥与凭据票据，拒绝重复凭据版本\\
+Seal / Register & 两名签发人核对原批，登记者接收签包 & 批承诺、顺序双签与登记记录，未登记不得发布\\
+Init / Edit / Publish & 写者给定初态或已确认前件、操作和新档 & 新目录及签名头，旧前件和冲突修订拒绝发布\\
+Pin & 验方请求文件世代和政策水位 & 认证的 $J$，无相容视图则暂停\\
+Challenge & 验方固定 $J$、抽样数与策略 & 本地挑战表及请求，拒绝重复秩\\
+Prove & 云读取指定快照、原档及块 & 秩证明、加权应答与历史单元\\
+Verify / Supplement & 验方核对本地会话与实际收件，云按请求补交 & 输出 $(C_y,\mathcal L,A)$，补证只填未核行，重入与迟到均拒绝\\
+\bottomrule
+\end{tabularx}
+\end{table}

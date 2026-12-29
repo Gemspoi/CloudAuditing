@@ -1,27 +1,25 @@
 \begin{table}[htbp]
-\centering
-\caption{首发的主要计算与通信量。群运算列仅列所标运算，渐近量按固定安全参数计。}
-\label{tab:cost}
-\small
-\setlength{\tabcolsep}{3pt}
+\centering\small
+\caption{一次正常首发的主要计算与通信开销}\label{tab:cost}
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.15}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
 \toprule
 方案 & 云端生成 & 审计方验证\\
 \midrule
-Oruta \cite{oruta} & $(k+ds)E_1$ & $(2k+s)E_1+(d+2)P$\\
-PASCD \cite{tian} & $(s+r+1)P$ & $P+O(s+r)$\\
-双树 & $O(sp+D+W+T)$ & $O(s+p+D+W+T)$\\
-本文 PP & $O(sp+D+W+A+hQ)$ & $O(s+p+D+W)$\\
-PP 开口分项 & $\le h(2Q-2)E_1$ & $sE_2+(m_\Sigma+2h)M_L$\\
+Oruta \cite{oruta} & $(k+us)E_1$ & $(2k+s)E_1+(u+2)P$\\
+PASCD \cite{tian} & $(s+r+1)P$ & $P$ 及 $O(s+r)$ 次群运算\\
+\midrule
+双树 & $O(sd+D_v+W+T)$ & $O(s+d+D_v+W+T)$\\
+共同基 PP & $O(sd+D_v+W+A_f+hQ)$ & $O(s+d+D_v+W)$\\
+其中原槽群运算 & $\sum_j\mathrm{MSM}_1(G_j)$ & $sE_2+hE_1+(m_\Sigma+2h)M_L$\\
 \midrule
 方案 & 挑战上行 & 证明下行\\
 \midrule
-Oruta & $O(s)$ & $O(k+d+s)$\\
+Oruta & $O(s)$ & $O(k+u+s)$\\
 PASCD & $O(s+r+u)$ & $O(1)$\\
-双树 & $O(s)$ & $O(s+p+D+W+T)$\\
-本文 PP & $O(s)$ & $O(s+p+D+W+h)$\\
+双树 & $O(s)$ & $O(s+d+D_v+W+T)$\\
+共同基 PP & $O(s)$ & $O(s+d+D_v+W+h)$\\
 \bottomrule
 \end{tabular*}\par\smallskip
-
-\parbox{\linewidth}{\footnotesize $E_1,E_2$ 为源群指数运算或标量乘，$P$ 为完整双线性配对，$M_L$ 为 Miller 循环。PP 开口分项已包含在上一行。文献行依据 Oruta 第6节和 PASCD 式(2)--(8)、表3。表中不含建档、排序与重试。}
+\parbox{\linewidth}{\footnotesize $E_1,E_2$ 为两源群指数运算或标量乘，$P$ 为完整配对，$M_L$ 为 Miller 循环。文献行列主要运算，本文行按固定安全参数计渐近量。原槽分项不重复累加，另需每单元一次最终配对比较。}
 \end{table}

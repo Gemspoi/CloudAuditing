@@ -1,0 +1,28 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\definecolor{genbar}{HTML}{2159A2}
+\definecolor{netbar}{HTML}{007566}
+\definecolor{negbar}{HTML}{B64718}
+\node at (3.1,.73) {（a）整包生成加速倍数};
+\node at (10.1,.73) {（b）下行节省量（B）};
+\draw[gray!65] (.45,.32)--(.45,-2.2);
+\draw[gray!80,densely dashed] (1.05,.32)--(1.05,-2.2);
+\draw[gray!65] (7.83,.32)--(7.83,-2.2);
+\newcommand{\contrastrow}[6]{%
+  \pgfmathsetmacro{\yy}{-.63*#1}
+  \pgfmathparse{#5<0}\let\negative\pgfmathresult
+  \node[anchor=east] at (.28,\yy) {#2};
+  \fill[genbar] (.45,{\yy-.135}) rectangle ({.45+.60*#3},{\yy+.135});
+  \node[anchor=west,font=\footnotesize] at ({.45+.60*#3},\yy) {#4};
+  \ifnum\negative=1
+    \fill[negbar] (7.83,{\yy-.135}) rectangle ({7.83+(#5)},{\yy+.135});
+    \node[anchor=east,font=\footnotesize] at ({7.83+(#5)},\yy) {#6};
+  \else
+    \fill[netbar] (7.83,{\yy-.135}) rectangle ({7.83+(#5)},{\yy+.135});
+    \node[anchor=west,font=\footnotesize] at ({7.83+(#5)},\yy) {#6};
+  \fi}
+\input{figures/contrasts}
+\end{tikzpicture}
+\caption{四档各 30 个挑战的配对中位数。左图为按批 PP 生成时间除以共同基 PP 生成时间，虚线标出 1 倍。右图为双树下行减去 PP 下行，负值表示 PP 多传。}\label{fig:contrasts}
+\end{figure}

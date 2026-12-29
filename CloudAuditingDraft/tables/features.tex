@@ -1,22 +1,19 @@
 \begin{table}[htbp]
-\centering
-\caption{公开接口支持的功能。每列均按下文给出的具体任务判断。}
-\label{tab:features}
-\small
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccccc@{}}
+\centering\small
+\caption{不同审计任务的验证对象与输出边界}\label{tab:features}
+\renewcommand{\arraystretch}{1.18}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}L{.21\linewidth}L{.32\linewidth}Y@{}}
 \toprule
-方案 & 动态更新 & 身份隐藏 & 时点核验 & 局部保留 & 逐项重判\\
+方案 & 主要验证对象 & 面向历史复核的接口边界\\
 \midrule
-Oruta \cite{oruta} & \yes & \yes & \no & \yes & \no\\
-PASCD \cite{tian} & \yes & \yes & \no & ? & \no\\
-PKISN \cite{pkisn} & \NA & \NA & \yes & \NA & \NA\\
-Hartung 等 \cite{hartung} & \NA & \NA & \NA & \yes & \NA\\
-Idalino 等 \cite{nested} & \NA & \NA & \NA & \yes & \NA\\
-\midrule
-本文 & \yes & \no & \yes & \yes & \yes\\
+Oruta \cite{oruta} & 共享块的完整性与签名 & 可复验不同审计证明的子集，签名者身份对外隐藏\\
+PASCD \cite{tian} & 当前块及撤销成员经手的块 & 可借修改记录追踪操作者，需另约定原记录留存\\
+殷新春等\cite{yin} & 共享密文及所有权更新 & 在动态修改时核对当前操作权限\\
+杨帆等\cite{yang} & 更换审计者后的标签 & 更新密钥与标签，维持后续审计\\
+BBSTA \cite{bbsta} & 链上事件与不同时期的标签 & 可按密钥版本验证旧标签，撤员另行处理\\
+本文 & 当前修订及签发原槽 & 固定发布头，更正政策后按原行重判，缺证行留空\\
 \bottomrule
-\end{tabular*}\par\smallskip
-
-\parbox{\linewidth}{\footnotesize
-\yes\ 表示支持，\no\ 表示所引接口不提供，? 表示资料不足，\NA\ 表示任务不适用。动态更新指共享文件的修改，身份隐藏指向外部审计者隐藏操作者。时点核验指按历史时间验证上级资格。局部保留指部分证明失败时仍能确认独立对象，Oruta 的对象为不同审计证明。逐项重判特指固定文件版本后，按更正政策重判每项修订。}
+\end{tabularx}\par\smallskip
+\parbox{\linewidth}{\footnotesize 比较范围限于所引文献给出的接口。未列的能力不据此判为不支持。本文向验方公开审批凭据，不提供签发者身份隐藏。}
 \end{table}

@@ -1,6 +1,6 @@
-# 共享云数据的内容与历史签发资格联合审计
+# 面向历史授权更正的共享云数据联合审计与逐项复核
 
-副标题为「部分证据缺失下的逐项复核与开销」。[main.tex](main.tex) 是唯一编译入口，[main.pdf](main.pdf) 是本地编译预览。作者和单位暂时留空，在主文件的 `\paperauthor` 和 `\paperinstitution` 中填写。
+[main.tex](main.tex) 是编译入口，[main.pdf](main.pdf) 是预览。作者和单位暂时留空，可在主文件的 `\paperauthor` 和 `\paperinstitution` 中填写。本稿以第 17 轮第三章为基础，用第 18 轮的单组配对实验比较生成方法和后端，用第 19 轮的分组实验分析缺证、分类覆盖与补证。文中的时间来自归档观测，本次只复算统计量。
 
 ## 在另一台电脑继续修改
 
@@ -31,36 +31,39 @@ xelatex main.tex
 
 ## 编辑位置
 
-| 要修改的部分 | 文件 |
+| 内容 | 源文件 |
 |---|---|
-| 标题、作者、摘要、关键词、全局样式 | [main.tex](main.tex) |
-| 引言、相关工作 | [sections/intro.tex](sections/intro.tex) |
-| 信任边界、历史资格、出证与补证 | [sections/protocol.tex](sections/protocol.tex) |
-| 正确性、覆盖界、计算及通信开销 | [sections/analysis.tex](sections/analysis.tex) |
-| 实验评价、图注和表头 | [sections/evaluation.tex](sections/evaluation.tex) |
-| 结论和局限 | [sections/conclusion.tex](sections/conclusion.tex) |
-| 参考文献 | [refs.bib](refs.bib) |
-| 架构图 | [figures/system.tex](figures/system.tex)，可编辑 TikZ |
-| 功能对照、理论开销 | [tables/features.tex](tables/features.tex)、[tables/cost.tex](tables/cost.tex) |
-| 配对差、总块数与抽样数三图 | [paired.pdf](figures/paired.pdf)、[size.pdf](figures/size.pdf)、[sample.pdf](figures/sample.pdf) |
-| 案例、单元数、双后端三表的数据行 | [cases.tex](tables/cases.tex)、[units.tex](tables/units.tex)、[backends.tex](tables/backends.tex) |
+| 标题、作者、摘要、关键词、版式 | [main.tex](main.tex) |
+| 引言、相关工作与密码学接口 | [intro.tex](sections/intro.tex)、[related.tex](sections/related.tex)、[功能比较](tables/features.tex) |
+| 系统模型、算法接口与安全实验 | [model.tex](sections/model.tex)、[架构图](figures/system.tex)、[接口表](tables/interfaces.tex) |
+| 协议构造、联合验证与一次补证 | [protocol.tex](sections/protocol.tex)、[算法 1](tables/verify.tex) |
+| 完备性、固定视图下的一致性、签发来源和覆盖界 | [analysis.tex](sections/analysis.tex) |
+| 成本、实验设置、表头与图注 | [evaluation.tex](sections/evaluation.tex)、[理论开销](tables/cost.tex)、[配对图](figures/comparison.tex) |
+| 结论与参考文献 | [conclusion.tex](sections/conclusion.tex)、[refs.bib](refs.bib) |
 
-## 数据与重绘
+## 复算数据与重绘
 
-随稿的 [804 条观测](data/measurements.csv) 来自[第 19 轮归档](https://github.com/Gemspoi/CloudAuditing/commit/6ae8df40df4606154b298ba8cddd3a8490ece4b2) 中的 `云审计文献调研/19_历史授权复核的分类覆盖与对照/results/summary/observations.csv`。本次迁移逐项核对了摘录字段。没有重新计时。仅修改文字、公式、架构图或文献时，无需运行绘图脚本。
+只改文字或公式时直接编译即可。需要重算时，在本目录运行下列命令。重绘环境为 Python 3.12、NumPy 2.3.5、pandas 3.0.1、Matplotlib 3.10.8。若缺少脚本列出的中文字体，绘图标签自动使用英文。
 
 ```sh
 python -m pip install -r requirements.txt
 python plot.py
+python audit_tables.py
 ```
 
-[plot.py](plot.py) 会重写图 2–4 的 PDF 和表 3–5 的数据行。可选命令 `python plot.py "../云审计文献调研/19_历史授权复核的分类覆盖与对照/results/summary/observations.csv"` 还会重新筛选并写入摘录。修改数据后需另行检查正文引用的数值。测试重绘环境为 Python 3.12、NumPy 2.3.5、pandas 3.0.1、Matplotlib 3.10.8。
+- [speed18.csv](data/speed18.csv) 含第 18 轮 600 条观测，即四份档案各 30 个挑战、每次五种实现。每个挑战有一个全局单元，下行为云到验方的字节数。配对差和倍率先在同一挑战内计算，再取中位数。区间按挑战重采样 4000 次。
+- [measurements.csv](data/measurements.csv) 含第 19 轮 804 条观测，其中规模实验 180 条、正常首发双后端 24 条、最大命中批缺失的分组实验 600 条。规模实验的正常和故障记录共用出证计时，折线只使用正常记录。首轮与补后的累计双向字节数分别为 B0、Bf。
+- [conditions19.csv](data/conditions19.csv) 是第 19 轮的另一次筛选，部分记录与前一文件重合。244 条记录包含固定挑战的四个政策视图、容量筛选所用的 120 条、出证前已知缺批的 30 条和丢帧处理的 90 条。DENY_n、DENY_0、DENY_f 分别表示完整参考、首轮与补后核出的无资格数。自身缺件与额外牵连分别记作 intrinsic、extra。
 
-- 规模实验 180 条，6 组 (N, s) 搭配 5 种分组数、3 个种子和 2 种状态。首发正常与故障共用同一组出证计时。图 3 和图 4 仅使用 90 条正常记录，选择 h 为 1、4、16，表 4 展示五档结果。
-- 正常首发后端对照 24 条，4 份档案各测双树和 PP，每档 3 个种子。历史档在原档上做了 512 轮删插。
-- 分类实验 600 条，5 份档案各 4 种策略和 30 个挑战，按同档同种子配对。图 2 是整批均衡减连续四组。最大命中批缺失属于压力测试，结果不代表真实业务故障率。
-- B0、Bf 分别为首轮与补证后累计双向字节。图上的 KiB 为字节除以 1024。g0、v0 是生成和验证毫秒数。DENY_n、DENY_0、DENY_f 是完整参考、首轮和补后的无资格数。intrinsic 与 extra 分别计自身原件缺失和组织方式造成的额外损失。
+[plot.py](plot.py) 生成图 3–5 及表 6–8 的数据行。[audit_tables.py](audit_tables.py) 生成图 2 所用的 [contrasts.tex](figures/contrasts.tex) 和表 4、5、9 的数据行，并检查配对样本、容量筛选和补证结果。正文中的数值与图注需另行核对。第 18 轮使用原生 MSM，第 19 轮使用逐点标量乘，主对照的下行字节不能直接和分组实验的双向字节比较。
+
+若本地同时有仓库的原始研究目录，可选用以下两条命令，重新提取并覆盖上述 CSV 与相应图表。第二条命令还检查第 18 轮原始记录中的挑战和证明摘要，以及第 19 轮补充记录的明细。
+
+```sh
+python plot.py "../云审计文献调研/19_历史授权复核的分类覆盖与对照/results/summary/observations.csv"
+python audit_tables.py --archive "../云审计文献调研"
+```
 
 ## 文献比较的范围
 
-功能及开销对照沿用来稿的文献口径。[Oruta](https://iqua.ece.toronto.edu/papers/boyang-tcc14.pdf) 参见第 5.3、5.6、6.1、6.2 节。[PASCD](https://ranger.uta.edu/~jiang/publication/Journals/2019/2019-Information%20Sciences%28Hui%20Tian%29.pdf) 参见第 114–116 页及表 3。[PKISN](https://netsec.ethz.ch/publications/papers/PKISN2016.pdf) 参见第 4.4 节与算法 1，[容错聚合签名](https://www.iacr.org/archive/pkc2016/96140236/96140236.pdf)和[嵌套覆盖族](https://arxiv.org/abs/2208.00371)分别参见第 3、5 节。表中任务对象和运算口径有差别。实测折线仅覆盖本地实现的配置，未加入外部方案的同机计时。
+表 1 比较任务和验证对象，表 3 比较文献与本文的主要运算和通信量。[Oruta](https://iqua.ece.toronto.edu/papers/boyang-tcc14.pdf) 参见第 5.3、5.6、6.1、6.2 节。[PASCD](https://ranger.uta.edu/~jiang/publication/Journals/2019/2019-Information%20Sciences%28Hui%20Tian%29.pdf) 参见第 114–116 页及表 3。[PKISN](https://netsec.ethz.ch/publications/papers/PKISN2016.pdf) 参见第 4.4 节与算法 1，[容错聚合签名](https://www.iacr.org/archive/pkc2016/96140236/96140236.pdf)和[嵌套覆盖族](https://arxiv.org/abs/2208.00371)分别参见第 3、5 节。表中任务对象和运算口径有差别。实测折线仅覆盖本地实现的配置，未加入外部方案的同机计时。

@@ -1,23 +1,25 @@
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[x=1cm,y=1cm,font=\small,
- box/.style={draw=black!57,rounded corners=1.5pt,align=center,minimum height=1.12cm,minimum width=3.18cm,inner sep=3pt},
- flow/.style={-{Stealth[length=2mm]},semithick,draw=black!75}]
-\node[box,fill=blue!5] (pub) at (0,0) {发布与登记\\文件头、原签};
-\node[box,fill=blue!5] (view) at (4.32,0) {独立检查点 $J$\\发布头、$R$、$S$};
-\node[box,fill=blue!5] (auth) at (8.64,0) {授权方\\票据、更正界线};
-\node[box] (cloud) at (0,-2.36) {云存储\\内容、原批、路径};
-\node[box,fill=teal!9] (auditor) at (4.32,-2.36) {接任审计者\\目录与分组验证};
-\node[box,fill=teal!9] (out) at (8.64,-2.36) {审计报告\\内容位、逐行资格};
-\draw[flow] (pub)--(view);
-\draw[flow] (auth)--(view);
-\draw[flow] (pub)--(cloud);
-\draw[flow] (view)--node[right,font=\footnotesize]{云外取得} (auditor);
-\draw[flow] (cloud)--(auditor);
-\draw[flow] (auditor)--(out);
-\draw[flow] (auditor.south)--++(0,-.52) -| (cloud.south);
-\node[font=\footnotesize,fill=white] at (2.16,-3.50) {挑战或未核行请求};
+ box/.style={draw=black!57,rounded corners=1.5pt,align=center,minimum height=1cm,minimum width=3.86cm,inner sep=3pt},
+ flow/.style={-{Stealth[length=1.8mm]},semithick,draw=black!72},
+ tag/.style={font=\footnotesize,inner sep=2pt,fill=white}]
+\node[box,fill=blue!4] (pub) at (-5,0) {写者与发布方\\当前目录、签名头};
+\node[box,fill=blue!4] (reg) at (0,0) {授时与登记服务\\原批签包、登记根 $R$};
+\node[box,fill=blue!4] (pol) at (5,0) {授权方\\原票据、政策根 $S$};
+\node[box,fill=blue!4] (pin) at (0,-1.68) {检查点服务\\核对覆盖关系和水位};
+\node[box,minimum width=3.45cm] (cloud) at (-5.15,-3.48) {云服务器\\当前块、原档及路径};
+\node[box,fill=teal!7,minimum width=3.5cm] (aud) at (0,-3.48) {接任审计者\\核秩、验内容、查原批};
+\node[box,fill=teal!7] (report) at (5,-3.48) {审计报告\\内容结果、资格、主包位};
+\draw[flow] (pub.south)--++(0,-1.18)--(pin.west);
+\draw[flow] (pol.south)--++(0,-1.18)--(pin.east);
+\draw[flow] (reg)--(pin);
+\draw[flow] (pin)--node[tag,right]{独立取得 $J$} (aud);
+\draw[flow] ([yshift=5pt]cloud.east)--node[tag,above]{目录与 $y$} ([yshift=5pt]aud.west);
+\draw[flow] ([yshift=-5pt]cloud.east)--node[tag,below]{历史单元} ([yshift=-5pt]aud.west);
+\draw[flow] (aud)--(report);
+\draw[flow] (aud.south)--++(0,-.5)-|(cloud.south);
+\node[tag] at (-2.5,-4.48) {挑战或未核行请求};
 \end{tikzpicture}
-\caption{接任者独立固定检查点，再核验云端提供的内容应答和历史证据。}
-\label{fig:system}
+\caption{接任审计者独立取得检查点，分别验证当前内容与原签发资格。}\label{fig:system}
 \end{figure}

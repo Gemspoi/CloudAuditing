@@ -8,7 +8,7 @@ OUTPUT = ROOT.parent / "CloudAuditingDraft-Overleaf.zip"
 
 def package(dest):
     names = ["main.tex", "refs.bib", "rta.bst", "latexmkrc", "README.md",
-             "plot.py", "requirements.txt", "pack_overleaf.py"]
+             "plot.py", "audit_tables.py", "requirements.txt", "pack_overleaf.py"]
     for pattern in ("sections/*.tex", "tables/*.tex", "figures/*.tex",
                     "figures/*.pdf", "data/*.csv"):
         names.extend(sorted(f.relative_to(ROOT).as_posix() for f in ROOT.glob(pattern)))
