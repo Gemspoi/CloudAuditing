@@ -1,13 +1,31 @@
 \begin{table}[!htbp]
 \centering\linespread{1.0}\small
 \caption{一次正常首发的主要计算开销对比}\label{tab:cost}
-\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.27}
+\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.17}
 \setlength{\medmuskip}{2.5mu}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ccc@{}}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcc@{}}
 \toprule
-\textbf{方案} & \textbf{云端生成} & \textbf{审计方验证}\\
+\textbf{方案} & \textbf{CSP 生成} & \textbf{TPA 验证}\\
 \midrule
-Oruta \cite{oruta}
+本文-双树
+ & $sdC_m+n_D C_h$
+ & $\begin{gathered}
+    \mathsf{MSM}_1(d)+\mathsf{MSM}_1(s)+(3+2m_\Sigma+a_\Sigma)V_{\rm sig}\\
+    {}+(n_V+n_T)C_h
+   \end{gathered}$\\
+\addlinespace[4pt]
+本文-共同基PP
+ & $\begin{gathered}
+    \sum_{\kappa=1}^{h}\mathsf{MSM}_1(G_\kappa)+(sd+A_f+s)C_m\\
+    {}+(n_D+n_w)C_h
+   \end{gathered}$
+ & $\begin{gathered}
+    \mathsf{MSM}_1(d)+\mathsf{MSM}_1(s)+(3+2m_\Sigma+a_\Sigma)V_{\rm sig}\\
+    {}+(n_V+n_w)C_h+(2s+m_\Sigma)C_m+hE_1+M_2\\
+    {}+(m_\Sigma+2h)M_L+hF_e
+   \end{gathered}$\\
+\midrule
+Oruta~\cite{oruta}
  & $\begin{gathered}
     (k+us)E_1\\
     {}+s(u+k)C_m+kC_h
@@ -17,7 +35,7 @@ Oruta \cite{oruta}
     {}+(2k+s+u)C_m+sC_h
    \end{gathered}$\\
 \addlinespace[3pt]
-PASCD \cite{tian}
+PASCD~\cite{tian}
  & $\begin{gathered}
     (s+r+1)(P+E_T)\\
     {}+2(s+r-1)C_m
@@ -27,37 +45,37 @@ PASCD \cite{tian}
     {}+(s+r+4)C_m+(s+r)C_h
    \end{gathered}$\\
 \addlinespace[3pt]
-Wang 等\cite{wangtransfer}
+殷新春等~\cite{yin}
+ & $\mathsf{MSM}_1(s)+sC_m$
+ & $\begin{gathered}
+   \mathsf{MSM}_1(s)+E_1+E_2+2P\\
+   {}+V_{\rm sig}+(s+1)C_h+2C_m
+   \end{gathered}$\\
+\addlinespace[3pt]
+Wang 等~\cite{wangtransfer}
  & $sE_1+(2s-1)C_m$ & $3P+3E_1+2C_m$\\
 \addlinespace[3pt]
-BBSTA \cite{bbsta}
+BBSTA~\cite{bbsta}
  & $skC_m$
  & $\begin{gathered}
     (v+4)P+n_E E_1\\
     {}+(n_E-2)C_m+(s+v)C_h
    \end{gathered}$\\
-\addlinespace[4pt]
-双树
- & $sdC_m+n_D C_h$
+\addlinespace[3pt]
+Li 等~\cite{lilocal}
  & $\begin{gathered}
-    \mathsf{MSM}_1(d)+\mathsf{MSM}_1(s)+(3+2m_\Sigma+a_\Sigma)V_{\rm sig}\\
-    {}+(n_V+n_T)C_h
-   \end{gathered}$\\
-\addlinespace[4pt]
-共同基 PP
- & $\begin{gathered}
-    \sum_{\kappa=1}^{h}\mathsf{MSM}_1(G_\kappa)+(sd+A_f+s)C_m\\
-    {}+(n_D+n_w)C_h
+    \mathsf{MSM}_1(s)+\mathsf{MSM}_2(s)\\
+    {}+sC_m+(3N-1)C_h
    \end{gathered}$
  & $\begin{gathered}
-    \mathsf{MSM}_1(d)+\mathsf{MSM}_1(s)+(3+2m_\Sigma+a_\Sigma)V_{\rm sig}\\
-    {}+(n_V+n_w)C_h+3sC_m+hE_1+sE_2+(m_\Sigma+2h)M_L+hF_e
+    \mathsf{MSM}_1(s)+E_1+2E_2+5P\\
+    {}+(s+1)C_{\rm map}+3C_h+5C_m
    \end{gathered}$\\
 \bottomrule
 \end{tabular*}\par\smallskip
 \parbox{\linewidth}{\footnotesize
-注：$E_1,E_2,E_T$ 分别计 $\G_1,\G_2,\G_T$ 上的标量乘或幂运算，$\mathsf{MSM}_1(n)$ 计 $\G_1$ 上的 $n$ 项多标量乘，$G_\kappa\le 2Q-2$。
+注：$E_1,E_2,E_T$ 分别计 $\G_1,\G_2,\G_T$ 上的标量乘或幂运算，$\mathsf{MSM}_1(n)$ 计 $\G_1$ 上的 $n$ 项多标量乘，$M_2$ 为按批的 $\G_2$ 多标量乘之和，$G_\kappa\le 2Q-2$。
 $P,M_L,F_e,V_{\rm sig}$ 分别计完整配对、Miller 循环、最终幂和验签。
 $C_h$ 计一次哈希，$C_m$ 计一次域乘、乘加或群乘法。$n_E=2s+v(k+1)$ 含标签聚合用幂。
-编码、索引、事件流查询及单独的标量加法略去。}
+Li 等~\cite{lilocal} 按原文第 8 页完整协议展开，计入随机化树的构建哈希（原表~III 统计核心代数项）。$C_{\rm map}$ 计哈希到曲线，表中略去单独的标量加法、编码、索引与事件查询。}
 \end{table}

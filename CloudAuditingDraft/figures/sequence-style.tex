@@ -1,10 +1,11 @@
-% Timing diagrams share physical dimensions, fonts and message notation.
+% Message arrows refer to the sender and receiver lanes, not to adjacent steps.
 \tikzset{
-  participant/.style={draw=black!58,fill=blue!4,rounded corners=1.2pt,
-    minimum width=2.76cm,minimum height=.64cm,inner sep=2pt,font=\small\bfseries},
-  lifeline/.style={densely dashed,draw=black!45},
-  msg/.style={-{Stealth[length=1.65mm,width=1.35mm]},draw=blue!55!black,line width=.55pt},
-  msgtext/.style={above=1.1pt,fill=white,inner xsep=1.5pt,inner ysep=1.2pt,font=\footnotesize},
-  action/.style={draw=teal!56!black,fill=teal!5,rounded corners=1.2pt,
+  participant/.style={draw,fill=black!6,rounded corners=1.2pt,align=center,
+    minimum width=2.86cm,minimum height=.68cm,inner sep=2pt,font=\small\bfseries},
+  lifeline/.style={densely dashed,draw=black!50},
+  msg/.style={-{Stealth[length=1.8mm,width=1.4mm]},line width=.6pt},
+  msgtext/.style={above=1pt,fill=white,inner xsep=1.5pt,inner ysep=1pt,font=\footnotesize},
+  action/.style={draw=black!70,fill=black!4,rounded corners=1.2pt,
     font=\footnotesize,align=center,inner xsep=4pt,inner ysep=3pt}}
 \newcommand{\messageat}[5]{\draw[msg] (#2,-#1)--node[msgtext]{\textbf{#4}\enspace #5}(#3,-#1);}
+\newcommand{\localat}[4]{\node[action] at (#2,-#1){\textbf{#3}\enspace #4};}

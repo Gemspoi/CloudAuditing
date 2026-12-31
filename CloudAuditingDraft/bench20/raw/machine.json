@@ -1,0 +1,18 @@
+{
+  "cpu": "Intel(R) Core(TM) Ultra 5 235U",
+  "logical": 14,
+  "os": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.16 (main, Oct 26 2026, 14:10:56) [MSC v.1944 64 bit (AMD64)]",
+  "libs": {
+    "pyblst": "0.3.15",
+    "cryptography": "50.0.2",
+    "matplotlib": "3.10.8",
+    "numpy": "2.3.5"
+  },
+  "blst": "0.3.16",
+  "dll": "6f3361e79ecb5705630fd76f797c10a21791bdf4a4c421ed80ec8c11195a387f",
+  "clock": "perf_counter_ns",
+  "workers": 1,
+  "params": "3dab04fad690f6477af87645abd8024e654cb627734562f20cd53ac2bc1d35d5",
+  "points": "85ae556789c834eb06f69acc570b8f137b859eaa978643f9ec631058dd4c9391"
+}

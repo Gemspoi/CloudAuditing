@@ -3,19 +3,19 @@
 \begin{minipage}{\linewidth}
 \hrule height .8pt\smallskip
 \refstepcounter{algorithm}\label{alg:verify}%
-\textbf{算法 \thealgorithm\quad 联合验证与一次补证}\hfill $\alg{Verify}$、$\alg{SuppVerify}$\par
+\textbf{算法 \thealgorithm\quad 联合验证与一次补充证明}\hfill $\alg{Verify}$、$\alg{SuppVerify}$\par
 \smallskip\hrule\smallskip
-\noindent\textbf{输入}\quad 检查点 $J$，本地挑战 $Q_c$，主包 $\Pi$，截止时刻与可选的补证响应 $\Pi'$。\\
+\noindent\textbf{输入}\quad 检查点 $J$，本地挑战 $Q_c$，首轮联合审计证明 $\Pi$，截止时刻与可选的补充证明响应 $\Pi'$。\\
 \textbf{输出}\quad $\tup{C_y,\facts_f,A}$ 及首轮报告 $\facts_0$。
 \begin{formalsteps}
 \item 置 $A\gets0$，$C_y\gets\text{未完成}$，$I_0\gets\varnothing$，逐行初始化空等级。核对会话、发布凭证、双签及 $\pi_{\rm dir}$。目录失败则记录原因，置 $\facts_f\gets\facts_0$ 并返回。
-\item 若收到内容帧，检查规范编码和式~\eqref{eq:content}，令 $C_y$ 为通过或拒绝。继续处理历史帧。
+\item 调用 $\alg{ContentVerify}$ 的内容检查。若收到内容帧，检查规范编码和式~\eqref{eq:content}，令 $C_y$ 为通过或拒绝。继续处理历史帧。
 \item 检查整体结构 $B$、共享前缀或预知缺批清单，按 $Q_c$ 与认证行重建分组。公共依赖失败时，对受影响行记录相应状态。
 \item 对每个可处理的 $\kappa$，检查帧号、长度与上下文，核对 $R,S$ 路径、票据、顺序双签和时间窗。缺证、拒绝、超时分记，失败则跳至下一单元。
 \item 用已核 $X_i$ 和槽号 $0\le j_i<n_{b_i}$ 重算原树根或检验式~\eqref{eq:pair}。拒绝重复槽、非法点、尾随数据及未消费的声明。整单元通过后按式~\eqref{eq:grade}~回填原行，令 $I_0\gets I_0\cup\rows_\kappa$。
 \item 按式~\eqref{eq:accept}~求 $A$，冻结 $C_y,A$ 和 $\facts_0|_{I_0}$，令 $\facts_f\gets\facts_0$。
-\item 若允许补证且 $I_0\ne[s]$，发出 $\sreq$。对绑定该请求的按批响应重做步骤 4、5 的检查，仅将新事实写入 $\facts_f$ 的请求空位。拒绝重入、越界和迟到响应。
-\item 关闭会话，按行号返回报告及两个冻结结果。
+\item 若允许补充证明且 $I_0\ne[s]$，发出 $\sreq$。对绑定该请求的按批响应重做步骤 4、5 的检查，仅将新事实写入 $\facts_f$ 的请求空位。拒绝重入、越界和迟到响应。
+\item 关闭会话，按原行号组织资格报告，连同两个冻结结果交给 $\alg{Feedback}$。
 \end{formalsteps}
 \smallskip\hrule height .8pt
 \end{minipage}

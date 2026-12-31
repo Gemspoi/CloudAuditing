@@ -4,7 +4,12 @@
 *.csv text eol=lf
 *.md text eol=lf
 *.py text eol=lf
+*.c text eol=lf
 *.txt text eol=lf
 latexmkrc text eol=lf
 *.pdf binary
 *.png binary
+# Preserve the measured JSON byte streams for bench20/hashes.json on Windows and Unix.
+bench20/raw/*.json -text whitespace=cr-at-eol
+bench20/raw/*.jsonl -text
+lifecycle21/raw/*.jsonl -text

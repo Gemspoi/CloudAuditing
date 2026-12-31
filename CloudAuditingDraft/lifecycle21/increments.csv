@@ -1,0 +1,3 @@
+route,n,delta_gen_ms,delta_ver_ms,delta_total_ms,delta_down_B,history_B
+tree,30,2.606,22.1991,24.6508,98319.5,1355584
+joint,30,35.08145,91.0213,125.6165,37656.0,1364800

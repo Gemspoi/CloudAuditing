@@ -1,38 +1,39 @@
 \begin{table}[htbp]
 \centering\linespread{1.0}\small
 \caption{主要数学符号及含义}\label{tab:symbols}
-\renewcommand{\arraystretch}{1.02}\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{0.93}\setlength{\tabcolsep}{4pt}
 \begin{tabularx}{\linewidth}{@{}L{.135\linewidth}L{.305\linewidth}Y@{}}
 \toprule
 类别 & 符号 & 含义\\
 \midrule
-协议实体 & $\alg{AU},\alg{P}_1,\alg{P}_2,\alg W$ & 授权方、供稿人、审核人、写者与发布方\\
- & $\alg{TS},\alg{RG},\alg{CP},\alg{CS},\alg V$ & 授时方、登记者、检查点服务、云、接任审计者\\
+协议实体 & $\alg{DO},\alg{CSP},\alg{TPA}$ & 数据所有者、云服务提供商、第三方审计员\\
+ & $\alg{AU},\alg{TS},\alg{RG},\alg{CP}$ & 授权方、授时方、登记者、检查点服务\\
 群与承诺 & $\lambda,\pp,\omega,p,\F$ & 安全参数、公参、套件及参数标识、群阶、标量域\\
  & $\G_1,\G_2,\G_T,e,Y_k,Z_k$ & 两源群、目标群、双线性映射及 PP 公参点\\
  & $d,x_i,\Phi_a,D_i$ & 块维数、块向量、第 $a$ 列公共基、内容承诺\\
-目录与原批 & $F,t,\view,N,H_t$ & 文件世代、发布版本、有序目录、活块数、发布头\\
+目录与原批 & $F,t,\view,N,H_t$ & 文件世代、发布版本、有序目录、有效块数、发布头\\
  & $X_i,\uid_i,\rev_i,b_i,j_i$ & 规范修订、逻辑块号、修订号、原批号、原槽号\\
  & $\arc,Q,n_b,C_b=(n_b,P_b)$ & 追加式原档、批容量、真实批长、带长度的批承诺\\
  & $\hist,E_b,m_b,\sigma_b,\tau_b$ & 取证材料、登记记录、签发消息、首签与复签\\
 时间与政策 & $g,T_g,[\ell_g,e_g),z_g,u_g$ & 凭据版本、票据、原授权期、争议起点、失效起点\\
  & $\nu_b,[L_b,U_b],R,S,\theta,J$ & 授时量、签发窗、登记根、政策根、水位、检查点\\
 审计与输出 & $s,i,k_i,\alpha_i,y,Q_c$ & 抽样数、原行号、当前秩、系数、加权应答、挑战\\
- & $\sid,\req,\Pi,\sreq,\Pi'$ & 会话标识、审计请求、主包、补证请求与响应\\
+ & $\sid,\req,\Pi,\sreq,\Pi'$ & 会话标识、挑战、首轮证明、补充请求与响应\\
  & $h,\rows_\kappa,\mathcal B_\kappa,\mathcal G_\kappa$ & 非空单元数及第 $\kappa$ 单元的行集、批集、凭据集\\
- & $C_y,\facts,\gamma_i,A,I_0,I_f$ & 内容结果、逐项报告、等级、主包位及两次已核域\\
+ & $C_y,\facts,\gamma_i,A,I_0,I_f$ & 内容结果、逐项报告、等级、首轮接受位及两次核实集合\\
 覆盖与开销 & $\avail,T_c,M,r_b,t_b$ & 独立可核上限集、类别集、容量、命中量、额外牵连数\\
  & $m_\kappa,a_\kappa,s_\kappa,G_\kappa$ & 单元内批数、票据数、行数、去重后候选基位置数\\
  & $G_\Sigma,G,m$ & 按批累计及去重后的候选基位置数、不同命中批数\\
  & $m_\Sigma,a_\Sigma$ & 各单元批数之和、票据数之和（跨单元重复计）\\
  & $D_v,T,W,A_f$ & 目录及原槽树访问结点数、历史条目数、非对角乘积数\\
  & $d'_\kappa,B_\kappa$ & 单元内登记与政策边界摘要数、PP 历史帧字节数\\
- & $E_1,E_2,E_T,\mathsf{MSM}_1(n)$ & 两源群的标量乘、目标群幂、第一源群的 $n$ 项多标量乘\\
+ & $E_1,E_2,E_T,\mathsf{MSM}_j(n)$ & 两源群的标量乘、目标群幂、第 $j$ 源群的 $n$ 项多标量乘\\
  & $P,M_L,F_e,V_{\rm sig}$ & 完整配对、Miller 循环、最终幂运算、数字签名验证\\
- & $C_h,C_m$ & 一次哈希，一次域乘、乘加或群乘法\\
+ & $C_h,C_m,C_{\rm map}$ & 一次哈希，域乘、乘加或群乘法，哈希到曲线\\
+ & $\gamma_{\rm tr},j_{\rm tr},TC_j$ & 随机化树数、所选行号、该行对应的云端认证树\\
  & $n_D,n_T,n_V,n_w$ & 目录、原槽树、公共验证、PP 槽值与权重的哈希次数\\
- & $k,u,r,v,n_E$（文献对照） & 块内分量数、成员数、撤销块数、命中成员数、BBSTA 幂数\\
- & $|\G_1|,|\G_T|,|\F|,|\mathbb Z_q|$ & 源群、目标群、标量域元素及 Oruta 短系数的编码长度\\
+ & $k,u,r,v,n_E$（文献对照） & 块内分量数、成员数、撤销块数、密钥版本组数、幂数\\
+ & $|\G_1|,|\G_2|,|\G_T|,|\F|,|\mathbb Z_q|$ & 两源群、目标群、标量与 Oruta~\cite{oruta} 短系数的长度\\
  & $|H|,|\mathrm{sig}|,|\mathrm{idx}|,|\mathrm{fid}|$ & 哈希摘要、签名、索引或秩、文件标识的编码长度\\
  & $|\mathrm{cnt}|,|\mathrm{seed}|,|\mathrm{hdr}|,|\mathrm{slot}|$ & 抽样数、种子、请求头、PP 槽号的编码长度\\
  & $L_{\rm pub},L_{\rm hist},L_{\rm tree}$ & 公共头与目录、历史认证材料、双树原槽证明的长度\\

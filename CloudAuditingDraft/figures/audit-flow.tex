@@ -1,23 +1,28 @@
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
 \input{figures/sequence-style}
 \begin{tikzpicture}[x=1cm,y=1cm]
-  \foreach \x in {0,5.85,11.7}{\draw[lifeline] (\x,-.3)--(\x,-6.97);}
-  \node[participant] at (0,0) {接任审计者};
-  \node[participant] at (5.85,0) {云服务器};
-  \node[participant] at (11.7,0) {检查点服务};
-  \messageat{.94}{0}{11.7}{1}{请求视图 $\tup{F,t,\theta_{\min}}$}
-  \messageat{1.55}{11.7}{0}{2}{独立返回 $J=\tup{H(F,H_t),R,S,\theta}$}
-  \messageat{2.20}{0}{5.85}{3}{$\req=\tup{\sid,H(J),\alg{mode},(k_i,\alpha_i)_i}$}
-  \node[action,anchor=west] at (5.85,-2.64) {\textbf{4}\enspace 按秩取修订，生成 $y$ 和各单元证明};
-  \messageat{3.43}{5.85}{0}{5}{$\Pi=\tup{H_t,\pi_{\rm dir},y,\Pi_{\rm pre},(\Pi_\kappa)_\kappa}$}
-  \node[action,anchor=west] at (-1.30,-3.92) {\textbf{6}\enspace 认证目录后，分别验收内容与历史，冻结 $C_y,A$ 和首轮已核行};
-  \draw[rounded corners=1.5pt,dashed,black!55] (-1.36,-4.38) rectangle (12.99,-6.98);
-  \node[anchor=east,font=\footnotesize\bfseries,fill=white] at (12.72,-4.38) {目录通过且存在未核行时至多补证一次};
-  \messageat{5.12}{0}{5.85}{7}{$\sreq=\tup{H(\req),s',(i)_{i\in I_{\rm miss}}}$}
-  \node[action,anchor=west] at (5.85,-5.42) {\textbf{8}\enspace 重建请求行，按批独立出证};
-  \messageat{6.12}{5.85}{0}{9}{$\Pi'=\tup{(\Pi'_b)_b}$，各帧绑定 $H(\sreq)$}
-  \node[action,anchor=west] at (-1.10,-6.58) {\textbf{10}\enspace 仅回填未核行，输出 $\tup{C_y,\facts_f,A}$，关闭会话};
+  \foreach \x in {0,3.86,7.72,11.58}{\draw[lifeline] (\x,-.34)--(\x,-9.76);}
+  \node[participant] at (0,0) {数据所有者 DO};
+  \node[participant] at (3.86,0) {审计员 TPA};
+  \node[participant] at (7.72,0) {云服务提供商 CSP};
+  \node[participant] at (11.58,0) {检查点服务 CP};
+  \messageat{1.03}{0}{3.86}{1}{委托 $\alg{AuditReq}$}
+  \messageat{1.67}{3.86}{11.58}{2}{独立请求文件、版本和最低水位对应的检查点}
+  \messageat{2.32}{11.58}{3.86}{3}{检查点 $J$ 与发布头 $H_t$}
+  \localat{2.80}{3.86}{4}{核验发布头，读取 $N$，随机抽样并选系数}
+  \messageat{3.66}{3.86}{0}{5a}{确认视图与会话}
+  \messageat{3.66}{3.86}{7.72}{5b}{发送挑战 $\req$}
+  \localat{4.12}{7.72}{6}{定位修订，生成聚合应答与认证证明}
+  \messageat{4.98}{7.72}{3.86}{7}{返回联合证明 $\Pi$}
+  \localat{5.43}{3.86}{8}{认证目录并验证内容应答}
+  \localat{6.12}{3.86}{9}{复核历史签发资格，冻结首轮结果}
+  \draw[dashed,black!65] (1.21,-6.64) rectangle (10.62,-8.38);
+  \node[fill=white,font=\footnotesize] at (5.87,-6.64){目录有效且仍有未核实项时，至多一次};
+  \messageat{7.43}{3.86}{7.72}{10}{请求未核实项 $\sreq$}
+  \messageat{8.07}{7.72}{3.86}{11}{按批返回 $\Pi'$}
+  \localat{8.89}{3.86}{12}{保留首轮事实，形成最终报告}
+  \messageat{9.65}{3.86}{0}{13}{返回 $\alg{Report}$}
 \end{tikzpicture}
-\caption{审计挑战、主包验收与一次补证。图中请求采用传输编码，原行号由有序挑战表确定。}\label{fig:audit}
+\caption{完整性审计与历史签发资格复核时序。内容验证和资格复核共享已认证的挑战位置。}\label{fig:audit}
 \end{figure}

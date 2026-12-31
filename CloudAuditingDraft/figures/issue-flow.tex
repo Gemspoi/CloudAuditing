@@ -1,22 +1,29 @@
-\begin{figure}[htbp]
+\begin{figure}[!hbp]
 \centering
 \input{figures/sequence-style}
 \begin{tikzpicture}[x=1cm,y=1cm]
-  \foreach \x in {0,3.9,7.8,11.7}{\draw[lifeline] (\x,-.3)--(\x,-6.93);}
-  \node[participant] at (0,0) {供稿人与审核人};
-  \node[participant] at (3.9,0) {授时与登记服务};
-  \node[participant] at (7.8,0) {写者与授权方};
-  \node[participant] at (11.7,0) {检查点服务};
-  \messageat{.93}{7.8}{0}{1}{原授权票据 $\tup{F,g,T_g}$}
-  \messageat{1.56}{0}{3.9}{2}{预留 $\tup{F,b,g,C_b}$}
-  \messageat{2.19}{3.9}{0}{3}{授时 $\tup{L_b,\nu_b}$}
-  \node[action] at (1.2,-2.68) {\textbf{4}\enspace $\tup{m_b,\sigma_b}$ 经审核后复签 $\tau_b$};
-  \messageat{3.55}{0}{3.9}{5}{$\tup{m_b,\sigma_b,\tau_b,T_g}$}
-  \node[action] at (5.38,-4.0) {\textbf{6}\enspace 验双签，记录 $U_b$，封存 $E_b$};
-  \messageat{4.82}{3.9}{7.8}{7}{登记 $\tup{E_b,R}$}
-  \messageat{5.45}{3.9}{11.7}{8}{提交登记视图 $\tup{F,R}$}
-  \messageat{6.08}{7.8}{11.7}{9}{$\tup{F,H_t}$，$\tup{F,S}$}
-  \node[action,anchor=east] at (12.96,-6.68) {\textbf{10}\enspace 核对覆盖关系与水位，确认 $\tup{H(F,H_t),R,S,\theta}$};
+  \foreach \x in {0,3,6,9,12}{\draw[lifeline] (\x,-.42)--(\x,-10.18);}
+  \node[participant] at (0,0) {DO、写者\\与发布方};
+  \node[participant] at (3,0) {供稿人\\与审核人};
+  \node[participant] at (6,0) {AU、TS\\与 RG};
+  \node[participant] at (9,0) {CSP};
+  \node[participant] at (12,0) {CP};
+  \localat{.88}{0}{1}{分块并分配标识}
+  \messageat{1.72}{0}{3}{2}{块与修订号}
+  \messageat{2.34}{6}{3}{3}{AU 签发票据}
+  \localat{2.78}{3}{4}{生成内容承诺，封存原批}
+  \messageat{3.64}{3}{6}{5}{申请批次预留}
+  \messageat{4.24}{6}{3}{6}{TS 授时}
+  \localat{4.70}{3}{7}{供稿人首签、审核人复签}
+  \messageat{5.52}{3}{6}{8}{向 RG 交双签包}
+  \messageat{6.13}{6}{0}{9}{RG 核验后登记，返回记录与登记根}
+  \node[action,anchor=west] at (-1.32,-6.61){\textbf{10}\enspace 写者构建目录，发布方双签版本头};
+  \messageat{7.43}{0}{9}{11}{DO 上传完整数据、目录、签名头、原批及认证材料}
+  \localat{7.88}{9}{12}{核对格式、版本、块和路径}
+  \messageat{8.67}{9}{0}{13}{返回接收回执或失败原因}
+  \messageat{9.30}{0}{12}{14}{确认成功后，发布方提交版本头}
+  \messageat{9.92}{6}{12}{15}{RG 与 AU 分别提交登记根与政策根}
+  \node[action,anchor=east] at (13.35,-10.49){\textbf{16}\enspace 核对相容性，发布检查点};
 \end{tikzpicture}
-\caption{原批封存、时间窗登记与检查点发布。授时量释放与完整签包收件分别给出 $L_b$ 和 $U_b$。同列角色按职责分别提交发布头和政策根。}\label{fig:issuance}
+\caption{数据上传与原批签发时序。同列角色按各自权限操作，发布、登记与政策来源分别认证。}\label{fig:issuance}
 \end{figure}

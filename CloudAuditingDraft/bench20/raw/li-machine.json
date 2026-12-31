@@ -1,0 +1,45 @@
+{
+  "environment": {
+    "cpu": "Intel(R) Core(TM) Ultra 5 235U",
+    "logical": 14,
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.16 (main, Oct 26 2026, 14:10:56) [MSC v.1944 64 bit (AMD64)]",
+    "libs": {
+      "pyblst": "0.3.15",
+      "cryptography": "50.0.2",
+      "matplotlib": "3.10.8",
+      "numpy": "2.3.5"
+    },
+    "dll": "6f3361e79ecb5705630fd76f797c10a21791bdf4a4c421ed80ec8c11195a387f",
+    "params": "3dab04fad690f6477af87645abd8024e654cb627734562f20cd53ac2bc1d35d5",
+    "points": "85ae556789c834eb06f69acc570b8f137b859eaa978643f9ec631058dd4c9391"
+  },
+  "same_host_profile": true,
+  "clock": "perf_counter_ns",
+  "source_sha256": {
+    "li.py": "a5eb1d326da663d8ca00541d4dd06f59457089707bf11628acd54143681d3fb4",
+    "native.py": "139af5ddc65a6b77104af494c6cc73269db7b68017681540b8dc36b47f38c3d9",
+    "external.py": "a05c0c456d5684d3e775746b6592abc0ca1f06758c3a37b713f521ab6cd89a0d"
+  },
+  "start_utc": "2026-12-30T06:56:25.395533+00:00",
+  "warm": {
+    "64": "180b19f9116b02f26c274116b26fb05427f89941498629b4139ccb46599fd51d",
+    "128": "e8b21528645c96979b2b207edc8485af5c98200bd21685ca2fafde5140a8cae1",
+    "256": "072f76efebfa4d26ddd3bc017dbf41d78145da8c72f797d431ef6028152c4c87",
+    "452": "a6d9a9e3c2c479abd2e6a72c325bc265afbe9d6c23e1e1585722bd7659eb2f12"
+  },
+  "n": 16384,
+  "layout_seed": 41172,
+  "block_bytes": 4096,
+  "gamma": 4,
+  "encoding": "complete TC_j, BFS",
+  "paper": "10.1109/TCC.2026.3759303 V-A(6)-(8)",
+  "file_sha256": "b51e492ded10122fd2e048bb28e17bdeea959d655ce58c887f1d595098fdc3be",
+  "reference_sha256": [
+    "9f97302d689f3407a74ce552061af0d68276aa6243e25ce570bc6c1418e66bb7",
+    "9c72e37fc43b81dca2f7da618544d5bf7049905dc1fcfc5a6e36e4393f72f21e",
+    "91592b2c21aedddf0cbc6b2e1ff495e464eb2e10f8dc5cdd1124ba51f608da8c",
+    "c702c1f21a8c81be82fce633aa4af7770ae36cd182c64adb73459dea15c0b373"
+  ],
+  "end_utc": "2026-12-30T06:57:01.767812+00:00"
+}
