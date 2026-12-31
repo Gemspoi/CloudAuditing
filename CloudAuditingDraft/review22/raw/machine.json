@@ -1,0 +1,12 @@
+{
+  "python": "3.12.16 (main, Dec  8 2026, 22:33:02) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.19045",
+  "cpu": "Intel64 Family 6 Model 165 Stepping 2, GenuineIntel",
+  "packages": {
+    "pyblst": "0.3.15",
+    "cryptography": "51.0.1"
+  },
+  "dll": "036c9ab421fd8a0deed49f3f555e1c296b0e9361e5100f41562010a083964f3a",
+  "driver": "388cac986b51e14a9fd6d4cab6e645ac501f6593f09db912e2f8d6f82ba7b14a",
+  "unit": "ns"
+}

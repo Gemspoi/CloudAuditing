@@ -5,16 +5,16 @@
 \setlength{\medmuskip}{2.5mu}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcc@{}}
 \toprule
-\textbf{方案} & \textbf{CSP 生成} & \textbf{TPA 验证}\\
+\textbf{方案} & \textbf{CSP 生成} & \textbf{审计方验证}\\
 \midrule
-本文-双树
+双树
  & $sdC_m+n_D C_h$
  & $\begin{gathered}
     \mathsf{MSM}_1(d)+\mathsf{MSM}_1(s)+(3+2m_\Sigma+a_\Sigma)V_{\rm sig}\\
     {}+(n_V+n_T)C_h
    \end{gathered}$\\
 \addlinespace[4pt]
-本文-共同基PP
+共同基 PP
  & $\begin{gathered}
     \sum_{\kappa=1}^{h}\mathsf{MSM}_1(G_\kappa)+(sd+A_f+s)C_m\\
     {}+(n_D+n_w)C_h
@@ -45,6 +45,10 @@ PASCD~\cite{tian}
     {}+(s+r+4)C_m+(s+r)C_h
    \end{gathered}$\\
 \addlinespace[3pt]
+PAGCF~\cite{pagcf}
+ & $sE_1+s(k+1)C_m$
+ & $(s+1)E_1+(k+s-1)C_m+n_{\Pi}C_h$\\
+\addlinespace[3pt]
 殷新春等~\cite{yin}
  & $\mathsf{MSM}_1(s)+sC_m$
  & $\begin{gathered}
@@ -74,7 +78,7 @@ Li 等~\cite{lilocal}
 \bottomrule
 \end{tabular*}\par\smallskip
 \parbox{\linewidth}{\footnotesize
-注：$E_1,E_2,E_T$ 分别计 $\G_1,\G_2,\G_T$ 上的标量乘或幂运算，$\mathsf{MSM}_1(n)$ 计 $\G_1$ 上的 $n$ 项多标量乘，$M_2$ 为按批的 $\G_2$ 多标量乘之和，$G_\kappa\le 2Q-2$。
+前两行同时适用于本文和独立日志组合，$n_{\Pi}$ 为跳表路径的哈希次数。$E_1,E_2,E_T$ 分别计 $\G_1,\G_2,\G_T$ 上的标量乘或幂运算，$\mathsf{MSM}_1(n)$ 计 $\G_1$ 上的 $n$ 项多标量乘，$M_2$ 为按批的 $\G_2$ 多标量乘之和，$G_\kappa\le 2Q-2$。
 $P,M_L,F_e,V_{\rm sig}$ 分别计完整配对、Miller 循环、最终幂和验签。
 $C_h$ 计一次哈希，$C_m$ 计一次域乘、乘加或群乘法。$n_E=2s+v(k+1)$ 含标签聚合用幂。
 Li 等~\cite{lilocal} 按原文第 8 页完整协议展开，计入随机化树的构建哈希（原表~III 统计核心代数项）。$C_{\rm map}$ 计哈希到曲线，表中略去单独的标量加法、编码、索引与事件查询。}

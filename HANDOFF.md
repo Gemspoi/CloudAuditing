@@ -1,8 +1,10 @@
 # 云存储完整性审计 · 硕士开题交接
 
-**2026 年 12 月 31 日 · 第 21 轮《面向历史授权更正的共享云数据联合审计与逐项复核》。** [阅读全文（30 页）](CloudAuditingDraft/main.pdf) · [LaTeX 入口](CloudAuditingDraft/main.tex) · [改稿记录与 13 问索引](CloudAuditingDraft/第21轮_传统云审计流程与联合复核.md) · [原生功能复跑](CloudAuditingDraft/lifecycle21/README.md) · [统一性能复算](CloudAuditingDraft/bench20/README.md)。当前以数据所有者委托的完整性审计为基础，联合复核历史签发资格，最后处理部分历史材料缺失。第 20 轮统一实测和第 19 轮分类证据完整保留，本次未重新计时。
+**第 22 轮《支持历史授权更正的共享云数据完整性审计方案》。** [论文（32 页）](CloudAuditingDraft/main.pdf) · [LaTeX 入口](CloudAuditingDraft/main.tex) · [修改总结、原文依据与复现说明](CloudAuditingDraft/review22/README.md) · [同功能配对记录](CloudAuditingDraft/review22/raw/) · [原生功能复跑](CloudAuditingDraft/lifecycle21/README.md) · [后端与外部计时](CloudAuditingDraft/bench20/README.md)。
 
-**投稿裁决仍为 B，建议大修后再送审。** 第三章可独立成章。小论文按“协议构造、条件安全证明、实验评价”组织，贡献集中在更正政策下的联合核验、部分证据缺失时的可核范围及其代价。普通组合在同样的证据与交互条件下也能给出相同清单。仍需补足实际复核需求、独立档案样本与部署条件下的处置对照。期刊、作者和单位尚未确定。
+**当前研究问题。** 文件版本和原批双签均未改变，但签发时适用的审批期限被追溯更正。TPA 对同一现行修订验证抽样应答、原批双签和可信签发窗，再按本次检查点中的联合授权记录判定。部分历史材料不可用时保留已核实的报告，仅按原批补证一次。结果分通过、待核、无资格。缺证、证据无效或超时单列，不认定个人责任。
+
+**投稿裁决仍为 B，建议按安全系统和实验论文继续打磨。** 传统完整性审计加独立认证历史日志也能完成任务。416 组正式配对的报告、报文和轮次一致，未见跨后端稳定计算优势。动态更新是基础功能，共同基加速属于实现优化。尚需核实真实委托是否要求在同一次抽查中同时取得当前内容证据与历史资格，补充独立档案和部署测量。期刊、作者和单位未定。
 
 **毕业结构仍缺第二个独立方案。** 据课题提出者转达，导师“明确认可这类组合与分析”，该意见仅针对第一项成章。第 19 轮的导师与审稿人判断是两种评估视角，尚无正式外审意见。按“两方案加一系统”规划，原第四章的动态实现已并入基础方案，5A 归系统，5B 仅作新档对照。当前继续暂停第四章、第五章及系统开发。学位论文尚未定题，工作题目暂保留《面向短周期发布与验证者接任的动态云数据完整性审计》。用中文继续。
 
@@ -17,14 +19,14 @@ git status -sb
 git log -3 --oneline
 ~~~
 
-**换机续写。** 先核对 `git status -sb`、`git log -1 --oneline -- CloudAuditingDraft/main.pdf` 和本地 `CloudAuditingDraft/bench20/raw/`。提交 `8800834` 对应早期 22 页稿。本次在第 20 轮本地 25 页稿基础上完成第 21 轮，两个阶段的源码与原始记录随本次提交一并归档。当前只在 [CloudAuditingDraft/](CloudAuditingDraft/) 续写，历轮 Markdown、PDF 和原始实验档案保留作对照。
+**换机续写。** 先核对 `git status -sb`、`git log -1 --oneline -- CloudAuditingDraft/main.pdf` 和本地 `CloudAuditingDraft/review22/raw/`。提交 `8800834` 对应早期 22 页稿，`1f17009` 归档第 20、21 轮。当前只在 [CloudAuditingDraft/](CloudAuditingDraft/) 续写，历轮 Markdown、PDF 和原始实验档案保留作对照。
 
 ~~~sh
 cd CloudAuditingDraft
 latexmk -xelatex main.tex
 ~~~
 
-直接阅读用 `main.pdf`。本地编译使用 XeLaTeX 和 BibTeX，图表已随稿保存，无需 Python 或外部研究目录。上传 Overleaf 时可在工程目录运行 `python pack_overleaf.py` 重新打包，选择 XeLaTeX，主文件设为 `main.tex`。压缩包可独立编译和复算，重新采集实验需要完整仓库。工程内的 `NEXT.md` 保留为迁入时的建议，当前待办以本文“下一步分开处理投稿与毕业要求”为准。
+当前预览为 `main.pdf`。本次用 Tectonic 编译，常规环境可用 XeLaTeX 和 BibTeX，图表已随稿保存，无需 Python 或外部研究目录。上传 Overleaf 时可在工程目录运行 `python pack_overleaf.py` 重新打包，选择 XeLaTeX，主文件设为 `main.tex`。压缩包可独立编译和复算，重新采集实验需要完整仓库。工程内的 `NEXT.md` 保留为迁入时的建议，当前待办以本文“下一步分开处理投稿与毕业要求”为准。
 
 [46389e9](https://github.com/Gemspoi/CloudAuditing/commit/46389e9c3e2fe292b0a10031d921915a06c8a5e7) 对应第 18 轮，`2ad9920` 对应第 17 轮，`0b5ec8d` 对应第 16 轮，`69d6866` 对应第 15 轮，`dc94176` 对应第 14 轮。
 
@@ -32,21 +34,39 @@ latexmk -xelatex main.tex
 
 **可直接粘贴给新会话**
 
-> 请保留本地改动，安全同步 Gemspoi/CloudAuditing 的 main。先完整阅读 HANDOFF.md 和最近提交，再看 CloudAuditingDraft/README.md、main.pdf 和 main.tex。以《面向历史授权更正的共享云数据联合审计与逐项复核》为当前工作稿，在该目录按节修改，编译后更新 main.pdf。核对第 17 轮构造、第 18 轮原生实现、第 19 轮分类覆盖和补证、第 20 轮统一复测与第 21 轮生命周期实验的对应关系。区分可信前提与协议保证、下行与双向、档案内重复与独立档案。保留前 21 轮档案、开题报告和 PPT，新实验另建目录。第四章、第五章及系统开发继续暂停。
+> 请保留本地改动，安全同步 Gemspoi/CloudAuditing 的 main。先读 HANDOFF.md、CloudAuditingDraft/README.md、review22/README.md 和 main.pdf，继续修改《支持历史授权更正的共享云数据完整性审计方案》。围绕追溯更正和材料缺失两个相连的问题，核对 416 组同功能配对、96 次缓存复核、原始文献及新旧实验的测量边界。按节修改，编译后更新 main.pdf。保留前 22 轮记录、开题报告和 PPT。新实验另建目录。第四章、第五章和系统开发继续暂停。
 
 ### 当前小论文阅读与编辑索引
 
-本机预览 30 页，7 节、35 个编号公式、1 个主算法、3 条定理、1 条引理、1 条命题、11 幅图、14 张表、24 篇参考文献。页码以本地编译为准。
+预览 32 页，7 节、36 个编号公式、1 个主算法、3 条定理、1 条引理、1 条命题、10 幅图、14 张表、25 篇参考文献。页码按随稿 PDF 记录。历史记录沿用当时的图表编号。
 
 | 页码 | 编辑入口 | 当前内容 |
 |---|---|---|
-| 1–3 | [引言](CloudAuditingDraft/sections/intro.tex)、[相关工作](CloudAuditingDraft/sections/related.tex) | 受托审计、历史更正动机、表 1 与基础定义。 |
-| 3–7 | [模型](CloudAuditingDraft/sections/model.tex)、[状态表](CloudAuditingDraft/tables/state.tex)、[符号表](CloudAuditingDraft/tables/interfaces.tex) | 图 1、表 2–3。DO、CSP、TPA 与各辅助实体的分工、17 组接口和 3 个安全游戏。 |
-| 8–15 | [协议构造](CloudAuditingDraft/sections/protocol.tex)、[算法 1](CloudAuditingDraft/tables/verify.tex) | 第 4 节九个阶段。图 2 签发与上传，图 3 委托与反馈。式 (21) 验证加权内容，式 (25) 判定历史资格，表 4 解释三类输出。 |
-| 15–18 | [分析](CloudAuditingDraft/sections/analysis.tex) | 完备性、条件安全、签发来源。第 5.3 节式 (31) 与图 4 仅讨论抽样概率。第 5.4 节单批失效覆盖界。 |
-| 18–23 | [理论开销](CloudAuditingDraft/tables/cost.tex)、[实验](CloudAuditingDraft/sections/evaluation.tex) | 表 5、6 计算与通信，表 7 基础功能，表 8 四视图，表 9 十条路线。第 6.4 节区分基础完整性审计与完整联合审计的时间、下行与历史存储。图 5、6 为规模曲线。 |
-| 24–28 | [原始数据](CloudAuditingDraft/bench20/raw/)、[统计](CloudAuditingDraft/bench20/summary/) | 图 7 更新、图 8 外部方案、图 9 连续分组、图 10 分类差、图 11 覆盖族。表 10–14 依次比较组数、后端、漏报、覆盖族与故障处理。 |
-| 29–30 | [结论](CloudAuditingDraft/sections/conclusion.tex)、[文献](CloudAuditingDraft/refs.bib) | 研究边界、后续验证和参考文献。 |
+| 1–3 | [引言](CloudAuditingDraft/sections/intro.tex)、[相关工作](CloudAuditingDraft/sections/related.tex) | 授权更正的例子、表 1 功能比较及四项定义。PASCD、PAGCF、BBSTA 的职责与历史材料。 |
+| 3–7 | [模型](CloudAuditingDraft/sections/model.tex)、[状态表](CloudAuditingDraft/tables/state.tex)、[符号表](CloudAuditingDraft/tables/interfaces.tex) | 图 1、表 2–3。参与方、四组操作、正确性条件和三个安全游戏。 |
+| 8–15 | [协议构造](CloudAuditingDraft/sections/protocol.tex)、[算法 1](CloudAuditingDraft/tables/verify.tex) | 原批签发、版本发布、式 (15) 更正、式 (22) 内容核验、式 (26) 资格判定和一次补证。表 4 为报告的解释。 |
+| 15–18 | [正确性与安全性](CloudAuditingDraft/sections/analysis.tex) | 完备性、固定视图下的判定与签发来源。式 (32) 与图 4 为抽样概率，另给单批缺失时的可核范围。 |
+| 18–23 | [理论开销](CloudAuditingDraft/tables/cost.tex)、[实验](CloudAuditingDraft/sections/evaluation.tex) | 表 5、6 分列计算与通信，表 7 功能会话，表 8 单次与 16 次更正实验。 |
+| 23–24 | [同功能对照](CloudAuditingDraft/sections/log-comparison.tex) | 表 9 首轮及补证用时、图 5 规模对照、仅对已核样本刷新政策证明。 |
+| 24–30 | [统一基准](CloudAuditingDraft/bench20/README.md)、[同功能实验](CloudAuditingDraft/review22/README.md) | 表 10 十条路线，表 11–12 组数、后端，表 13 缺批样例配合 30 次重复，表 14 故障处理。覆盖族明细[单独归档](CloudAuditingDraft/tables/cover19.tex)。 |
+| 30–32 | [结论](CloudAuditingDraft/sections/conclusion.tex)、[文献](CloudAuditingDraft/refs.bib) | 研究局限与参考文献。 |
+
+**当前图号与页码**
+
+| 图号 | 页码 | 内容与定位 |
+|---|---|---|
+| 1 | 5 | 系统模型 `fig:system` |
+| 2 | 9 | 数据上传与原批签发 `fig:issuance` |
+| 3 | 11 | 委托审计与逐项反馈 `fig:audit` |
+| 4 | 18 | 抽样命中概率 `fig:detect` |
+| 5 | 24 | [独立日志配对实验](CloudAuditingDraft/figures/bench-paired22.pdf) `fig:log-scale`。同一后端的两条下行曲线完全重合。 |
+| 6 | 26 | [规模扩展](CloudAuditingDraft/figures/bench-scale.pdf) `fig:scale`。上排固定 s = 452，下排固定 N = 16,384。仅 (a)、(d) 的生成时间用对数轴。 |
+| 7 | 27 | 动态更新与历史复核增量 `fig:update` |
+| 8 | 27 | [跨任务核心审计开销](CloudAuditingDraft/figures/bench-D.pdf) `fig:external`。生成用对数轴，下行用 0–220、960–1,080 KiB 两段线性刻度。 |
+| 9 | 28 | 连续分组 `fig:group-scale` |
+| 10 | 30 | 整批均衡与连续四组的分类覆盖差 `fig:paired` |
+
+图 5 由 [review22/chart.py](CloudAuditingDraft/review22/chart.py) 读取本轮实测值。图 6 和图 8 保留上轮合图与断轴处理，[原绘图脚本](CloudAuditingDraft/bench20/charts.py)读取旧数据并更新引文编号。图 8(c) 的实色段为总下行中位数减去仅当前签头的下行中位数。
 
 **证明边界。** 定理 2 的内容事件覆盖主包拒绝但内容错误通过的情形。应交付行集按实际收件与独立验收规则确定。补证只写未核行，首轮内容结果、主包接受位和已核元组保持不变。保证依赖独立可信且相容的检查点、授时、完整且不可回填的登记、完整政策与相应绑定接口。未证明全文件可提取性、内容隐私、恶意验方如实披露或部署级安全。正文用 [L,U] 表示签发时间窗，用 𝒰 表示可核行集。下文历史记录的符号按各轮原文解释。
 
@@ -108,13 +128,14 @@ latexmk -xelatex main.tex
 
 ### 换机后的文件与校验
 
-**当前 LaTeX 工程。** 归档 [main.pdf](CloudAuditingDraft/main.pdf) 为 718,871 字节，SHA-256 为 `c29839f9fe11b3ff0e8d99c0f75eb5fb6dad22312bdc169b91572aac317f7ca1`。重新编译时元数据可能改变。工程目录、独立输出目录与离线重绘后的打包副本抽取全文一致。检查了图表、公式、参考文献编号，最终日志无编译错误、告警、溢出、缺字或未解析引用。式 (21)、(23) 的问号是验证关系记号。
+**当前 LaTeX 工程。** [main.pdf](CloudAuditingDraft/main.pdf) 为 926,707 字节，SHA-256 为 `d39fd1099028be4c5baa6a779efea332a7150fd6239da214ce7b3903dd3a0a7c`。重新编译时字体和元数据可能改变。编号、引用、正文抽取与日志检查通过。式 (22)、(24) 中的问号为验证关系记号。
 
 | 随稿数据 | 来源与用途 |
 |---|---|
+| [第 22 轮原始配对](CloudAuditingDraft/review22/raw/) | [摘要清单](CloudAuditingDraft/review22/hashes.json)及[统计结果](CloudAuditingDraft/review22/summary.json)。30 组不计时预检，296 组配对加 120 组规模配对，96 次可信缓存复核。详见[数据字典](CloudAuditingDraft/review22/README.md)。 |
 | [第 21 轮功能原始结果](CloudAuditingDraft/lifecycle21/raw/) | 30 个主测试会话、6 个原政策更新对照、每后端 15 项约束检查及两份存储载荷。另见[配对增量](CloudAuditingDraft/lifecycle21/increments.csv)。 |
 | [第 20 轮原始观测](CloudAuditingDraft/bench20/raw/) | 10 份 JSONL 共 1860 条，含 Li 等首测 60 条及复测 120 条。现稿使用其中 1800 条，首测仅供复核。[统计表](CloudAuditingDraft/bench20/summary/)与[复现命令](CloudAuditingDraft/bench20/README.md)含四分位区间、配对差和带宽估算。 |
-| [Li 等当前复测记录](CloudAuditingDraft/bench20/raw/li30.jsonl) | [轮换脚本](CloudAuditingDraft/bench20/li_repeat.py)、[同机与预热记录](CloudAuditingDraft/bench20/raw/li30-machine.json)、[中位数与四分位距](CloudAuditingDraft/bench20/summary/li30.csv)。表 9 与图 8 使用这 120 条。 |
+| [Li 等当前复测记录](CloudAuditingDraft/bench20/raw/li30.jsonl) | [轮换脚本](CloudAuditingDraft/bench20/li_repeat.py)、[同机与预热记录](CloudAuditingDraft/bench20/raw/li30-machine.json)、[中位数与四分位距](CloudAuditingDraft/bench20/summary/li30.csv)。表 10 与图 8 使用这 120 条。 |
 | [Li 等首测归档](CloudAuditingDraft/bench20/raw/li.jsonl) | [计时与定位实现](CloudAuditingDraft/bench20/li.py)、[主机和预热摘要](CloudAuditingDraft/bench20/raw/li-machine.json)、[四档分位数](CloudAuditingDraft/bench20/summary/li.csv)。逐次记录上行、完整下行、树字节及其他字段字节。 |
 | [PASCD 原始应答记录](CloudAuditingDraft/bench20/raw/pascd.jsonl) | [同机环境及预热摘要](CloudAuditingDraft/bench20/raw/pascd-machine.json)、[四档分位数](CloudAuditingDraft/bench20/summary/pascd.csv)及[图 8 分解与倍率](CloudAuditingDraft/bench20/summary/fig7.csv)。 |
 | [覆盖族配对明细](CloudAuditingDraft/data/cover19.csv) | 150 行，由第 19 轮原始日志按挑战对齐。含按批、交叠及连续四组一次补证结果。 |
@@ -122,7 +143,7 @@ latexmk -xelatex main.tex
 | [measurements.csv](CloudAuditingDraft/data/measurements.csv) | 第 19 轮 804 条，含规模 180 条、后端 24 条和分组 600 条。保留分类对照。旧版时间不再作为当前性能数据。 |
 | [conditions19.csv](CloudAuditingDraft/data/conditions19.csv) | 第 19 轮另筛 244 条，用于政策重判、同容量筛选、提前声明缺件和丢帧处理。部分与上表数据重合，不能相加作为独立样本数。 |
 
-在 `CloudAuditingDraft/` 内按 [README](CloudAuditingDraft/README.md) 安装依赖，运行 `python -B bench20/check.py` 检查原始文件和分类结果，`python -B bench20/analyze.py` 重绘图 5–9、11 与表 9、10、11、14。运行 `python -B lifecycle21/analyze.py` 生成图 4、表 7 和增量表。原生环境下执行 `python -B lifecycle21/check.py --rerun --paper .` 复跑本次实验并检查编译产物。完整仓库内用 `python -B bench20/cover.py` 和 `python -B comparison/check_units.py` 复核覆盖族的 150 次配对与 2851 个单批条件。原 `plot.py` 与 `audit_tables.py` 只用于第 18、19 轮归档复算及图 10、表 8、12。正文手写数字须在重测后另行核对。
+在 `CloudAuditingDraft/` 内按 [README](CloudAuditingDraft/README.md) 安装依赖。运行 `python -B -X utf8 review22/analyze.py` 离线检查本轮原始记录、配对统计与表 8、9，`python -B review22/chart.py` 重绘图 5。前轮观测由 `python -B bench20/check.py` 校验，`python -B bench20/analyze.py` 重绘图 6–9 与表 10–12、14。运行 `python -B lifecycle21/analyze.py` 生成图 4、表 7 和增量表。编译后，`python -B lifecycle21/check.py --paper .` 核对功能档案与 PDF。完整仓库内用 `python -B comparison/check_units.py` 复核覆盖族的 150 次配对与 2851 个单批条件。原 `plot.py` 与 `audit_tables.py` 用于第 18、19 轮归档复算及图 10、表 13 的样例。新采集应另建目录。
 
 **第 19 轮原始研究复核。** 保持第 10、11、12、13、15、18 轮目录同级。使用 Python 3.12，在仓库根执行。前两条脚本只用标准库。后两条需按[依赖表](云审计文献调研/19_历史授权复核的分类覆盖与对照/configs/requirements.txt)配好当前解释器，重建图和 PDF 还需 README 中的中文字体。使用测试公参，勿开启 `-O`。无需重新采集计时。
 
@@ -138,7 +159,7 @@ python -B -X utf8 "$d/tests/rebuild.py"
 - [四份测试报文](云审计文献调研/19_历史授权复核的分类覆盖与对照/results/examples/)由第 18 轮原 Session 重放。此次已另在 `recheck/` 从归档数据重建 [13 个 CSV](云审计文献调研/19_历史授权复核的分类覆盖与对照/results/summary/)、[6 对 PNG/SVG](云审计文献调研/19_历史授权复核的分类覆盖与对照/figures/)及 PDF，逐字节一致。论文表格是归档值，换机重新计时不会自动改写正文。空目录另跑 9 个先导挑战，486 条记录仅计时字段变化。
 - 未归档 `local/`、`tmp/`、`recheck/`、依赖、点缓存、原文缓存和外部辅助脚本 `云审计文献调研/review18.py`。后者只能辅助计数，正式重放不依赖它。需要新采集时按 README 路线三用 `src/fresh.py` 建独立目录并重新生成先导锁。
 
-**需要单独迁移的原文。** 旧机 `.build/论文/` 含 16 份授权 PDF，含 PPADT、Cai、Hu、Yin 与 Peng、BBSTA。此目录由 Git 忽略，如需核对本机原文，请另行安全复制。16 是本机授权文件数，最早 18 篇为精读篇数。[第 05 轮目录](云审计文献调研/05_核心论文精读/README.md)列有原 11 份文件名与 7 个公开入口。另见[第 08 轮 PPADT](云审计文献调研/08_聚合更新与转移/04_PPADT原文精读与复算.md)、[第 09 轮 01](云审计文献调研/09_密钥版本与认证器更新/01_同模型排重与全文证据.md)和[02](云审计文献调研/09_密钥版本与认证器更新/02_Cai与Hu原文及主问题.md)。第 13 轮 6 篇公开论文的链接在 01、02 中。Zhu 等另发的补充证明 A–C 仍待核。
+**需要单独迁移的原文。** 本轮核对的 PASCD、PAGCF、BBSTA 出版全文及其他授权 PDF 位于 Git 忽略的 `.build/论文/`。原件未随稿上传。复查可从 [DOI 和页码](CloudAuditingDraft/review22/README.md#原始文献核对)定位，用有权访问的副本。[第 05 轮目录](云审计文献调研/05_核心论文精读/README.md)列有原 11 份文件名与 7 个公开入口。另见[第 08 轮 PPADT](云审计文献调研/08_聚合更新与转移/04_PPADT原文精读与复算.md)、[第 09 轮 01](云审计文献调研/09_密钥版本与认证器更新/01_同模型排重与全文证据.md)和[02](云审计文献调研/09_密钥版本与认证器更新/02_Cai与Hu原文及主问题.md)。第 13 轮 6 篇公开论文的链接在 01、02 中。Zhu 等另发的补充证明 A–C 仍待核。
 
 **新增全文核验。** 第四章第 6.4 节核对 Shi 等动态 PoR 的 CCS 全文、Zhang 与 Blanton 的 Update Trees 32 页长稿、Erway 等 DPDP 会议全文及期刊作者稿附录。区分编码重建和动态位置承诺重建。尚缺 Shi 单独技术报告 [22]、Update Trees 期刊排版全文。第五章第 6.1 节已核 Hu、Cai、BBSTA 三篇授权正文，Hu 第 27 页说明扩展证明省略。原文与提取缓存留在本地，仓库仅含笔记和文献入口。
 
@@ -188,10 +209,10 @@ python -I -S -B "云审计文献调研/13_短周期发布与无缓存接任/vali
 
 1. **先核实委托。** 找可引用的制度、脱敏交接单或实际处置样例，确认谁按何时的政策复核、原报告是否继续有效、HOLD 和 DENY 各触发何种处置、何时允许补证。记录哪些原件仍在登记机构、缓存或前任处，能否直接查询。如果制度只要求复述旧结果，或完整登记可低成本直接取得，应收窄适用场景。
 2. **再做独立验证。** 优先取得不同来源的档案及缺件、留存、丢帧和重试记录。若仍用合成数据，每种分布另签多份档案，分别改变批宽、凭据复用与政策相关性。预先固定故障分布、业务代价和资源约束，按档案评估不确定性。重点复验总量与 DENY 覆盖的排序反转、零覆盖时仍可补回的行数及共同可行预算。增加同一档案的种子不能替代档案间验证。
-3. **保留最强简单对照。** 同一时点分别比较直接查询、按批首发、生成前声明剩余子集、全局加一次补证、重叠出证及原帧重发。统一认证材料与可见信息，分别列出最大行数、帧长、正常预约总额与最终双向总额。不用实测包长倒推行业限额。若要声称端到端时延优势，再实现独立请求方和响应方，实测带宽、往返、超时、排队和缓存。
+3. **保留最强简单对照。** 第 22 轮已实测同功能独立日志与可信缓存。若获得独立部署，继续在相同条件下对比直接查询、按批首发、生成前声明剩余子集、全局加一次补证、重叠出证及原帧重发。统一认证材料与可见信息，分别列出最大行数、帧长、正常预约总额与最终双向总额。不用实测包长倒推行业限额。若要声称端到端时延优势，再实现独立请求方和响应方，实测带宽、往返、超时、排队和缓存。
 4. **验证测量结论的适用范围。** 同平台扩展、动态更新和外部核心审计已完成。接下来可用独立档案、冷缓存和真实链路验证后端切换点。分别量化文件签名适配、等长可逆分量编码、事件表读取和参数首次传输的成本。若扩展至 32,768 活块，应先交代 1,152 个历史批所需的登记容量，重建相同容量的对照。
 5. **逐条复核证明与实现的对应关系。** 将第 3 节安全事件、算法 1 每个失败分支和第 5 节证明逐项对照，重点查内容应答独立验收、重复与迟到收件、补证冻结。核对预哈希、域映射、两级权重、测试公参与文献所需接口，明确哪些保证来自外部服务。保留全域内容绑定与跨承诺相交槽绑定的条件表述。
-6. **送审前收紧文献和表述。** 对表 1、表 5、表 6 逐项记录原文页码、算法编号及运算口径，补查近期最接近的共享审计方案。未明确提供的能力不能直接判作缺失。核对正文、图注与脚本生成的数值，确认目标期刊后再调整模板、署名、中英文摘要和参考文献格式。
+6. **送审前收紧文献和表述。** 保留表 1、表 5、表 6 的原文页码、算法编号及运算口径，补查最新公开工作。未明确提供的能力不能直接判作缺失。核对正文、图注与脚本生成的数值，确认目标期刊后再调整模板、署名、中英文摘要和参考文献格式。
 
 **第二个独立方案仍待另行立项。** 当前暂停，不因投稿裁决 B 自动启动。
 
@@ -200,6 +221,12 @@ python -I -S -B "云审计文献调研/13_短周期发布与无缓存接任/vali
 ## 研究记录（由新到旧）
 
 下文历史待办仅记录当时判断。优先级以上文为准。此前各轮入口为[第 09 轮](云审计文献调研/09_密钥版本与认证器更新/README.md)、[第 08 轮](云审计文献调研/08_聚合更新与转移/README.md)、[第 07 轮](云审计文献调研/07_K03方向核查/README.md)、[第 06 轮](云审计文献调研/06_选题核查/README.md)。
+
+### 第 22 轮，历史授权更正与同功能对照
+
+依据提供的修改稿，结合 PASCD、PAGCF 和 BBSTA 全文重写动机、相关工作、模型与主张。区分操作者追溯、旧公钥验证和更正后原批资格复核。仅凭文件和旧签名无法区分新旧政策。独立日志若提供同等证据，也能支持重判。
+
+[真实配对实验](CloudAuditingDraft/review22/README.md)保留相同档案、分组、缓存、多证明和合并查询。混合档 30 次共 13,560 项次，单批缺失后补证一次，核实率从 50.00% 升至 65.41%，无资格核出率从 60.63% 升至 100%。重排档的更正三在同一故障规则下补后只核出 1524/2470。缺少原件的 946 项次仍无法恢复。可信缓存仅重判已核样本，双向通信中位数 4342.5 字节，不能由此确认当前云端应答。两组平台和合成档案的结论均限相应条件。
 
 ### 12 月 31 日，第 21 轮对齐受托云审计流程
 

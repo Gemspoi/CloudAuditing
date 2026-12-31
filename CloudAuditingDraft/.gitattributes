@@ -13,3 +13,6 @@ latexmkrc text eol=lf
 bench20/raw/*.json -text whitespace=cr-at-eol
 bench20/raw/*.jsonl -text
 lifecycle21/raw/*.jsonl -text
+review22/raw/* -text
+review22/raw/*.json -text whitespace=cr-at-eol
+review22/raw/*.gz binary

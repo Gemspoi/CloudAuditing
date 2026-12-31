@@ -128,8 +128,8 @@ def check(stage, case, seed):
 if __name__ == "__main__":
     config = json.loads((BASE / "configs/locked.json").read_text("utf8"))
     names = {"mixed": "混合", "cross": "交错", "flat": "均匀", "skew": "偏斜", "mirror": "重排"}
-    tex = (Path(__file__).resolve().parents[1] / "sections/evaluation.tex").read_text("utf8")
-    table = tex.split(r"\label{tab:covercontrol}", 1)[1].split(r"\bottomrule", 1)[0]
+    tex = (Path(__file__).resolve().parents[1] / "tables/cover19.tex").read_text("utf8")
+    table = tex
     reported = {}
     for line in table.splitlines():
         fields = line.replace("$", "").rstrip("\\").split(" & ")

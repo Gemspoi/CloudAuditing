@@ -1,22 +1,20 @@
-\begin{table}[htbp]
+\begin{table}[!htbp]
 \centering\small
-\caption{不同审计任务的验证对象与输出边界}\label{tab:features}
-\renewcommand{\arraystretch}{1.18}
-\setlength{\tabcolsep}{4pt}
-\begin{tabularx}{\linewidth}{@{}L{.17\linewidth}L{.315\linewidth}Y@{}}
+\caption{共享审计对数据变更和历史信息的处理}\label{tab:features}
+\renewcommand{\arraystretch}{1.14}\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}Yccccc@{}}
 \toprule
-方案 & 主要验证对象 & 面向历史复核的接口边界\\
+功能 & PASCD\cite{tian} & PAGCF\cite{pagcf} & BBSTA\cite{bbsta} & 独立日志组合 & 本文\\
 \midrule
-本文 & 当前修订及签发原槽 & 固定发布头，更正政策后按原行重判，缺证行留空\\
-\midrule
-Oruta~\cite{oruta} & 共享块签名与多个审计证明 & 隐藏签名者，批验失败可对子集复验（第 5.6 节）\\
-PASCD~\cite{tian} & 当前块及撤销成员经手的块 & 修改记录可追责，成功后允许清理（第 114 页）\\
-殷新春等~\cite{yin} & 共享密文及所有权更新 & 按块号增删改密文与标签，验证算法 (6) 输出接受位（第 3.2、4.2 节）\\
-杨帆等~\cite{yang} & 更换审计者后的标签 & 更新密钥与标签以供续验（第 3.3 节）\\
-Wang 等~\cite{wangtransfer} & 转移后的密文及提供方名单 & 更新标签后续验，另查交易追溯提供方（第 4.1 节、算法 1）\\
-BBSTA~\cite{bbsta} & 事件流及不同时期的标签 & 旧标签沿用旧公钥，撤员另处理（第 4.3 节）\\
-Li 等~\cite{lilocal} & 认证器与随机化认证树 & 递归核查异常分支，返回受损块索引（第 8 页）\\
+数据块动态更新 & \yes & \yes & \yes & \yes & \yes\\
+群成员撤销处理 & \yes & \yes & \yes & \no & \no\\
+操作者身份追溯 & \yes & \yes & \yes & \no & \no\\
+签发或操作时间记录 & \yes & \yes & \yes & \yes & \yes\\
+换钥后按原公钥验签 & \no & \no & \yes & \yes & \yes\\
+按更正的授权期复核 & \no & \no & \no & \yes & \yes\\
+部分缺证时逐项补核 & \no & \no & \no & \yes & \yes\\
 \bottomrule
 \end{tabularx}\par\smallskip
-\parbox{\linewidth}{\footnotesize 比较以所列验证接口的输入和输出为准。历史复核以同一发布头下的挑战行为单位，委托规定最低政策水位，检查点确定实际视图。}
+\parbox{\linewidth}{\footnotesize
+\yes{} 表示原协议明确给出，\no{} 表示所列接口未定义。动态更新含修改或删除。操作者追溯指查询操作对应的成员身份。历史验签指换钥后仍可选择原公钥核验旧标签或签名，PAGCF 查询历史证书用于识别签名者。补核指部分历史材料不可用时保留已核结果、补交其余可得证据。依据分别为 PASCD 第 3.3--3.4、4.1--4.3 节，PAGCF 第 4 节与定理 4，BBSTA 第 4 节与算法 1。末两列依据式~\eqref{eq:ticket}、\eqref{eq:grade} 和第~\ref{sec:log} 节，按凭据版本保留原公钥，报告联合签发资格，不管理群成员或识别实际操作人。}
 \end{table}

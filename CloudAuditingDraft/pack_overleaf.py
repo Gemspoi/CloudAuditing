@@ -9,7 +9,8 @@ OUTPUT = ROOT.parent / "CloudAuditingDraft-Overleaf.zip"
 def package(dest):
     names = ["main.tex", "refs.bib", "rta.bst", "latexmkrc", "README.md",
              "第21轮_传统云审计流程与联合复核.md", "plot.py", "audit_tables.py", "requirements.txt", "pack_overleaf.py"]
-    for pattern in ("lifecycle21/*.py", "lifecycle21/hashes.json", "lifecycle21/*.md", "lifecycle21/*.csv",
+    for pattern in ("review22/*.py", "review22/*.json", "review22/*.md", "review22/raw/*",
+                    "lifecycle21/*.py", "lifecycle21/hashes.json", "lifecycle21/*.md", "lifecycle21/*.csv",
                     "lifecycle21/raw/*.jsonl", "sections/*.tex", "tables/*.tex", "figures/*.tex",
                     "figures/*.pdf", "data/*.csv", "bench20/*.py", "bench20/*.c", "bench20/*.json",
                     "bench20/*.txt", "bench20/*.md", "bench20/raw/*.json*", "bench20/summary/*.csv"):

@@ -4,6 +4,7 @@ from tempfile import TemporaryDirectory
 from hashlib import sha256
 import argparse
 import subprocess
+import shutil
 import json
 import re
 import sys
@@ -24,16 +25,22 @@ def check_paper(folder):
     assert "Output written on" in log
     aux = (folder/"main.aux").read_text("utf8")
     labels = re.findall(r"\\newlabel\{([^}]+)\}\{\{([^}]+)\}\{(\d+)", aux)
-    for kind, count in (("fig",11), ("tab",14), ("eq",35), ("alg",1)):
+    for kind, count in (("fig",10), ("tab",14), ("eq",36), ("alg",1)):
         numbers = sorted(int(num) for key,num,page in labels if key.startswith(kind+":"))
         assert numbers == list(range(1,count+1)), (kind,numbers)
     cites = dict(re.findall(r"\\bibcite\{([^}]+)\}\{(\d+)\}", aux))
-    assert sorted(map(int,cites.values())) == list(range(1,25))
-    for key,num in dict(oruta=4,tian=5,yin=6,wangtransfer=8,bbsta=9,lilocal=10,hartung=15,pp=20).items():
+    assert sorted(map(int,cites.values())) == list(range(1,26))
+    for key,num in dict(oruta=4,tian=5,pagcf=6,bbsta=7,yin=8,wangtransfer=10,lilocal=11,hartung=16,pp=21).items():
         assert cites[key] == str(num)
-    text = subprocess.check_output(["pdftotext","-layout","-enc","UTF-8",
-                                    str(folder/"main.pdf"),"-"]).decode("utf8")
-    pages = [p for p in text.split("\f") if p.strip()]
+    if shutil.which("pdftotext"):
+        text = subprocess.check_output(["pdftotext","-layout","-enc","UTF-8",
+                                        str(folder/"main.pdf"),"-"]).decode("utf8")
+        pages = [p for p in text.split("\f") if p.strip()]
+    else:
+        import pypdfium2 as pdf
+        with pdf.PdfDocument(folder/"main.pdf") as doc:
+            pages = [page.get_textpage().get_text_range() for page in doc]
+        text = "\n".join(pages)
     assert all(len("".join(p.split())) > 180 for p in pages)
     assert not any(x in text for x in ("??","本轮修改","上一轮方案","参考师姐论文","Codex","�"))
     print("PDF:", len(pages), "pages. Numbering, citations, extracted text and log OK.")

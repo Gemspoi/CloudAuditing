@@ -4,7 +4,7 @@
 
 ## 离线复核与编译
 
-在 `CloudAuditingDraft` 下使用 Python 3.12，不开启 `-O`。重绘需按 [工程说明](../README.md) 安装依赖及中文字体。图 4 来自精确组合数，表 7 来自实际会话。校验 PDF 时还需 TeX Live 和 pdftotext。页数随字体变化，图表计数按第 21 轮正文检查。
+在 `CloudAuditingDraft` 下使用 Python 3.12，不开启 `-O`。重绘需按 [工程说明](../README.md) 安装依赖及中文字体。图 4 来自精确组合数，表 7 来自实际会话。校验 PDF 时需编译产生的 PDF、aux、log，以及 pdftotext 或 pypdfium2。分页随字体变化。检查器按第 22 轮正文核对 36 个编号公式、10 幅图、14 张表和 25 条文献引用。第 21 轮的功能档案不变。
 
 ~~~powershell
 python -B bench20/check.py

@@ -26,7 +26,7 @@
 \definecolor{linkblue}{HTML}{184D79}
 \hypersetup{
   unicode=true,colorlinks=true,allcolors=linkblue,bookmarksnumbered=true,
-  pdftitle={面向历史授权更正的共享云数据联合审计与逐项复核},
+  pdftitle={支持历史授权更正的共享云数据完整性审计方案},
   pdfauthor={},pdfsubject={共享云存储完整性审计与历史授权复核}
 }
 \urlstyle{same}
@@ -54,7 +54,7 @@
 \raggedbottom
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small 共享云数据的联合审计与逐项复核}
+\fancyhead[L]{\small 支持历史授权更正的共享云数据完整性审计方案}
 \fancyhead[R]{\small\thepage}
 \renewcommand{\headrulewidth}{.4pt}
 
@@ -68,7 +68,7 @@
 \renewcommand{\proofname}{证明}
 \renewcommand{\qedsymbol}{\ensuremath{\blacksquare}}
 \newcommand{\yes}{\ensuremath{\checkmark}}
-\newcommand{\no}{\ensuremath{\times}}
+\newcommand{\no}{\tikz[baseline=-.35ex,x=.83em,y=.83em]{\draw[line width=.85pt,line cap=round](.14,.03)--(.78,.77) (.14,.72)--(.73,.06);}}
 \newcommand{\NA}{\textemdash}
 \newcommand{\deny}{\mathrm{DENY}}
 \newcommand{\hold}{\mathrm{HOLD}}
@@ -122,7 +122,7 @@
 % 作者和单位确认后，在此填写。留空时不占用作者栏。
 \newcommand{\paperauthor}{}
 \newcommand{\paperinstitution}{}
-\title{\fontsize{16pt}{21pt}\selectfont\bfseries 面向历史授权更正的共享云数据联合审计与逐项复核}
+\title{\fontsize{16pt}{21pt}\selectfont\bfseries 支持历史授权更正的共享云数据完整性审计方案}
 \author{\paperauthor}
 \date{\paperinstitution}
 
@@ -132,10 +132,10 @@
 
 \begin{abstract}
 \noindent
-数据所有者将共享文件外包后，第三方审计员可通过随机挑战核对当前内容。当审批权限被追溯更正时，正确的内容应答仍可能对应无资格签发的修订。本文提出一种联合审计方案。以逻辑块号和修订号连接当前认证目录与原签发批，利用目录认证的内容承诺验证加权应答，再依据双签时间窗和更正后的政策逐项复核。历史认证材料部分缺失时，保留已验证的事实，按批补充证明。证明了可信检查点下的抽样应答正确性与逐项一致性，并给出单批失效的首轮覆盖界。在含 16\,384 个当前有效数据块的档案上抽查 452 块，相对仅验证当前内容，共同基向量承诺方案的两端计算与证明下行分别增加 125.62 毫秒和 37\,656 字节，生成相对逐批聚合加速 7.21 倍。两次均核实 226 项的抽查分别发现 35 项无资格修订中的全部和 37 项中的零项。一次补充证明使后者的 37 项全部得到核实，且保持首轮内容判定不变。
+共享文件的审批期限被追溯更正后，文件内容和原签名可以保持不变，部分修订的审批资格却可能改变。本文提出一种支持历史授权更正的共享云数据完整性审计方案。以逻辑块号、修订号、原批号和内容承诺关联当前目录与原签发记录。第三方审计员验证抽样内容应答，根据原批双签时间窗和更正后的联合授权期限逐项复核，无需重签。部分历史材料缺失时，分组验收证明，在原会话内按批补证。本文在授时、登记和检查点等服务可信的条件下，证明了抽样应答与逐项结论的一致性及补证对已核结果的保持性。在合成档案的 416 组配对实验中，本文方案与采用独立认证历史日志的完整性审计得到相同的报告、通信量和交互轮次。混合档案中，30 次抽查各 452 项，单批缺件时一次补证将总体核实率从 50.00\% 提高至 65.41\%，无资格修订核出率从 60.63\% 提高至 100\%。在另一组授权更正实验中，部分无资格修订自身缺少原件，补证后核出率仅为 61.70\%。
 \end{abstract}
 \smallskip
-\noindent\textbf{关键词}\quad 共享云存储\quad 完整性审计\quad 历史授权\quad 向量承诺\quad 逐项复核
+\noindent\textbf{关键词}\quad 共享云存储\quad 完整性审计\quad 历史授权更正\quad 签发资格\quad 补充证明
 
 \input{sections/intro}
 \input{sections/related}

@@ -1,4 +1,4 @@
-"""Table 10 and its paired chart. Extract only existing R19 responses, never replay an audit."""
+"""Archived coverage comparison and its paired chart. Extract only existing R19 responses, never replay an audit."""
 from pathlib import Path
 from statistics import median
 import csv
@@ -43,8 +43,7 @@ def summary():
     with CSV.open(encoding='utf-8-sig') as f:
         rows = list(csv.DictReader(f))
     assert len(rows)==150 and len({(x['case'],x['seed']) for x in rows})==150
-    src = (PAPER/'sections/evaluation.tex').read_text('utf8')
-    table = src.split(r'\label{tab:covercontrol}')[1].split(r'\bottomrule')[0]
+    table = (PAPER/'tables/cover19.tex').read_text('utf8')
     reported = {s[0]:list(map(float,s[1:])) for line in table.splitlines()
                 if (s:=line.strip().replace('$','').rstrip('\\').split(' & '))[0] in NAMES.values()}
     out = {}

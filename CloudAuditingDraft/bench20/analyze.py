@@ -11,10 +11,7 @@ OUT.mkdir(exist_ok=True)
 FIVE=('head','tree','batch','joint','stored')
 EXT=('oruta','pascd','bbsta','yin','li')
 CITE={'pascd':'tian','li':'lilocal'}
-# Block insertion/deletion/edit, historical tracing, policy re-evaluation, local handling.
-CAPS={'head':(1,0,0,0),'oruta':(1,0,0,1),'pascd':(1,1,0,0),'bbsta':(0,1,0,0),
-      'yin':(1,0,0,0),'li':(0,0,0,1),**{r:(1,1,1,1) for r in FIVE[1:]}}
-assert set(CAPS)==set(FIVE+EXT)
+# Functional comparisons and timing results are reported separately.
 NAMES={'tree':'本文-双树','joint':'本文-共同基PP','head':'仅当前签头(基线)',
        'batch':'按批PP','stored':'全预存PP(参考)',
        'oruta':'Oruta','pascd':'PASCD','bbsta':'BBSTA','yin':'殷新春等','li':'Li 等'}
@@ -117,8 +114,7 @@ def main_row(r):
     key=CITE.get(r,r)
     label=NAMES[r]+(r'~\cite{'+key+'}' if r in EXT else '')
     if r=='batch':label+=r'(文献\cite{pp}聚合)'
-    caps=[r'\yes' if yes else '--' for yes in CAPS[r]]
-    return [label,*caps,f'{g:.2f}',f'{t:.2f}',f'{z:.2f}',f'{l:.2f}']
+    return [label,f'{g:.2f}',f'{t:.2f}',f'{z:.2f}',f'{l:.2f}']
 tex('main',[main_row(r) for r in (*DISPLAY,'stored')])
 for k in Ns:
     f=json.loads((RAW/f'cache_{k}.json').read_text('utf8'))
