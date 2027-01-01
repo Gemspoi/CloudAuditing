@@ -1,0 +1,10 @@
+.gitattributes text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.csv text eol=lf
+*.png binary
+*.pdf binary
+results/m/* -text whitespace=cr-at-eol
+results/correction/* -text whitespace=cr-at-eol
+results/policy/* -text whitespace=cr-at-eol

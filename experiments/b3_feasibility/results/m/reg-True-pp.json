@@ -1,0 +1,9 @@
+{
+  "bb_checks_ns": 192032100,
+  "log_ns": 23006900,
+  "verify": 768,
+  "batches": 256,
+  "registration_up": 109824,
+  "archive_bytes": 60416,
+  "receipt_bytes": 0
+}
