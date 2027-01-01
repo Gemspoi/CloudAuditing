@@ -1,0 +1,19 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=.74cm,font=\small,>=Stealth,
+  actor/.style={draw,fill=black!4,minimum width=18mm,minimum height=7mm},
+  msg/.style={midway,above,inner sep=2pt,fill=white}]
+\foreach \x/\n in {0/DO,4/BB,8/TPA,12/CSP}{
+  \node[actor] at (\x,0) {\n};
+  \draw[densely dashed,black!55] (\x,-.5)--(\x,-9.5);}
+\draw[->] (0,-1.45)--node[msg]{委托 $(F,t,s,\theta_{\min})$}(8,-1.45);
+\draw[->] (8,-2.55)--node[msg]{查询指定版本}(4,-2.55);
+\draw[->] (4,-3.65)--node[msg]{检查点 $J$ 与 $H_t$}(8,-3.65);
+\draw[->] (8,-4.75)--node[msg]{确认视图及会话标识}(0,-4.75);
+\draw[->] (8,-5.85)--node[msg]{挑战 $q$}(12,-5.85);
+\draw[->] (12,-6.95)--node[msg]{完整证明 $\Pi$}(8,-6.95);
+\node[fill=white] at (8,-7.8) {核对目录、内容与原批资格};
+\draw[->] (8,-9)--node[msg]{返回与会话绑定的审计报告}(0,-9);
+\end{tikzpicture}
+\caption{固定检查点下的第三方审计过程}\label{fig:chaudit}
+\end{figure}

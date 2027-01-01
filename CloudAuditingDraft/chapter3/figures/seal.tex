@@ -1,0 +1,21 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=.73cm,font=\small,>=Stealth,
+  actor/.style={draw,fill=black!4,minimum width=2cm,minimum height=7mm},
+  msg/.style={midway,above,inner sep=2pt,fill=white}]
+\foreach \x/\n in {0/DO,6/BB,12/CSP}{
+  \node[actor] at (\x,0) {\n};
+  \draw[densely dashed,black!55] (\x,-.5)--(\x,-10.5);}
+\draw[->] (0,-1.5)--node[msg]{预留 $(F,b,g,C_b)$}(6,-1.5);
+\draw[->] (6,-2.5)--node[msg]{下界 $L_b$ 与随机量 $\nu_b$}(0,-2.5);
+\node[anchor=west,fill=white] at (-.25,-3.35) {供稿人首签，审核人复签};
+\draw[->] (0,-4.4)--node[msg]{签发消息、双签及票据}(6,-4.4);
+\draw[->] (6,-5.45)--node[msg]{含上界 $U_b$ 的登记记录及根 $R$}(0,-5.45);
+\node[anchor=west,fill=white] at (-.25,-6.28) {核对原槽，签署目录根};
+\draw[->] (0,-7.4)--node[msg]{候选发布头、数据、目录与历史材料}(12,-7.4);
+\draw[->] (12,-8.5)--node[msg]{接收回执}(0,-8.5);
+\draw[->] (0,-9.6)--node[msg]{确认发布头 $H_t$}(6,-9.6);
+\node[anchor=west,fill=white] at (5.75,-10.35) {确认相容的 $H_t,R,S$};
+\end{tikzpicture}
+\caption{原批签发、登记和文件发布过程}\label{fig:chseal}
+\end{figure}

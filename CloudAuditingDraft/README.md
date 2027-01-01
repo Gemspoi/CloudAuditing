@@ -1,4 +1,35 @@
-# 支持历史授权更正的共享云数据完整性审计方案
+# 硕士论文第三章　支持历史授权更正的共享云数据动态完整性审计方案
+
+[评阅版 PDF](chapter3.pdf) · [独立编译入口](chapter3.tex) · [可嵌入正文](chapter3/body.tex) · [图表与数据核验脚本](chapter3/evidence.py)
+
+在仓库内的 `CloudAuditingDraft/` 目录编译。已提交生成的图表，阅读和编译均无需运行实验。
+
+```sh
+latexmk -xelatex chapter3.tex
+```
+
+也可使用 `tectonic chapter3.tex`，由 Tectonic 自动运行 XeTeX 和 BibTeX。独立入口使用 `ctexbook` 和章计数器。嵌入学位论文时在第二章后使用 `\input{chapter3/body}`，保留相对于本目录的图表路径、入口中的依赖包、定理环境和 `refs.bib`，由主文件统一编号和排印参考文献。
+
+### 第三章图表与数据来源
+
+在本目录运行 `python -B -X utf8 chapter3/evidence.py` 可重新核对五组证据并生成三张矢量图与三个表格数据文件。随后重新编译章节。脚本需要 NumPy、Matplotlib 和支持中文的字体，实测使用 Python 3.8.1、NumPy 1.24.4、Matplotlib 3.7.5 和微软雅黑。脚本以只读方式打开归档，不调用计时程序。下表的“复算”均指这条 Python 命令。
+
+| 图表 | 源文件与筛选条件 | 计量或生成方式 |
+|---|---|---|
+| 图 3-1 至图 3-3 | [系统关系](chapter3/figures/model.tex)、[封批发布](chapter3/figures/seal.tex)、[审计委托](chapter3/figures/audit.tex) | TikZ 随正文编译。仅画必要实体与消息 |
+| 表 3.1 | [六篇文献](refs.bib)、[原文核对](review22/README.md)、[对照说明](comparison/文献对比与升级裁决.md) | 按正文列出的原文章节核对功能，随正文编译 |
+| 表 3.2、3.3 及式 (3.29) 的算例 | [原型接口](bench20/run.py)、[双树存储](lifecycle21/raw/storage.jsonl)，一次完整证明，按原批和凭据分别去重 | 理论式随正文编译。复算检查原槽、登记、政策及当前记录载荷，未含派生结点 |
+| 表 3.4 | [功能记录](lifecycle21/raw/sessions.jsonl)，`mode=tree`，两次政策视图、两种内容异常及增删改 | 复算并输出 [cases.tex](chapter3/cases.tex)。原功能试验有两个历史单元，只比较材料齐全时的输出 |
+| 表 3.5、图 3-4 | [删插档](bench20/raw/scale.jsonl)，`route=tree/head, h=1`。仅表格另取 [外部三项](bench20/raw/external.jsonl)、[PASCD](bench20/raw/pascd.jsonl)、[Li 等](bench20/raw/li30.jsonl) | 复算 [timings.tex](chapter3/timings.tex) 与 [scale.pdf](chapter3/figures/scale.pdf)。主点 30 次，其余每点 10 次。限在线核心审计，表 3.5 通信只列下行 |
+| 图 3-5 | [受控命中](bench20/raw/batches.jsonl)，`tree/head`，64 个连续满批，抽 452 项，实际命中 4、8、16、32、64 批 | 复算 [batches.pdf](chapter3/figures/batches.pdf)。每档 10 次，同一挑战先求差再统计 |
+| 图 3-6 | [更新记录](bench20/raw/updates.jsonl)，`route=tree`，每类 10 条序列、每 100 次取点 | 复算 [updates.pdf](chapter3/figures/updates.pdf)。统计写者和发布方本地累计用时，未计云端接收和网络 |
+| 表 3.6 | [缓存复核](review22/raw/cached.jsonl) 仅 `mode=tree`，按种子和政策匹配 [索引](review22/raw/pairs.jsonl) 与 [完整参考行](review22/raw/rows.json.gz) | 复算 [policy.tex](chapter3/policy.tex)。16 份样本各复核 3 次，逐项清单摘要与参考值相同。上行、下行、双向分列，用时先按同次求和 |
+
+两端用时先相加再取中位数。图中误差线为第 25 至 75 百分位区间。完整审计与政策复核分别来自 [Windows 11 主机](bench20/raw/machine.json) 和 [Windows 10 主机](review22/raw/machine.json)，二者任务不同。政策复核只取双树的 48 条，双向中位数与原来合并统计相同，服务端、审计端及合计用时分别独立复算。原实现的 416 组独立日志对照包括 296 组 [主记录](review22/raw/pairs.jsonl) 和 120 组 [规模记录](review22/raw/scale.jsonl)，其适用范围见 [原始说明](review22/README.md)。
+
+---
+
+## 原独立论文　支持历史授权更正的共享云数据完整性审计方案
 
 [阅读全文（32 页）](main.pdf) · [LaTeX 入口](main.tex) · [第 22 轮修改总结、原文依据及实验复现](review22/README.md)
 

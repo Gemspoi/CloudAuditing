@@ -1,0 +1,18 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small,>=Stealth,
+ party/.style={draw=black!80,thick,fill=black!3,minimum width=32mm,
+ minimum height=12mm,align=center,inner sep=2pt},
+ msg/.style={fill=white,inner sep=2pt,align=center}]
+\node[party] (do) at (0,0) {数据拥有者 DO\\管理与审批};
+\node[party] (cs) at (9,0) {云服务商 CSP\\存储与出证};
+\node[party] (bb) at (0,-5) {可信公告板 BB\\授时与确认视图};
+\node[party] (tp) at (9,-5) {第三方审计员 TPA\\抽查与复核};
+\draw[<->] (do)--node[msg]{上传、更新与回执}(cs);
+\draw[<->] (do)--node[msg]{授时、登记\\发布与更正}(bb);
+\draw[<->] (cs)--node[msg]{挑战与证明}(tp);
+\draw[<->] (bb)--node[msg]{独立查询与检查点}(tp);
+\draw[<->] (do.south east)--node[msg,sloped]{审计委托与报告}(tp.north west);
+\end{tikzpicture}
+\caption{共享云数据动态完整性审计系统模型}\label{fig:chmodel}
+\end{figure}
